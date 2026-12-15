@@ -39,6 +39,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      text-align: left;
     }
 
     .container {
@@ -47,7 +48,6 @@
       padding: 0 12px 104px;
     }
 
-    /* 仿記帳 App 藍色頂部標題卡 */
     .app-hero {
       background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
       color: #ffffff;
@@ -69,12 +69,14 @@
       margin: 0;
       font-size: 1.25rem;
       font-weight: 700;
+      text-align: left;
     }
 
     .hero-sub {
       margin: 4px 0 0;
       font-size: 0.84rem;
       color: rgba(255, 255, 255, 0.9);
+      text-align: left;
     }
 
     .status-pill {
@@ -99,7 +101,6 @@
       display: inline-block;
     }
 
-    /* 4 個獨立分頁顯示控制 */
     .page-view {
       display: none;
     }
@@ -114,6 +115,7 @@
       padding: 16px 18px;
       margin-bottom: 12px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+      text-align: left;
     }
 
     .btn-group {
@@ -168,6 +170,7 @@
       font-weight: 600;
       margin-bottom: 6px;
       color: #374151;
+      text-align: left;
     }
 
     input[type="text"],
@@ -182,6 +185,7 @@
       font-family: inherit;
       color: var(--text);
       background: #fff;
+      text-align: left;
     }
     input::placeholder,
     textarea::placeholder {
@@ -246,40 +250,52 @@
       color: #fff;
     }
 
+    /* 上次承諾提醒卡（完整靠左對齊） */
     .last-session-recall {
       background: var(--recall-bg);
       border: 1px solid var(--recall-border);
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 12px;
+      text-align: left;
     }
     .recall-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 8px;
       font-weight: 700;
       font-size: 0.94rem;
       color: #0369a1;
+      text-align: left;
     }
     .recall-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: 1fr;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      text-align: left;
     }
     .recall-item {
       background: #fff;
       border: 1px solid #e0f2fe;
-      border-radius: 8px;
-      padding: 8px 10px;
-      white-space: pre-wrap;
+      border-radius: 10px;
+      padding: 10px 12px;
+      white-space: pre-line;
+      text-align: left;
     }
     .recall-item strong {
       display: block;
       color: #0284c7;
-      font-size: 0.8rem;
-      margin-bottom: 2px;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+      text-align: left;
+    }
+    .recall-item span {
+      display: block;
+      text-align: left;
     }
 
     .meta-grid {
@@ -300,6 +316,7 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: #111827;
+      text-align: left;
     }
     .step-badge {
       font-size: 0.78rem;
@@ -313,6 +330,7 @@
       margin: 0 0 10px;
       font-size: 0.88rem;
       color: var(--muted);
+      text-align: left;
     }
 
     .quick-tags {
@@ -336,6 +354,7 @@
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 12px;
+      text-align: left;
     }
     .checklist-header {
       display: flex;
@@ -378,6 +397,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
+      text-align: left;
     }
     .check-item.done {
       background: #f0fdf4;
@@ -389,12 +409,14 @@
       gap: 8px;
       flex: 1;
       cursor: pointer;
+      text-align: left;
     }
     .check-item-main input[type="checkbox"] {
       margin-top: 4px;
     }
     .check-item-text {
       font-size: 0.9rem;
+      text-align: left;
     }
     .check-item.done .verse-strike {
       text-decoration: line-through;
@@ -420,6 +442,7 @@
       font-size: 0.82rem;
       color: #065f46;
       margin-top: 3px;
+      text-align: left;
     }
     .item-actions {
       display: flex;
@@ -458,6 +481,7 @@
       gap: 8px;
       margin: 8px 0;
       font-size: 0.9rem;
+      text-align: left;
     }
     .check-row input[type="checkbox"] {
       margin-top: 4px;
@@ -469,6 +493,7 @@
       border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 12px;
+      text-align: left;
     }
     .mentor-private-header {
       display: flex;
@@ -508,6 +533,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      text-align: left;
     }
     .banner-info strong {
       font-size: 1.05rem;
@@ -541,6 +567,7 @@
       padding: 14px 16px;
       margin-bottom: 12px;
       background: #fafafa;
+      text-align: left;
     }
     .notebook-entry.expanded {
       background: #ffffff;
@@ -558,6 +585,7 @@
     .entry-title {
       flex: 1;
       min-width: 220px;
+      text-align: left;
     }
     .entry-title strong {
       font-size: 1.02rem;
@@ -576,6 +604,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-align: left;
     }
     .notebook-entry.expanded .entry-preview {
       display: none;
@@ -588,6 +617,7 @@
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
+      text-align: left;
     }
     .notebook-entry.expanded .entry-body {
       display: grid;
@@ -598,7 +628,8 @@
       border: 1px solid #eef0f3;
       border-radius: 8px;
       padding: 10px 12px;
-      white-space: pre-wrap;
+      white-space: pre-line;
+      text-align: left;
     }
     .entry-row.private-row {
       background: var(--private-bg);
@@ -610,6 +641,7 @@
       font-size: 0.82rem;
       display: block;
       margin-bottom: 3px;
+      text-align: left;
     }
     .entry-row.private-row .entry-row-label {
       color: var(--private-text);
@@ -621,28 +653,32 @@
       border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 12px;
+      text-align: left;
     }
     .testimony-wall h3 {
       margin: 0 0 10px;
       font-size: 1.08rem;
       color: #065f46;
+      text-align: left;
     }
     .testimony-wall-list {
       display: grid;
       gap: 8px;
       font-size: 0.9rem;
+      text-align: left;
     }
     .testimony-wall-item {
       background: #fff;
       border: 1px solid #bbf7d0;
       border-radius: 8px;
       padding: 9px 12px;
+      text-align: left;
     }
 
-    /* 樹狀門訓倍增家譜 */
     .tree-wrapper {
       overflow-x: auto;
       padding: 12px 6px 8px;
+      text-align: left;
     }
     .tree-root-node {
       display: inline-flex;
@@ -793,6 +829,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      text-align: left;
     }
     .inline-edit-box {
       margin-top: 10px;
@@ -820,9 +857,11 @@
       padding: 12px 14px;
       font-size: 0.88rem;
       color: #374151;
+      text-align: left;
     }
     .vision-box p {
       margin: 4px 0;
+      text-align: left;
     }
 
     .empty-state {
@@ -837,6 +876,7 @@
       border-bottom: 2px solid #1f2937;
       padding-bottom: 10px;
       margin-bottom: 14px;
+      text-align: left;
     }
     .pdf-summary-header h3 {
       margin: 0 0 4px;
@@ -848,7 +888,6 @@
       color: #4b5563;
     }
 
-    /* 固定在底部的 4 個主分頁按鈕列（仿記帳 App） */
     .bottom-tab-bar {
       position: fixed;
       left: 0;
@@ -1249,7 +1288,6 @@
     </section>
   </div>
 
-  <!-- 固定在底部的 4 個主分頁按鈕列 -->
   <nav class="bottom-tab-bar" aria-label="底部 4 個主分頁按鈕">
     <div class="bottom-tab-bar-inner">
       <button type="button" class="main-page-btn active" data-page="page-record" data-title="✍️ 門訓記錄" data-desc="R.S.V.P. 四步驟門訓會面填寫與即時整理">
@@ -1273,7 +1311,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v10";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v11";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1363,6 +1401,16 @@
     let undoStack = [];
     let isApplying = false;
     let hasUnsavedChanges = false;
+
+    // 去除每一行開頭多餘的半形／全形空白，確保靠左對齊
+    function cleanLeftAlignLines(text) {
+      return String(text || "")
+        .split("\n")
+        .map((line) => line.replace(/^[\s\u3000]+/, ""))
+        .filter((line, idx, arr) => !(line === "" && (idx === 0 || arr[idx - 1] === "")))
+        .join("\n")
+        .trim();
+    }
 
     function switchPage(pageId) {
       document.querySelectorAll(".main-page-btn").forEach((btn) => {
@@ -1894,21 +1942,21 @@
       if (vList.length > 0 || (fields.stepR && fields.stepR.trim())) {
         lines.push(`🔹 R — 複習（背誦經節 / 上週行動）`);
         vList.forEach((v) => {
-          lines.push(`  ${v.done ? "☑" : "☐"} ${v.ref}${v.text ? "：" + v.text : ""}`);
+          lines.push(`${v.done ? "☑" : "☐"} ${v.ref}${v.text ? "：" + v.text : ""}`);
         });
-        if (fields.stepR && fields.stepR.trim()) lines.push(fields.stepR.trim());
+        if (fields.stepR && fields.stepR.trim()) lines.push(cleanLeftAlignLines(fields.stepR));
         lines.push(``);
       }
 
       if (fields.stepS && fields.stepS.trim()) {
         lines.push(`🔹 S — 分享與神獨處`);
-        lines.push(fields.stepS.trim());
+        lines.push(cleanLeftAlignLines(fields.stepS));
         lines.push(``);
       }
 
       if (fields.stepV && fields.stepV.trim()) {
         lines.push(`🔹 V — 討論投入心力的對象`);
-        lines.push(fields.stepV.trim());
+        lines.push(cleanLeftAlignLines(fields.stepV));
         lines.push(``);
       }
 
@@ -1917,18 +1965,18 @@
         lines.push(`🔹 P — 彼此禱告與代禱事項`);
         pList.forEach((p) => {
           if (p.answered) {
-            lines.push(`  🙌 [已蒙應允 ${p.answeredDate || ""}] ${p.text}${p.testimony ? "（見證：" + p.testimony + "）" : ""}`);
+            lines.push(`🙌 [已蒙應允 ${p.answeredDate || ""}] ${p.text}${p.testimony ? "（見證：" + p.testimony + "）" : ""}`);
           } else {
-            lines.push(`  🙏 ${p.text}`);
+            lines.push(`🙏 ${p.text}`);
           }
         });
-        if (fields.stepP && fields.stepP.trim()) lines.push(fields.stepP.trim());
+        if (fields.stepP && fields.stepP.trim()) lines.push(cleanLeftAlignLines(fields.stepP));
         lines.push(``);
       }
 
       if (fields.victoryVerses && fields.victoryVerses.trim()) {
         lines.push(`✨ 得勝領域研讀經節：`);
-        lines.push(fields.victoryVerses.trim());
+        lines.push(cleanLeftAlignLines(fields.victoryVerses));
         lines.push(``);
       }
 
@@ -2243,6 +2291,7 @@
       document.getElementById("notebookViewTitle").textContent = `${mentee.name} 的歷次門訓筆記本內容`;
     }
 
+    // 上次承諾與代禱追蹤（逐行靠左對齊）
     function renderLastSessionRecall() {
       const recallBox = document.getElementById("lastSessionRecall");
       const activeMenteeId = document.getElementById("menteeSelect").value || (selectedMenteeId !== "ALL" ? selectedMenteeId : "");
@@ -2265,19 +2314,23 @@
       const last = sessions[0];
       const uncompletedVerses = (last.memoryVerses || [])
         .filter((v) => !v.done)
-        .map((v) => `☐ ${v.ref}`)
+        .map((v) => `☐ ${String(v.ref || "").trim()}`)
         .join("、");
       const actionParts = [];
       if (uncompletedVerses) actionParts.push(`待背熟經節：${uncompletedVerses}`);
-      if (last.fields.stepR && last.fields.stepR.trim()) actionParts.push(last.fields.stepR.trim());
+      if (last.fields.stepR && last.fields.stepR.trim()) {
+        actionParts.push(cleanLeftAlignLines(last.fields.stepR));
+      }
 
       const unAnsweredPrayers = (last.prayerItems || [])
         .filter((p) => !p.answered)
-        .map((p) => `🙏 ${p.text}`)
+        .map((p) => `🙏 ${String(p.text || "").trim()}`)
         .join("\n");
       const prayerParts = [];
-      if (unAnsweredPrayers) prayerParts.push(unAnsweredPrayers);
-      if (last.fields.stepP && last.fields.stepP.trim()) prayerParts.push(last.fields.stepP.trim());
+      if (unAnsweredPrayers) prayerParts.push(cleanLeftAlignLines(unAnsweredPrayers));
+      if (last.fields.stepP && last.fields.stepP.trim()) {
+        prayerParts.push(cleanLeftAlignLines(last.fields.stepP));
+      }
 
       recallBox.style.display = "block";
       document.getElementById("recallTitle").textContent = `📌 與「${mentee.name}」上次會面承諾與代禱追蹤`;
@@ -2398,6 +2451,7 @@
 
         const previewText = [s.fields.stepR, s.fields.stepS, s.fields.stepV, s.fields.stepP]
           .filter(Boolean)
+          .map((t) => cleanLeftAlignLines(t))
           .join(" ／ ");
         const previewDiv = document.createElement("div");
         previewDiv.className = "entry-preview";
@@ -2425,15 +2479,15 @@
         if (s.checks && s.checks.extraSendVerses) notes.push("✓ 寄給對方 3–5 處得勝領域經節進行簡單研讀");
 
         const sections = [
-          { label: "背誦經節勾選清單", val: versesSummary, isPrivate: false },
-          { label: "R — 複習（背誦經節 / 上週行動）", val: s.fields.stepR, isPrivate: false },
-          { label: "S — 分享與神獨處", val: s.fields.stepS, isPrivate: false },
-          { label: "V — 討論投入心力的對象", val: s.fields.stepV, isPrivate: false },
-          { label: "代禱事項與應允追蹤", val: prayersSummary, isPrivate: false },
-          { label: "P — 彼此禱告並為門訓對象禱告（近況分享）", val: s.fields.stepP, isPrivate: false },
-          { label: "補足方式勾選", val: notes.join("\n"), isPrivate: false },
-          { label: "3–5 處得勝領域經節與簡單研讀筆記", val: s.fields.victoryVerses, isPrivate: false },
-          { label: "🔒 門訓者專屬私密筆記（僅自己看，匯出/複製給門徒時不會包含）", val: s.fields.mentorPrivateNote, isPrivate: true }
+          { label: "背誦經節勾選清單", val: cleanLeftAlignLines(versesSummary), isPrivate: false },
+          { label: "R — 複習（背誦經節 / 上週行動）", val: cleanLeftAlignLines(s.fields.stepR), isPrivate: false },
+          { label: "S — 分享與神獨處", val: cleanLeftAlignLines(s.fields.stepS), isPrivate: false },
+          { label: "V — 討論投入心力的對象", val: cleanLeftAlignLines(s.fields.stepV), isPrivate: false },
+          { label: "代禱事項與應允追蹤", val: cleanLeftAlignLines(prayersSummary), isPrivate: false },
+          { label: "P — 彼此禱告並為門訓對象禱告（近況分享）", val: cleanLeftAlignLines(s.fields.stepP), isPrivate: false },
+          { label: "補足方式勾選", val: cleanLeftAlignLines(notes.join("\n")), isPrivate: false },
+          { label: "3–5 處得勝領域經節與簡單研讀筆記", val: cleanLeftAlignLines(s.fields.victoryVerses), isPrivate: false },
+          { label: "🔒 門訓者專屬私密筆記（僅自己看，匯出/複製給門徒時不會包含）", val: cleanLeftAlignLines(s.fields.mentorPrivateNote), isPrivate: true }
         ];
 
         let hasAnyDetail = false;
@@ -2659,27 +2713,27 @@
         if (Array.isArray(r.memoryVerses) && r.memoryVerses.length > 0) {
           lines.push(`背誦經節清單：`);
           r.memoryVerses.forEach((v) => {
-            lines.push(`  ${v.done ? "[已背熟]" : "[進行中]"} ${v.ref}${v.text ? "：" + v.text : ""}`);
+            lines.push(`${v.done ? "[已背熟]" : "[進行中]"} ${v.ref}${v.text ? "：" + v.text : ""}`);
           });
           lines.push(``);
         }
-        lines.push(`R（複習背誦經節／上週行動）：\n${r.fields.stepR || "（無）"}\n`);
-        lines.push(`S（分享與神獨處）：\n${r.fields.stepS || "（無）"}\n`);
-        lines.push(`V（討論投入心力的對象）：\n${r.fields.stepV || "（無）"}\n`);
+        lines.push(`R（複習背誦經節／上週行動）：\n${cleanLeftAlignLines(r.fields.stepR) || "（無）"}\n`);
+        lines.push(`S（分享與神獨處）：\n${cleanLeftAlignLines(r.fields.stepS) || "（無）"}\n`);
+        lines.push(`V（討論投入心力的對象）：\n${cleanLeftAlignLines(r.fields.stepV) || "（無）"}\n`);
         if (Array.isArray(r.prayerItems) && r.prayerItems.length > 0) {
           lines.push(`代禱事項追蹤：`);
           r.prayerItems.forEach((p) => {
             lines.push(
               p.answered
-                ? `  [已蒙應允 ${p.answeredDate || ""}] ${p.text}${p.testimony ? "（見證：" + p.testimony + "）" : ""}`
-                : `  [代禱中] ${p.text}`
+                ? `[已蒙應允 ${p.answeredDate || ""}] ${p.text}${p.testimony ? "（見證：" + p.testimony + "）" : ""}`
+                : `[代禱中] ${p.text}`
             );
           });
           lines.push(``);
         }
-        lines.push(`P（彼此禱告與近況分享）：\n${r.fields.stepP || "（無）"}\n`);
+        lines.push(`P（彼此禱告與近況分享）：\n${cleanLeftAlignLines(r.fields.stepP) || "（無）"}\n`);
         if (r.fields.victoryVerses) {
-          lines.push(`得勝領域 3–5 處經節與研讀：\n${r.fields.victoryVerses}\n`);
+          lines.push(`得勝領域 3–5 處經節與研讀：\n${cleanLeftAlignLines(r.fields.victoryVerses)}\n`);
         }
         lines.push(`========================================\n`);
       });
