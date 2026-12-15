@@ -18,6 +18,9 @@
       --danger-soft: #fef2f2;
       --success: #059669;
       --success-soft: #ecfdf5;
+      --private-bg: #fffbeb;
+      --private-border: #fcd34d;
+      --private-text: #92400e;
     }
 
     * {
@@ -330,7 +333,6 @@
       color: var(--muted);
     }
 
-    /* 背誦經節勾選清單 */
     .verse-checklist-box {
       background: #f9fafb;
       border: 1px solid var(--border);
@@ -438,6 +440,50 @@
 
     .check-row input[type="checkbox"] {
       margin-top: 4px;
+    }
+
+    /* 門訓者私密筆記欄位 */
+    .mentor-private-box {
+      background: var(--private-bg);
+      border: 1px solid var(--private-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+
+    .mentor-private-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mentor-private-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--private-text);
+    }
+
+    .private-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: var(--private-text);
+      border: 1px solid #f59e0b;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .mentor-private-box textarea {
+      background: #fffdf5;
+      border-color: #fde68a;
+    }
+
+    .mentor-private-box textarea:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
 
     .bottom-save-bar {
@@ -576,12 +622,21 @@
       white-space: pre-wrap;
     }
 
+    .entry-row.private-row {
+      background: var(--private-bg);
+      border-color: var(--private-border);
+    }
+
     .entry-row-label {
       font-weight: 700;
       color: var(--accent);
       font-size: 0.82rem;
       display: block;
       margin-bottom: 3px;
+    }
+
+    .entry-row.private-row .entry-row-label {
+      color: var(--private-text);
     }
 
     .empty-state {
@@ -623,11 +678,13 @@
       .meta-grid,
       .step-card,
       .extra-box,
+      .mentor-private-box,
       .bottom-save-bar,
       .history-tip,
       .search-bar,
       .entry-top button,
-      .inline-edit-box {
+      .inline-edit-box,
+      .entry-row.private-row {
         display: none !important;
       }
       .history-section {
@@ -738,11 +795,10 @@
       </div>
       <p class="step-desc">複習：背誦經節 / 上週行動。一起檢視上週承諾的順服行動與背誦經文狀況。</p>
 
-      <!-- 背誦經節勾選清單 -->
       <div class="verse-checklist-box">
         <div class="verse-checklist-header">
           <span>背誦經節勾選清單（勾選代表已背熟）</span>
-          <span id="verseProgressText" style="color: var(--accent);">0 / 0 已完成</span>
+          <span id="verseProgressText" style="color: var(--accent);">0 / 0 已背熟</span>
         </div>
         <div class="verse-add-row">
           <input type="text" id="newVerseRef" placeholder="經節出處（如：約翰福音 3:16）" />
@@ -796,6 +852,16 @@
       <textarea id="victoryVerses" placeholder="填入 3–5 處經文出處與簡短研讀問題，方便會後傳給對方..."></textarea>
     </section>
 
+    <!-- 門訓者專屬私密筆記欄位（只留給門訓者自己看，匯出/複製給門徒時不會帶出） -->
+    <section class="mentor-private-box">
+      <div class="mentor-private-header">
+        <h3>🔒 門訓者專屬私密筆記</h3>
+        <span class="private-pill">僅門訓者自己看 · 複製與匯出給門徒時不會包含</span>
+      </div>
+      <p class="step-desc" style="color: #78350f;">記錄你對這位門訓對象的觀察、帶領提醒、陪伴節奏或私下代禱心聲。</p>
+      <textarea id="mentorPrivateNote" placeholder="例如：他最近面對壓力較容易逃避，下次可溫柔陪伴他拆解第一步；私下為他的家庭關係代禱..."></textarea>
+    </section>
+
     <div class="bottom-save-bar">
       <span class="status-text" id="bottomStatusText">填寫完成後可按右側按鈕儲存，或直接一鍵複製傳給對方</span>
       <div class="btn-group">
@@ -813,7 +879,7 @@
       <div class="history-header">
         <h2 id="notebookViewTitle">全部門訓會面紀錄彙整</h2>
       </div>
-      <p class="history-tip">點選任何一筆紀錄即可展開詳細內容，也可按「一鍵複製」貼給對方、「修改」重新編輯或「刪除」。</p>
+      <p class="history-tip">點選任何一筆紀錄即可展開詳細內容；「一鍵複製」與「匯出 PDF / TXT」皆會自動排除門訓者私密筆記。</p>
       <div class="search-bar">
         <input type="text" id="searchInput" placeholder="在目前筆記本中搜尋日期、焦點、經節或禱告內容..." />
       </div>
@@ -823,9 +889,18 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v3";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v4";
 
-    const textFieldIds = ["meetingDate", "meetingTopic", "stepR", "stepS", "stepV", "stepP", "victoryVerses"];
+    const textFieldIds = [
+      "meetingDate",
+      "meetingTopic",
+      "stepR",
+      "stepS",
+      "stepV",
+      "stepP",
+      "victoryVerses",
+      "mentorPrivateNote"
+    ];
     const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
 
     let appData = {
@@ -833,9 +908,7 @@
       sessions: []
     };
 
-    // 目前表單中的背誦經節清單：[{ id, ref, text, done }]
     let currentMemoryVerses = [];
-
     let selectedMenteeId = "ALL";
     let expandedSessionIds = new Set();
     let undoStack = [];
@@ -949,7 +1022,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 背誦經節清單操作
     function addMemoryVerse() {
       const refInput = document.getElementById("newVerseRef");
       const textInput = document.getElementById("newVerseText");
@@ -1067,7 +1139,7 @@
       });
     }
 
-    // 產生給門訓對象看的純文字摘要（一鍵複製用）
+    // 產生給門訓對象的文字（刻意不包含 mentorPrivateNote）
     function formatShareText(menteeName, fields, checks, verses) {
       const lines = [];
       lines.push(`📖【R.S.V.P. 門訓會面紀錄】`);
@@ -1138,7 +1210,7 @@
       const menteeObj = appData.mentees.find((m) => m.id === form.menteeId);
       const name = menteeObj ? menteeObj.name : "門訓夥伴";
       const text = formatShareText(name, form.fields, form.checks, form.memoryVerses);
-      copyTextToClipboard(text, `已複製「${name}」的本次會面紀錄，可直接貼到 LINE / 訊息傳給對方！`);
+      copyTextToClipboard(text, `已複製「${name}」的紀錄（不含門訓者私密筆記），可直接傳給對方！`);
     }
 
     function addMentee() {
@@ -1286,7 +1358,8 @@
           stepS: "",
           stepV: "",
           stepP: "",
-          victoryVerses: ""
+          victoryVerses: "",
+          mentorPrivateNote: ""
         },
         checks: {
           extraMeetVerses: false,
@@ -1449,7 +1522,8 @@
             s.fields.stepS,
             s.fields.stepV,
             s.fields.stepP,
-            s.fields.victoryVerses
+            s.fields.victoryVerses,
+            s.fields.mentorPrivateNote
           ]
             .join(" ")
             .toLowerCase();
@@ -1489,7 +1563,7 @@
         copyBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           const txt = formatShareText(s.menteeName, s.fields, s.checks || {}, s.memoryVerses || []);
-          copyTextToClipboard(txt, `已複製「${s.menteeName}（${dateStr}）」的紀錄，可直接貼給對方！`);
+          copyTextToClipboard(txt, `已複製「${s.menteeName}（${dateStr}）」的紀錄（不含私密筆記），可直接貼給對方！`);
         });
 
         const toggleBtn = document.createElement("button");
@@ -1546,13 +1620,14 @@
         if (s.checks && s.checks.extraSendVerses) notes.push("✓ 寄給對方 3–5 處得勝領域經節進行簡單研讀");
 
         const sections = [
-          { label: "背誦經節勾選清單", val: versesSummary },
-          { label: "R — 複習（背誦經節 / 上週行動）", val: s.fields.stepR },
-          { label: "S — 分享與神獨處", val: s.fields.stepS },
-          { label: "V — 討論投入心力的對象", val: s.fields.stepV },
-          { label: "P — 彼此禱告並為門訓對象禱告（近況分享）", val: s.fields.stepP },
-          { label: "補足方式勾選", val: notes.join("\n") },
-          { label: "3–5 處得勝領域經節與簡單研讀筆記", val: s.fields.victoryVerses }
+          { label: "背誦經節勾選清單", val: versesSummary, isPrivate: false },
+          { label: "R — 複習（背誦經節 / 上週行動）", val: s.fields.stepR, isPrivate: false },
+          { label: "S — 分享與神獨處", val: s.fields.stepS, isPrivate: false },
+          { label: "V — 討論投入心力的對象", val: s.fields.stepV, isPrivate: false },
+          { label: "P — 彼此禱告並為門訓對象禱告（近況分享）", val: s.fields.stepP, isPrivate: false },
+          { label: "補足方式勾選", val: notes.join("\n"), isPrivate: false },
+          { label: "3–5 處得勝領域經節與簡單研讀筆記", val: s.fields.victoryVerses, isPrivate: false },
+          { label: "🔒 門訓者專屬私密筆記（僅自己看，匯出/複製給門徒時不會包含）", val: s.fields.mentorPrivateNote, isPrivate: true }
         ];
 
         let hasAnyDetail = false;
@@ -1560,7 +1635,7 @@
           if (sec.val && sec.val.trim()) {
             hasAnyDetail = true;
             const row = document.createElement("div");
-            row.className = "entry-row";
+            row.className = "entry-row" + (sec.isPrivate ? " private-row" : "");
             row.innerHTML = `<span class="entry-row-label">${escapeHtml(sec.label)}</span>${escapeHtml(sec.val)}`;
             body.appendChild(row);
           }
@@ -1594,7 +1669,7 @@
         (mentee.goal ? ` ｜ 渴望得勝領域：${mentee.goal}` : "") +
         ` ｜ 匯出日期：${new Date().toLocaleDateString("zh-TW")}`;
 
-      setStatus(`正在準備「${mentee.name}」的 PDF 紀錄（請在列印視窗選擇「另存為 PDF」）`);
+      setStatus(`正在準備「${mentee.name}」的 PDF 紀錄（已自動隱藏門訓者私密筆記）`);
 
       window.addEventListener(
         "afterprint",
@@ -1608,6 +1683,7 @@
       window.print();
     }
 
+    // 匯出單一門訓對象的 .txt（刻意不包含 mentorPrivateNote）
     function exportSingleNotebookTxt() {
       const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
       if (!mentee) return;
@@ -1618,7 +1694,7 @@
 
       let lines = [];
       lines.push(`========================================`);
-      lines.push(`【R.S.V.P. 門訓專屬筆記本】${mentee.name}`);
+      lines.push(`【R.S.V.P. 門訓紀錄】${mentee.name}`);
       if (mentee.goal) lines.push(`渴望得勝的領域／目標：${mentee.goal}`);
       lines.push(`累計會面次數：${records.length} 次`);
       lines.push(`匯出時間：${new Date().toLocaleString("zh-TW", { hour12: false })}`);
@@ -1649,10 +1725,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `RSVP門訓筆記本_${mentee.name}_${new Date().toISOString().slice(0, 10)}.txt`;
+      a.download = `RSVP門訓紀錄_${mentee.name}_${new Date().toISOString().slice(0, 10)}.txt`;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus(`已匯出「${mentee.name}」的專屬筆記本 (.txt)`);
+      setStatus(`已匯出「${mentee.name}」的紀錄 (.txt，不含門訓者私密筆記)`);
     }
 
     function exportAllJson() {
@@ -1667,7 +1743,7 @@
       a.download = `RSVP_全部門訓筆記本備份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("已匯出全部門訓筆記本 JSON 備份");
+      setStatus("已匯出全部門訓筆記本 JSON 備份（含門訓者私密筆記）");
     }
 
     function importJsonFile(file) {
