@@ -621,6 +621,7 @@
       color: var(--private-text);
     }
 
+    /* 為門徒代求頁面樣式 */
     .intercede-grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -635,10 +636,13 @@
       margin-bottom: 12px;
       cursor: pointer;
     }
-    .intercede-card.expanded {
-      background: #ffffff;
-      border-color: #a78bfa;
-      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.08);
+    .intercede-detail-panel {
+      display: none;
+      gap: 8px;
+      font-size: 0.92rem;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e9d5ff;
     }
     .intercede-badge {
       font-size: 0.76rem;
@@ -1274,7 +1278,7 @@
         <div class="step-header">
           <h2 style="margin:0; font-size:1.12rem;">歷次代求紀錄列表</h2>
         </div>
-        <p class="step-desc">點選任一筆代求卡片即可展開或收合完整內容，也可按「修改」補充禱告後的轉變或「刪除」。</p>
+        <p class="step-desc">點選每張卡片的「展開內容／收合內容」按鈕，或直接點選卡片即可切換展開／收合。</p>
         <div id="intercedeListContainer"></div>
       </section>
     </section>
@@ -1405,7 +1409,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v16";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v18";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1492,7 +1496,6 @@
     let currentPrayerItems = [];
     let selectedMenteeId = "ALL";
     let expandedSessionIds = new Set();
-    let expandedIntercedeIds = new Set();
     let undoStack = [];
     let isApplying = false;
     let hasUnsavedChanges = false;
@@ -1553,7 +1556,6 @@
         appData: JSON.parse(JSON.stringify(appData)),
         selectedMenteeId,
         expandedIds: Array.from(expandedSessionIds),
-        expandedIntercedeIds: Array.from(expandedIntercedeIds),
         form: getFormState(),
         intercedeForm: getIntercedeFormState()
       };
@@ -1575,7 +1577,6 @@
       if (!Array.isArray(appData.intercessions)) appData.intercessions = [];
       selectedMenteeId = snapshot.selectedMenteeId || "ALL";
       expandedSessionIds = new Set(snapshot.expandedIds || []);
-      expandedIntercedeIds = new Set(snapshot.expandedIntercedeIds || []);
       persistData();
       renderAll();
       applyFormState(snapshot.form);
@@ -1754,7 +1755,6 @@
         appData.intercessions.unshift(record);
       }
 
-      expandedIntercedeIds.add(record.id);
       document.body.dataset.editingIntercedeId = record.id;
       selectedMenteeId = menteeObj.id;
       persistData();
@@ -1784,7 +1784,6 @@
     function deleteIntercedeRecord(id) {
       pushUndoSnapshot(getFullSnapshot());
       appData.intercessions = appData.intercessions.filter((i) => i.id !== id);
-      expandedIntercedeIds.delete(id);
       if (document.body.dataset.editingIntercedeId === id) {
         document.body.dataset.editingIntercedeId = "";
       }
@@ -1793,13 +1792,20 @@
       setStatus("已刪除該筆代求紀錄（可按「復原上一步」救回）");
     }
 
-    function toggleIntercedeExpand(id) {
-      if (expandedIntercedeIds.has(id)) {
-        expandedIntercedeIds.delete(id);
+    // 直接切換該張代求卡片的展開／收合（display: grid / none）
+    function toggleCardPanelDirect(card, panel, btn) {
+      const isCurrentlyOpen = panel.style.display === "grid";
+      if (isCurrentlyOpen) {
+        panel.style.display = "none";
+        card.style.background = "#faf5ff";
+        card.style.borderColor = "#ddd6fe";
+        if (btn) btn.textContent = "展開內容";
       } else {
-        expandedIntercedeIds.add(id);
+        panel.style.display = "grid";
+        card.style.background = "#ffffff";
+        card.style.borderColor = "#a78bfa";
+        if (btn) btn.textContent = "收合內容";
       }
-      renderIntercedeList();
     }
 
     function renderIntercedeList() {
@@ -1818,10 +1824,8 @@
 
       container.innerHTML = "";
       list.forEach((item) => {
-        const isExpanded = expandedIntercedeIds.has(item.id);
         const card = document.createElement("article");
-        card.className = "intercede-card" + (isExpanded ? " expanded" : "");
-        card.addEventListener("click", () => toggleIntercedeExpand(item.id));
+        card.className = "intercede-card";
 
         const top = document.createElement("div");
         top.className = "entry-top";
@@ -1832,55 +1836,33 @@
         titleDiv.innerHTML =
           `<strong>🙏 ${escapeHtml(item.menteeName)} · ${escapeHtml(item.date || "未填日期")}</strong> ` +
           `<span class="intercede-badge">${escapeHtml(topicPreview)}</span>` +
-          `<span>最後更新：${escapeHtml(item.updatedAt || "")}（點擊卡片可${isExpanded ? "收合" : "展開"}詳情）</span>`;
+          `<span>最後更新：${escapeHtml(item.updatedAt || "")}</span>`;
 
         const btns = document.createElement("div");
         btns.className = "btn-group";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "primary";
+        toggleBtn.textContent = "展開內容";
 
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "success";
         copyBtn.textContent = "複製代求";
-        copyBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const txt = [
-            `🙏【為 ${item.menteeName} 代求】${item.date || ""}`,
-            item.topic ? `禱告主題及方向：\n${cleanLeftAlignLines(item.topic)}` : "",
-            item.reception ? `領受：\n${cleanLeftAlignLines(item.reception)}` : "",
-            item.transformation ? `禱告後的轉變：\n${cleanLeftAlignLines(item.transformation)}` : ""
-          ]
-            .filter(Boolean)
-            .join("\n\n");
-          copyTextToClipboard(txt, `已複製為「${item.menteeName}」的代求紀錄`);
-        });
 
         const editBtn = document.createElement("button");
         editBtn.type = "button";
         editBtn.textContent = "修改";
-        editBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          editIntercedeRecord(item.id);
-        });
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "danger";
         delBtn.textContent = "刪除";
-        delBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          deleteIntercedeRecord(item.id);
-        });
-
-        btns.appendChild(copyBtn);
-        btns.appendChild(editBtn);
-        btns.appendChild(delBtn);
-        top.appendChild(titleDiv);
-        top.appendChild(btns);
-        card.appendChild(top);
 
         const body = document.createElement("div");
-        body.className = "entry-body";
-        body.addEventListener("click", (e) => e.stopPropagation());
+        body.className = "intercede-detail-panel";
+        body.style.display = "none";
 
         const rows = [
           { label: "日期", val: item.date },
@@ -1907,6 +1889,45 @@
           body.appendChild(emptyRow);
         }
 
+        const handleToggle = (e) => {
+          if (e) e.stopPropagation();
+          toggleCardPanelDirect(card, body, toggleBtn);
+        };
+
+        toggleBtn.addEventListener("click", handleToggle);
+        card.addEventListener("click", handleToggle);
+        body.addEventListener("click", (e) => e.stopPropagation());
+
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const txt = [
+            `🙏【為 ${item.menteeName} 代求】${item.date || ""}`,
+            item.topic ? `禱告主題及方向：\n${cleanLeftAlignLines(item.topic)}` : "",
+            item.reception ? `領受：\n${cleanLeftAlignLines(item.reception)}` : "",
+            item.transformation ? `禱告後的轉變：\n${cleanLeftAlignLines(item.transformation)}` : ""
+          ]
+            .filter(Boolean)
+            .join("\n\n");
+          copyTextToClipboard(txt, `已複製為「${item.menteeName}」的代求紀錄`);
+        });
+
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          editIntercedeRecord(item.id);
+        });
+
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteIntercedeRecord(item.id);
+        });
+
+        btns.appendChild(toggleBtn);
+        btns.appendChild(copyBtn);
+        btns.appendChild(editBtn);
+        btns.appendChild(delBtn);
+        top.appendChild(titleDiv);
+        top.appendChild(btns);
+        card.appendChild(top);
         card.appendChild(body);
         container.appendChild(card);
       });
