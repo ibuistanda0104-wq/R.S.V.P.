@@ -250,7 +250,6 @@
       color: #fff;
     }
 
-    /* 上次承諾提醒卡（完整靠左對齊） */
     .last-session-recall {
       background: var(--recall-bg);
       border: 1px solid var(--recall-border);
@@ -807,20 +806,24 @@
       color: #334155;
     }
 
-    .add-mentee-bar {
+    /* 門徒建立與編輯表單格線 */
+    .mentee-form-grid {
       display: grid;
-      grid-template-columns: 1fr 1.1fr 0.8fr auto;
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
       margin-bottom: 10px;
+      text-align: left;
     }
-    @media (max-width: 760px) {
-      .add-mentee-bar {
-        grid-template-columns: 1fr;
-      }
+    .next-date-box {
+      display: none;
     }
+    .next-date-box.show {
+      display: block;
+    }
+
     .mentee-manage-card {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 10px;
       background: #fafafa;
@@ -833,21 +836,16 @@
     }
     .inline-edit-box {
       margin-top: 10px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px dashed #93c5fd;
       display: none;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
-      grid-template-columns: 1fr 1.1fr 0.8fr auto auto auto;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      align-items: end;
     }
     .inline-edit-box.open {
       display: grid;
-    }
-    @media (max-width: 760px) {
-      .inline-edit-box.open {
-        grid-template-columns: 1fr;
-      }
     }
 
     .vision-box {
@@ -1238,21 +1236,41 @@
         <div class="step-header">
           <h2 style="margin:0; font-size:1.12rem;">＋ 建立新門訓對象專屬筆記本</h2>
         </div>
-        <div class="add-mentee-bar">
-          <input type="text" id="newMenteeName" placeholder="輸入新門訓對象姓名（如：王小明）..." />
-          <input type="text" id="newMenteeGoal" placeholder="渴望得勝的領域或門訓目標（選填）..." />
-          <select id="newMenteeCadence" title="設定門訓會面週期">
-            <option value="7">每週一次（7天）</option>
-            <option value="14">雙週一次（14天）</option>
-            <option value="30">每月一次（30天）</option>
-            <option value="0">不固定週期</option>
-          </select>
-          <button type="button" class="primary" id="addMenteeBtn">建立筆記本</button>
+        <div class="mentee-form-grid">
+          <div>
+            <label for="newMenteeName">門訓對象姓名</label>
+            <input type="text" id="newMenteeName" placeholder="例如：王小明、陳慶慶..." />
+          </div>
+          <div>
+            <label for="newMenteeGoal">渴望得勝的領域或目標（選填）</label>
+            <input type="text" id="newMenteeGoal" placeholder="例如：穩定靈修、人際關係..." />
+          </div>
+          <div>
+            <label for="newMenteeFirstDate">第一次門訓日期</label>
+            <input type="date" id="newMenteeFirstDate" />
+          </div>
+          <div>
+            <label for="newMenteeCadence">多久一次（門訓週期）</label>
+            <select id="newMenteeCadence">
+              <option value="7">每週一次（7天）</option>
+              <option value="14">雙週一次（14天）</option>
+              <option value="30">每月一次（30天）</option>
+              <option value="0">不固定週期</option>
+            </select>
+          </div>
+          <div class="next-date-box" id="newNextDateBox">
+            <label for="newMenteeNextDate">下次門訓日期（不固定時選填）</label>
+            <input type="date" id="newMenteeNextDate" />
+          </div>
         </div>
-        <label class="check-row" style="margin:0;">
-          <input type="checkbox" id="newMenteeIsMultiplier" />
-          <span>🌱 已開始帶門訓（在樹狀家譜中標記為倍增者）</span>
-        </label>
+
+        <div class="sub-toolbar" style="padding:8px 0 0; margin:0; border:none; background:transparent;">
+          <label class="check-row" style="margin:0;">
+            <input type="checkbox" id="newMenteeIsMultiplier" />
+            <span>🌱 已開始帶門訓（在樹狀家譜中標記為倍增者）</span>
+          </label>
+          <button type="button" class="primary" id="addMenteeBtn">＋ 建立筆記本</button>
+        </div>
       </div>
 
       <div class="card">
@@ -1311,7 +1329,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v11";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v12";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1402,7 +1420,6 @@
     let isApplying = false;
     let hasUnsavedChanges = false;
 
-    // 去除每一行開頭多餘的半形／全形空白，確保靠左對齊
     function cleanLeftAlignLines(text) {
       return String(text || "")
         .split("\n")
@@ -2007,15 +2024,20 @@
       copyTextToClipboard(text, `已複製「${name}」的紀錄（不含門訓者私密筆記），可直接傳給對方！`);
     }
 
+    // 建立新門訓對象（含第一次門訓日期 + 不固定時選填下次門訓日期）
     function addMentee() {
       const nameInput = document.getElementById("newMenteeName");
       const goalInput = document.getElementById("newMenteeGoal");
+      const firstDateInput = document.getElementById("newMenteeFirstDate");
       const cadenceSelect = document.getElementById("newMenteeCadence");
+      const nextDateInput = document.getElementById("newMenteeNextDate");
       const multCheck = document.getElementById("newMenteeIsMultiplier");
 
       const name = nameInput.value.trim();
       const goal = goalInput.value.trim();
-      const cadenceDays = parseInt(cadenceSelect.value, 10) || 0;
+      const firstMeetingDate = firstDateInput.value || new Date().toISOString().split("T")[0];
+      const cadenceDays = parseInt(cadenceSelect.value, 10);
+      const nextMeetingDate = cadenceDays === 0 ? nextDateInput.value || "" : "";
       const isMultiplier = multCheck.checked;
 
       if (!name) {
@@ -2030,7 +2052,9 @@
         id: "mentee_" + Date.now(),
         name,
         goal,
-        cadenceDays,
+        firstMeetingDate,
+        cadenceDays: isNaN(cadenceDays) ? 7 : cadenceDays,
+        nextMeetingDate,
         isMultiplier,
         createdAt: new Date().toLocaleDateString("zh-TW")
       };
@@ -2041,6 +2065,7 @@
 
       nameInput.value = "";
       goalInput.value = "";
+      nextDateInput.value = "";
       multCheck.checked = false;
       renderAll();
       resetFormForMentee(newMentee.id);
@@ -2058,7 +2083,9 @@
           id: "mentee_" + Date.now(),
           name: "一般門訓對象",
           goal: "",
+          firstMeetingDate: new Date().toISOString().split("T")[0],
           cadenceDays: 7,
+          nextMeetingDate: "",
           isMultiplier: false,
           createdAt: new Date().toLocaleDateString("zh-TW")
         };
@@ -2264,34 +2291,45 @@
       banner.style.display = "flex";
       document.getElementById("bannerTitle").textContent =
         `${mentee.isMultiplier ? "🌱" : "📘"} ${mentee.name} 的專屬門訓筆記本（共 ${mSessions.length} 次會面）`;
-      document.getElementById("bannerSubtitle").textContent = mentee.goal
-        ? `渴望得勝的領域／目標：${mentee.goal}`
-        : "尚未設定渴望得勝的領域";
+
+      const firstDateStr = mentee.firstMeetingDate ? `第一次門訓：${mentee.firstMeetingDate}` : "";
+      const goalStr = mentee.goal ? `渴望得勝領域：${mentee.goal}` : "";
+      document.getElementById("bannerSubtitle").textContent =
+        [firstDateStr, goalStr].filter(Boolean).join(" ｜ ") || "尚未設定第一次門訓日期與渴望得勝領域";
 
       const cadenceEl = document.getElementById("bannerCadence");
-      const cadenceDays = Number(mentee.cadenceDays || 0);
+      const cadenceDays = Number(mentee.cadenceDays ?? 7);
       const cadenceLabel =
         cadenceDays === 7 ? "每週一次" : cadenceDays === 14 ? "雙週一次" : cadenceDays === 30 ? "每月一次" : "不固定週期";
 
-      if (mSessions.length > 0 && mSessions[0].fields.meetingDate) {
-        const lastDate = new Date(mSessions[0].fields.meetingDate + "T00:00:00");
+      const refDate =
+        (mSessions.length > 0 && mSessions[0].fields.meetingDate) || mentee.firstMeetingDate || "";
+
+      let statusText = `週期：${cadenceLabel}`;
+      let isOverdue = false;
+
+      if (refDate) {
+        const lastDate = new Date(refDate + "T00:00:00");
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         const diffDays = Math.max(0, Math.floor((today - lastDate) / (1000 * 60 * 60 * 24)));
-        const isOverdue = cadenceDays > 0 && diffDays >= cadenceDays;
-        cadenceEl.className = "cadence-badge" + (isOverdue ? " overdue" : "");
-        cadenceEl.textContent =
-          `週期：${cadenceLabel} ｜ 距離上次會面（${mSessions[0].fields.meetingDate}）已過 ${diffDays} 天` +
-          (isOverdue ? "（⏰ 該安排下次門訓約見囉！）" : "");
-      } else {
-        cadenceEl.className = "cadence-badge";
-        cadenceEl.textContent = `週期：${cadenceLabel} ｜ 尚未有會面日期紀錄`;
+        statusText += ` ｜ 距離上次日期（${refDate}）已過 ${diffDays} 天`;
+        if (cadenceDays > 0 && diffDays >= cadenceDays) {
+          isOverdue = true;
+          statusText += "（⏰ 該安排下次門訓約見囉！）";
+        }
       }
+
+      if (cadenceDays === 0 && mentee.nextMeetingDate) {
+        statusText += ` ｜ 下次門訓日期：${mentee.nextMeetingDate}`;
+      }
+
+      cadenceEl.className = "cadence-badge" + (isOverdue ? " overdue" : "");
+      cadenceEl.textContent = statusText;
 
       document.getElementById("notebookViewTitle").textContent = `${mentee.name} 的歷次門訓筆記本內容`;
     }
 
-    // 上次承諾與代禱追蹤（逐行靠左對齊）
     function renderLastSessionRecall() {
       const recallBox = document.getElementById("lastSessionRecall");
       const activeMenteeId = document.getElementById("menteeSelect").value || (selectedMenteeId !== "ALL" ? selectedMenteeId : "");
@@ -2561,17 +2599,23 @@
       container.innerHTML = "";
       appData.mentees.forEach((m) => {
         const count = appData.sessions.filter((s) => s.menteeId === m.id).length;
-        const cadenceDays = Number(m.cadenceDays || 0);
+        const cadenceDays = Number(m.cadenceDays ?? 7);
         const cadenceLabel =
           cadenceDays === 7 ? "每週一次" : cadenceDays === 14 ? "雙週一次" : cadenceDays === 30 ? "每月一次" : "不固定週期";
+
+        const details = [];
+        if (m.firstMeetingDate) details.push(`第一次門訓：${m.firstMeetingDate}`);
+        details.push(`週期：${cadenceLabel}`);
+        if (cadenceDays === 0 && m.nextMeetingDate) details.push(`下次門訓：${m.nextMeetingDate}`);
+        if (m.goal) details.push(`目標：${m.goal}`);
 
         const card = document.createElement("div");
         card.className = "mentee-manage-card";
 
         const info = document.createElement("div");
         info.innerHTML =
-          `<strong>${m.isMultiplier ? "🌱" : "📘"} ${escapeHtml(m.name)}</strong>（共 ${count} 次紀錄 · ${cadenceLabel}）` +
-          `<div style="font-size:0.84rem;color:#6b7280;">目標：${escapeHtml(m.goal || "未設定")}</div>`;
+          `<strong>${m.isMultiplier ? "🌱" : "📘"} ${escapeHtml(m.name)}</strong>（共 ${count} 次紀錄）` +
+          `<div style="font-size:0.84rem;color:#6b7280;">${escapeHtml(details.join(" ｜ "))}</div>`;
 
         const btns = document.createElement("div");
         btns.className = "btn-group";
@@ -2609,29 +2653,60 @@
         const editBox = document.createElement("div");
         editBox.className = "inline-edit-box";
         editBox.innerHTML = `
-          <input type="text" class="edit-name" value="${escapeHtml(m.name)}" placeholder="對象姓名" />
-          <input type="text" class="edit-goal" value="${escapeHtml(m.goal || "")}" placeholder="渴望得勝領域" />
-          <select class="edit-cadence">
-            <option value="7" ${cadenceDays === 7 ? "selected" : ""}>每週一次（7天）</option>
-            <option value="14" ${cadenceDays === 14 ? "selected" : ""}>雙週一次（14天）</option>
-            <option value="30" ${cadenceDays === 30 ? "selected" : ""}>每月一次（30天）</option>
-            <option value="0" ${cadenceDays === 0 ? "selected" : ""}>不固定週期</option>
-          </select>
-          <label class="check-row" style="margin:0; font-size:0.82rem;">
-            <input type="checkbox" class="edit-mult" ${m.isMultiplier ? "checked" : ""} />
-            <span>已帶門訓</span>
-          </label>
-          <button type="button" class="primary save-edit">儲存</button>
-          <button type="button" class="cancel-edit">取消</button>
+          <div>
+            <label>對象姓名</label>
+            <input type="text" class="edit-name" value="${escapeHtml(m.name)}" />
+          </div>
+          <div>
+            <label>渴望得勝領域</label>
+            <input type="text" class="edit-goal" value="${escapeHtml(m.goal || "")}" />
+          </div>
+          <div>
+            <label>第一次門訓日期</label>
+            <input type="date" class="edit-first-date" value="${escapeHtml(m.firstMeetingDate || "")}" />
+          </div>
+          <div>
+            <label>多久一次</label>
+            <select class="edit-cadence">
+              <option value="7" ${cadenceDays === 7 ? "selected" : ""}>每週一次（7天）</option>
+              <option value="14" ${cadenceDays === 14 ? "selected" : ""}>雙週一次（14天）</option>
+              <option value="30" ${cadenceDays === 30 ? "selected" : ""}>每月一次（30天）</option>
+              <option value="0" ${cadenceDays === 0 ? "selected" : ""}>不固定週期</option>
+            </select>
+          </div>
+          <div class="edit-next-wrap" style="display:${cadenceDays === 0 ? "block" : "none"};">
+            <label>下次門訓日期</label>
+            <input type="date" class="edit-next-date" value="${escapeHtml(m.nextMeetingDate || "")}" />
+          </div>
+          <div>
+            <label class="check-row" style="margin:0 0 8px; font-size:0.84rem;">
+              <input type="checkbox" class="edit-mult" ${m.isMultiplier ? "checked" : ""} />
+              <span>🌱 已開始帶門訓</span>
+            </label>
+            <div class="btn-group">
+              <button type="button" class="primary save-edit">儲存</button>
+              <button type="button" class="cancel-edit">取消</button>
+            </div>
+          </div>
         `;
+
+        const editCadenceEl = editBox.querySelector(".edit-cadence");
+        const editNextWrap = editBox.querySelector(".edit-next-wrap");
+        editCadenceEl.addEventListener("change", () => {
+          editNextWrap.style.display = parseInt(editCadenceEl.value, 10) === 0 ? "block" : "none";
+        });
 
         editBtn.addEventListener("click", () => editBox.classList.toggle("open"));
         editBox.querySelector(".cancel-edit").addEventListener("click", () => editBox.classList.remove("open"));
         editBox.querySelector(".save-edit").addEventListener("click", () => {
           const newName = editBox.querySelector(".edit-name").value.trim();
           const newGoal = editBox.querySelector(".edit-goal").value.trim();
-          const newCadence = parseInt(editBox.querySelector(".edit-cadence").value, 10) || 0;
+          const newFirstDate = editBox.querySelector(".edit-first-date").value || "";
+          const newCadence = parseInt(editCadenceEl.value, 10);
+          const newNextDate =
+            newCadence === 0 ? editBox.querySelector(".edit-next-date").value || "" : "";
           const newMult = editBox.querySelector(".edit-mult").checked;
+
           if (!newName) {
             setStatus("對象姓名不能為空");
             return;
@@ -2639,8 +2714,11 @@
           pushUndoSnapshot(getFullSnapshot());
           m.name = newName;
           m.goal = newGoal;
-          m.cadenceDays = newCadence;
+          m.firstMeetingDate = newFirstDate;
+          m.cadenceDays = isNaN(newCadence) ? 7 : newCadence;
+          m.nextMeetingDate = newNextDate;
           m.isMultiplier = newMult;
+
           appData.sessions.forEach((s) => {
             if (s.menteeId === m.id) s.menteeName = newName;
           });
@@ -2673,6 +2751,7 @@
       document.getElementById("pdfTitle").textContent = `📘 ${mentee.name} — R.S.V.P. 四步驟門訓紀錄`;
       document.getElementById("pdfMeta").textContent =
         `累計會面：${count} 次` +
+        (mentee.firstMeetingDate ? ` ｜ 第一次門訓：${mentee.firstMeetingDate}` : "") +
         (mentee.goal ? ` ｜ 渴望得勝領域：${mentee.goal}` : "") +
         ` ｜ 匯出日期：${new Date().toLocaleDateString("zh-TW")}`;
 
@@ -2701,6 +2780,10 @@
       let lines = [];
       lines.push(`========================================`);
       lines.push(`【R.S.V.P. 門訓紀錄】${mentee.name}`);
+      if (mentee.firstMeetingDate) lines.push(`第一次門訓日期：${mentee.firstMeetingDate}`);
+      if (Number(mentee.cadenceDays) === 0 && mentee.nextMeetingDate) {
+        lines.push(`下次門訓日期：${mentee.nextMeetingDate}`);
+      }
       if (mentee.goal) lines.push(`渴望得勝的領域／目標：${mentee.goal}`);
       lines.push(`累計會面次數：${records.length} 次`);
       lines.push(`匯出時間：${new Date().toLocaleString("zh-TW", { hour12: false })}`);
@@ -2813,8 +2896,19 @@
       btn.addEventListener("click", () => switchPage(btn.dataset.page));
     });
 
+    // 新增門訓對象時，選擇「不固定週期」才顯示「下次門訓日期」欄位
+    const newCadenceEl = document.getElementById("newMenteeCadence");
+    const newNextDateBox = document.getElementById("newNextDateBox");
+    function syncNewNextDateBox() {
+      newNextDateBox.classList.toggle("show", parseInt(newCadenceEl.value, 10) === 0);
+    }
+    newCadenceEl.addEventListener("change", syncNewNextDateBox);
+    syncNewNextDateBox();
+
     loadData();
-    document.getElementById("meetingDate").value = new Date().toISOString().split("T")[0];
+    const todayStr = new Date().toISOString().split("T")[0];
+    document.getElementById("meetingDate").value = todayStr;
+    document.getElementById("newMenteeFirstDate").value = todayStr;
 
     let snapshotBeforeTyping = getFullSnapshot();
     [...textFieldIds, ...checkboxIds].forEach((id) => {
