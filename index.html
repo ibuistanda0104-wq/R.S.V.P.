@@ -1,35 +1,2442 @@
-const CACHE_NAME = "rsvp-discipleship-cache-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>R.S.V.P. 四步驟門訓專屬筆記本</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --placeholder: #9ca3af;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --private-bg: #fffbeb;
+      --private-border: #fcd34d;
+      --private-text: #92400e;
+      --recall-bg: #f0f9ff;
+      --recall-border: #bae6fd;
+    }
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
-});
+    * { box-sizing: border-box; }
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return (
-        cached ||
-        fetch(event.request)
-          .then((res) => {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-            return res;
-          })
-          .catch(() => caches.match("./index.html"))
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .subtitle { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; }
+
+    .vision-box {
+      background: #f9fafb;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #374151;
+    }
+    .vision-box p { margin: 3px 0; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover:not(:disabled) { border-color: #cbd5e1; background: #f8fafc; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.primary:hover:not(:disabled) { background: #1d4ed8; }
+    button.success { background: var(--success-soft); border-color: #a7f3d0; color: var(--success); font-weight: 600; }
+    button.danger { color: var(--danger); border-color: #fecaca; background: var(--danger-soft); }
+
+    .status-text { font-size: 0.84rem; color: var(--accent); font-weight: 600; }
+    .unsaved-badge {
+      display: none;
+      font-size: 0.78rem;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .unsaved-badge.show { display: inline-block; }
+
+    .notebook-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-top h2 { margin: 0; font-size: 1.15rem; }
+
+    .add-mentee-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 0.8fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .add-mentee-options {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #374151;
+    }
+    @media (max-width: 760px) {
+      .add-mentee-bar { grid-template-columns: 1fr; }
+    }
+
+    .notebook-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .notebook-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .notebook-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .notebook-tab .count-pill {
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .notebook-tab.active .count-pill { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+    /* 倍增家譜視覺化區塊 */
+    .genealogy-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .genealogy-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .genealogy-tree {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .gen-node {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      min-width: 180px;
+    }
+    .gen-node.multiplier {
+      border-color: #34d399;
+      background: #ecfdf5;
+    }
+    .gen-node-head { font-weight: 700; color: #1e293b; }
+    .gen-node-sub { font-size: 0.78rem; color: #475569; margin-top: 3px; }
+
+    .active-notebook-banner {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .banner-info strong { font-size: 1rem; color: #1e3a8a; display: block; }
+    .banner-info span { font-size: 0.85rem; color: #2563eb; display: block; margin-top: 2px; }
+    .cadence-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .cadence-badge.overdue { background: #fee2e2; color: #b91c1c; }
+
+    .inline-edit-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: none;
+      gap: 8px;
+      width: 100%;
+      grid-template-columns: 1fr 1.1fr 0.8fr auto auto auto;
+      align-items: center;
+    }
+    .inline-edit-box.open { display: grid; }
+    @media (max-width: 760px) {
+      .inline-edit-box.open { grid-template-columns: 1fr; }
+    }
+
+    /* 上次承諾自動帶入提醒卡 */
+    .last-session-recall {
+      background: var(--recall-bg);
+      border: 1px solid var(--recall-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .recall-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #0369a1;
+    }
+    .recall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .recall-item {
+      background: #fff;
+      border: 1px solid #e0f2fe;
+      border-radius: 8px;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+    }
+    .recall-item strong { display: block; color: #0284c7; font-size: 0.8rem; margin-bottom: 2px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    input::placeholder, textarea::placeholder { color: var(--placeholder); }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .step-title { font-size: 1.05rem; font-weight: 700; color: #111827; }
+    .step-badge {
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .step-desc { margin: 0 0 10px; font-size: 0.88rem; color: var(--muted); }
+
+    /* 快速標籤列 */
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .quick-tag-btn {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      color: #374151;
+    }
+    .quick-tag-btn:hover { background: #e5e7eb; }
+
+    /* 勾選清單共用（背誦經節 & 代禱見證清單） */
+    .checklist-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .verse-add-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.6fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .prayer-add-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) {
+      .verse-add-row, .prayer-add-row { grid-template-columns: 1fr; }
+    }
+
+    .check-list-items { display: grid; gap: 6px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .check-item.done { background: #f0fdf4; border-color: #bbf7d0; }
+    .check-item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .check-item-main input[type="checkbox"] { margin-top: 4px; }
+    .check-item-text { font-size: 0.9rem; }
+    .check-item.done .verse-strike { text-decoration: line-through; color: var(--muted); }
+    .ref-tag { font-weight: 700; color: var(--accent); margin-right: 6px; }
+    .answered-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #047857;
+      background: #d1fae5;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .testimony-note {
+      display: block;
+      font-size: 0.82rem;
+      color: #065f46;
+      margin-top: 3px;
+    }
+    .item-actions { display: flex; gap: 4px; }
+    .item-actions button { padding: 3px 8px; font-size: 0.78rem; }
+
+    /* 經文庫主題列 */
+    .topic-pack-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+      align-items: center;
+    }
+    .topic-pack-label { font-size: 0.82rem; font-weight: 600; color: #4b5563; }
+    .topic-pack-btn {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .extra-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .extra-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 0.9rem;
+    }
+    .check-row input[type="checkbox"] { margin-top: 4px; }
+
+    .mentor-private-box {
+      background: var(--private-bg);
+      border: 1px solid var(--private-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .mentor-private-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .mentor-private-header h3 { margin: 0; font-size: 1.05rem; color: var(--private-text); }
+    .private-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: var(--private-text);
+      border: 1px solid #f59e0b;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .mentor-private-box textarea { background: #fffdf5; border-color: #fde68a; }
+
+    .bottom-save-bar {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 見證牆與歷史紀錄區 */
+    .history-section {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .history-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .history-header h2 { margin: 0; font-size: 1.15rem; }
+    .history-tip { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); }
+    .search-bar { margin-bottom: 14px; }
+
+    .testimony-wall {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .testimony-wall h3 { margin: 0 0 8px; font-size: 1rem; color: #065f46; }
+    .testimony-wall-list { display: grid; gap: 6px; font-size: 0.88rem; }
+    .testimony-wall-item {
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .pdf-summary-header {
+      display: none;
+      border-bottom: 2px solid #1f2937;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .pdf-summary-header h3 { margin: 0 0 4px; font-size: 1.25rem; }
+    .pdf-summary-header p { margin: 2px 0; font-size: 0.9rem; color: #4b5563; }
+
+    .notebook-entry {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+    .notebook-entry.expanded {
+      background: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+    }
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .entry-title { flex: 1; min-width: 220px; }
+    .entry-title strong { font-size: 1.02rem; color: #111827; }
+    .entry-title span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+    .entry-preview {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #4b5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notebook-entry.expanded .entry-preview { display: none; }
+
+    .entry-body {
+      display: none;
+      gap: 8px;
+      font-size: 0.92rem;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .notebook-entry.expanded .entry-body { display: grid; }
+
+    .entry-row {
+      background: #f9fafb;
+      border: 1px solid #eef0f3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+    }
+    .entry-row.private-row { background: var(--private-bg); border-color: var(--private-border); }
+    .entry-row-label {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.82rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .entry-row.private-row .entry-row-label { color: var(--private-text); }
+
+    .empty-state { color: var(--muted); font-size: 0.92rem; padding: 16px 0; text-align: center; }
+
+    @media print {
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+      .toolbar,
+      .notebook-section,
+      .last-session-recall,
+      .meta-grid,
+      .step-card,
+      .extra-box,
+      .mentor-private-box,
+      .bottom-save-bar,
+      .history-tip,
+      .search-bar,
+      .entry-top button,
+      .inline-edit-box,
+      .entry-row.private-row {
+        display: none !important;
+      }
+      .history-section { border: none; padding: 0; margin-top: 0; }
+      .pdf-summary-header { display: block; }
+      .notebook-entry {
+        background: #fff;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #d1d5db;
+      }
+      .notebook-entry .entry-body { display: grid !important; }
+      .entry-row { border: 1px solid #e5e7eb; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>R.S.V.P. 四步驟門訓專屬筆記本</h1>
+      <p class="subtitle">為每位門訓對象建立專屬分類筆記本，持續累積每一次會面的經文、順服行動、代禱應允與倍增軌跡。</p>
+      <div class="vision-box">
+        <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」</p>
+        <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」</p>
+        <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；R.S.V.P. 敬請賜復。</p>
+      </div>
+    </header>
+
+    <!-- 全域工具列 -->
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="primary" id="saveSessionBtn">儲存本次會面紀錄</button>
+        <button type="button" class="success" id="copyCurrentBtn">一鍵複製傳給對方</button>
+        <button type="button" id="newSessionBtn">清空開新會面</button>
+        <button type="button" id="undoBtn" disabled>復原上一個步驟</button>
+        <span class="unsaved-badge" id="unsavedBadge">尚有未儲存變動</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="exportAllJsonBtn">備份全部資料</button>
+        <button type="button" id="importJsonBtn">匯入資料</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+      </div>
+      <div class="status-text" id="saveStatus">已自動載入本機資料</div>
+    </div>
+
+    <!-- 1. 門訓對象分類筆記本管理 & 倍增家譜區 -->
+    <section class="notebook-section">
+      <div class="section-top">
+        <h2>門訓對象專屬筆記本分類</h2>
+        <button type="button" id="toggleGenealogyBtn">🌱 展開／收合門訓倍增家譜</button>
+      </div>
+
+      <div class="add-mentee-bar">
+        <input type="text" id="newMenteeName" placeholder="輸入新門訓對象姓名（如：王小明）..." />
+        <input type="text" id="newMenteeGoal" placeholder="渴望得勝的領域或門訓目標（選填）..." />
+        <select id="newMenteeCadence" title="設定門訓會面週期">
+          <option value="7">每週一次（7天）</option>
+          <option value="14">雙週一次（14天）</option>
+          <option value="30">每月一次（30天）</option>
+          <option value="0">不固定週期</option>
+        </select>
+        <button type="button" class="primary" id="addMenteeBtn">＋ 建立專屬筆記本</button>
+      </div>
+      <div class="add-mentee-options">
+        <label class="check-row" style="margin:0;">
+          <input type="checkbox" id="newMenteeIsMultiplier" />
+          <span>🌱 已開始帶門訓（在倍增家譜中標記為倍增者）</span>
+        </label>
+      </div>
+
+      <div class="notebook-tabs" id="notebookTabs"></div>
+
+      <!-- 倍增家譜視覺化 -->
+      <div class="genealogy-box" id="genealogyBox" style="display: none;">
+        <div class="genealogy-title">
+          <span>🌱 門訓倍增家譜（提摩太後書 2:2 — 交託那忠心能教導別人的人）</span>
+          <span id="genealogyStats" style="font-size: 0.8rem; color: var(--success);"></span>
+        </div>
+        <div class="genealogy-tree" id="genealogyTree"></div>
+      </div>
+
+      <div class="active-notebook-banner" id="activeNotebookBanner" style="display: none;">
+        <div class="banner-info">
+          <strong id="bannerTitle"></strong>
+          <span id="bannerSubtitle"></span>
+          <div class="cadence-badge" id="bannerCadence"></div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="primary" id="exportNotebookPdfBtn">匯出此人紀錄 (PDF)</button>
+          <button type="button" class="success" id="exportNotebookTxtBtn">匯出此人筆記本 (.txt)</button>
+          <button type="button" id="toggleEditMenteeBtn">修改對象資料</button>
+          <button type="button" class="danger" id="deleteMenteeBtn">刪除筆記本</button>
+        </div>
+        <div class="inline-edit-box" id="editMenteeBox">
+          <input type="text" id="editMenteeNameInput" placeholder="修改對象姓名..." />
+          <input type="text" id="editMenteeGoalInput" placeholder="修改渴望得勝領域..." />
+          <select id="editMenteeCadenceSelect">
+            <option value="7">每週一次（7天）</option>
+            <option value="14">雙週一次（14天）</option>
+            <option value="30">每月一次（30天）</option>
+            <option value="0">不固定週期</option>
+          </select>
+          <label class="check-row" style="margin:0; font-size:0.82rem;">
+            <input type="checkbox" id="editMenteeMultiplierCheck" />
+            <span>已帶門訓</span>
+          </label>
+          <button type="button" class="primary" id="confirmEditMenteeBtn">儲存修改</button>
+          <button type="button" id="cancelEditMenteeBtn">取消</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 上次承諾自動帶入提醒卡 -->
+    <section class="last-session-recall" id="lastSessionRecall" style="display: none;">
+      <div class="recall-header">
+        <span id="recallTitle">📌 上次會面承諾與代禱追蹤</span>
+        <span id="recallDateTag" style="font-size:0.8rem; font-weight:normal;"></span>
+      </div>
+      <div class="recall-grid">
+        <div class="recall-item">
+          <strong>上週順服行動 / 複習重點</strong>
+          <span id="recallActionText"></span>
+        </div>
+        <div class="recall-item">
+          <strong>上次代禱事項追蹤</strong>
+          <span id="recallPrayerText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 本次 R.S.V.P. 會面輸入表單 -->
+    <section class="meta-grid">
+      <div>
+        <label for="menteeSelect">歸檔至哪一本門訓筆記本</label>
+        <select id="menteeSelect"></select>
+      </div>
+      <div>
+        <label for="meetingDate">會面日期</label>
+        <input type="date" id="meetingDate" />
+      </div>
+      <div>
+        <label for="meetingTopic">本次焦點／渴望得勝的領域</label>
+        <input type="text" id="meetingTopic" placeholder="例如：穩定靈修、情緒得勝、傳福音..." />
+      </div>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">R — Review：memory verses / obedience act</span>
+        <span class="step-badge">成為有神話語</span>
+      </div>
+      <p class="step-desc">複習：背誦經節 / 上週行動。一起檢視上週承諾的順服行動與背誦經文狀況。</p>
+
+      <div class="checklist-box">
+        <div class="checklist-header">
+          <span>背誦經節勾選清單（勾選代表已背熟）</span>
+          <span id="verseProgressText" style="color: var(--accent);">0 / 0 已背熟</span>
+        </div>
+        <div class="verse-add-row">
+          <input type="text" id="newVerseRef" placeholder="經節出處（如：約翰福音 3:16）" />
+          <input type="text" id="newVerseText" placeholder="經文內容或重點提示（選填）" />
+          <button type="button" class="primary" id="addVerseBtn">＋ 加入經節</button>
+        </div>
+        <div class="check-list-items" id="verseListContainer"></div>
+      </div>
+
+      <div class="quick-tags">
+        <button type="button" class="quick-tag-btn" data-target="stepR" data-tag="【上週順服回顧】">＋ #上週順服回顧</button>
+        <button type="button" class="quick-tag-btn" data-target="stepR" data-tag="【本週順服行動】">＋ #本週順服行動</button>
+      </div>
+      <textarea id="stepR" placeholder="記錄上週順服行動的實際經歷、背誦心得與本週新承諾的順服行動..."></textarea>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">S — Share Quiet Times</span>
+        <span class="step-badge">大誡命</span>
+      </div>
+      <p class="step-desc">分享與神獨處。交流近期靈修時神透過經文對彼此說的話與感動。</p>
+      <div class="quick-tags">
+        <button type="button" class="quick-tag-btn" data-target="stepS" data-tag="【靈修經文】">＋ #靈修經文</button>
+        <button type="button" class="quick-tag-btn" data-target="stepS" data-tag="【神的光照】">＋ #神的光照</button>
+      </div>
+      <textarea id="stepS" placeholder="記錄今天的靈修經文、神光照的亮光、或見面時一起讀的 1–2 節經文心得..."></textarea>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">V — InVest：Discuss who you are inVesting in</span>
+        <span class="step-badge">大使命</span>
+      </div>
+      <p class="step-desc">討論您投入心力的對象。一起看目前正在陪伴、關懷或帶領的人與福音對象（會同步顯示在倍增家譜）。</p>
+      <div class="quick-tags">
+        <button type="button" class="quick-tag-btn" data-target="stepV" data-tag="【關懷對象名單】">＋ #關懷對象名單</button>
+        <button type="button" class="quick-tag-btn" data-target="stepV" data-tag="【下一步福音行動】">＋ #下一步福音行動</button>
+      </div>
+      <textarea id="stepV" placeholder="記錄正在投入心力的對象名單、互動近況、下一步陪伴或分享的計畫..."></textarea>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">P — Pray together and for men/people you're discipling</span>
+        <span class="step-badge">成為禱告的人</span>
+      </div>
+      <p class="step-desc">彼此禱告並為您門訓的人禱告（近況分享）。勾選「已蒙應允」可記錄日期與見證並收入見證牆。</p>
+
+      <!-- 代禱事項勾選與見證清單 -->
+      <div class="checklist-box">
+        <div class="checklist-header">
+          <span>代禱事項清單（勾選代表「已蒙應允」，可記錄感恩見證）</span>
+          <span id="prayerProgressText" style="color: var(--success);">0 / 0 已蒙應允</span>
+        </div>
+        <div class="prayer-add-row">
+          <input type="text" id="newPrayerText" placeholder="輸入代禱事項（如：為工作面試、家人信主、勝過焦慮禱告...）" />
+          <button type="button" class="primary" id="addPrayerBtn">＋ 加入代禱</button>
+        </div>
+        <div class="check-list-items" id="prayerListContainer"></div>
+      </div>
+
+      <div class="quick-tags">
+        <button type="button" class="quick-tag-btn" data-target="stepP" data-tag="【近況分享】">＋ #近況分享</button>
+        <button type="button" class="quick-tag-btn" data-target="stepP" data-tag="【緊急代禱】">＋ #緊急代禱</button>
+        <button type="button" class="quick-tag-btn" data-target="stepP" data-tag="【感恩見證】">＋ #感恩見證</button>
+      </div>
+      <textarea id="stepP" placeholder="補充記錄近況分享、彼此代禱事項，以及為所門訓對象祈求的內容..."></textarea>
+    </section>
+
+    <section class="extra-box">
+      <h3>補足 R.S.V.P. 門訓會面的幾個方式</h3>
+      <label class="check-row">
+        <input type="checkbox" id="extraMeetVerses" />
+        <span>見面時，使用一到二的經節完成與神獨處</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="extraSendVerses" />
+        <span>寄給對方 3–5 處經節，進行簡單的聖經研讀，主題為他渴望得勝的領域</span>
+      </label>
+
+      <!-- 渴望得勝領域常用經文庫 -->
+      <div class="topic-pack-bar">
+        <span class="topic-pack-label">📖 一鍵帶入得勝領域經文包：</span>
+        <button type="button" class="topic-pack-btn" data-pack="devotion">穩定靈修</button>
+        <button type="button" class="topic-pack-btn" data-pack="anxiety">勝過焦慮懼怕</button>
+        <button type="button" class="topic-pack-btn" data-pack="forgiveness">饒恕與關係修復</button>
+        <button type="button" class="topic-pack-btn" data-pack="temptation">勝過試探誘惑</button>
+        <button type="button" class="topic-pack-btn" data-pack="evangelism">傳福音的膽量</button>
+      </div>
+
+      <label for="victoryVerses" style="margin-top: 8px;">3–5 處得勝領域經節與簡單研讀筆記</label>
+      <textarea id="victoryVerses" placeholder="點上方主題按鈕自動帶入經節與研讀問題，或自行輸入 3–5 處經文..."></textarea>
+    </section>
+
+    <!-- 門訓者專屬私密筆記欄位 -->
+    <section class="mentor-private-box">
+      <div class="mentor-private-header">
+        <h3>🔒 門訓者專屬私密筆記</h3>
+        <span class="private-pill">僅門訓者自己看 · 複製與匯出給門徒時不會包含</span>
+      </div>
+      <p class="step-desc" style="color: #78350f;">記錄你對這位門訓對象的觀察、帶領提醒、陪伴節奏或私下代禱心聲。</p>
+      <textarea id="mentorPrivateNote" placeholder="例如：他最近面對壓力較容易逃避，下次可溫柔陪伴他拆解第一步；私下為他的家庭關係代禱..."></textarea>
+    </section>
+
+    <div class="bottom-save-bar">
+      <span class="status-text" id="bottomStatusText">填寫完成後可按右側按鈕儲存，或直接一鍵複製傳給對方</span>
+      <div class="btn-group">
+        <button type="button" class="success" id="copyCurrentBtnBottom">一鍵複製傳給對方</button>
+        <button type="button" class="primary" id="saveSessionBtnBottom">儲存本次會面紀錄</button>
+      </div>
+    </div>
+
+    <!-- 3. 專屬筆記本歷次會面彙整 & 見證牆區 -->
+    <section class="history-section">
+      <div class="pdf-summary-header" id="pdfSummaryHeader">
+        <h3 id="pdfTitle">R.S.V.P. 門訓紀錄</h3>
+        <p id="pdfMeta"></p>
+      </div>
+
+      <!-- 已蒙應允代禱見證牆 -->
+      <div class="testimony-wall" id="testimonyWall" style="display: none;">
+        <h3>🙌 神垂聽禱告的「已蒙應允」見證牆（以賽亞書 60:22）</h3>
+        <div class="testimony-wall-list" id="testimonyWallList"></div>
+      </div>
+
+      <div class="history-header">
+        <h2 id="notebookViewTitle">全部門訓會面紀錄彙整</h2>
+      </div>
+      <p class="history-tip">點選任何一筆紀錄即可展開詳細內容；「一鍵複製」與「匯出 PDF / TXT」皆會自動排除門訓者私密筆記。</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="在目前筆記本中搜尋日期、焦點、經節或禱告內容..." />
+      </div>
+      <div id="sessionList"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v5";
+
+    const VERSE_PACKS = {
+      devotion: {
+        title: "穩定靈修與親近神",
+        content:
+          "【主題：穩定靈修與親近神】\n" +
+          "1. 約書亞記 1:8（晝夜思想神的話，謹守遵行）\n" +
+          "2. 詩篇 1:1–3（喜愛耶和華的律法，按時候結果子）\n" +
+          "3. 馬可福音 1:35（次日早晨天未亮，耶穌到曠野禱告）\n" +
+          "4. 約翰福音 15:4–5（常在主裡面，就多結果子）\n\n" +
+          "【簡單研讀 3 問】\n" +
+          "① 這幾處經文說什麼？（神的心意是什麼？）\n" +
+          "② 對我目前的靈修生活有什麼提醒？\n" +
+          "③ 這週我具體要怎麼順服？（每天幾點、讀哪卷書？）"
+      },
+      anxiety: {
+        title: "勝過焦慮與懼怕",
+        content:
+          "【主題：勝過焦慮與懼怕】\n" +
+          "1. 腓立比書 4:6–7（應當一無掛慮，凡事藉著禱告祈求和感謝）\n" +
+          "2. 彼得前書 5:7（你們要將一切的憂慮卸給神，因為祂顧念你們）\n" +
+          "3. 以賽亞書 41:10（你不要害怕，因為我與你同在）\n" +
+          "4. 馬太福音 6:33–34（先求祂的國和祂的義，不要為明天憂慮）\n\n" +
+          "【簡單研讀 3 問】\n" +
+          "① 這幾處經文如何描述神對我們的顧念？\n" +
+          "② 我現在最抓著不放、感到焦慮的是哪件事？\n" +
+          "③ 這週我要如何把這件事具體交託給神？"
+      },
+      forgiveness: {
+        title: "饒恕與關係修復",
+        content:
+          "【主題：饒恕與關係修復】\n" +
+          "1. 以弗所書 4:31–32（以恩慈相待，存憐憫的心，彼此饒恕）\n" +
+          "2. 歌羅西書 3:13（主怎樣饒恕了你們，你們也要怎樣饒恕人）\n" +
+          "3. 馬太福音 5:23–24（先去同弟兄和好，然後來獻禮物）\n" +
+          "4. 羅馬書 12:18（若是能行，總要盡力與眾人和睦）\n\n" +
+          "【簡單研讀 3 問】\n" +
+          "① 神饒恕我們的標準與態度是什麼？\n" +
+          "② 聖靈提醒我需要去饒恕或主動和好的對象是誰？\n" +
+          "③ 這週我願意踏出哪一步實際的順服行動？"
+      },
+      temptation: {
+        title: "勝過試探與軟弱",
+        content:
+          "【主題：勝過試探與軟弱】\n" +
+          "1. 哥林多前書 10:13（神必不叫你們受試探過於所能受的，總要給你們開一條出路）\n" +
+          "2. 雅各書 4:7（故此你們要順服神。務要抵擋魔鬼，魔鬼就必離開你們逃跑了）\n" +
+          "3. 詩篇 119:9, 11（將神的話藏在心裡，免得得罪神）\n" +
+          "4. 提摩太後書 2:22（逃避少年的私慾，同那清心禱告主的人追求公義）\n\n" +
+          "【簡單研讀 3 問】\n" +
+          "① 面對試探時，神應許為我們預備了什麼？\n" +
+          "② 我最容易跌倒的情境或破口是什麼？\n" +
+          "③ 這週我要設立什麼界線，並請誰為我守望？"
+      },
+      evangelism: {
+        title: "傳福音的膽量與愛心",
+        content:
+          "【主題：傳福音的膽量與愛心】\n" +
+          "1. 馬太福音 28:18–20（去使萬民作我的門徒，主常與我們同在）\n" +
+          "2. 羅馬書 1:16（我不以福音為恥；這福音本是神的大能）\n" +
+          "3. 使徒行傳 1:8（聖靈降臨在你們身上，你們就必得著能力作見證）\n" +
+          "4. 彼得前書 3:15（常作準備，以溫柔敬畏的心回答各人）\n\n" +
+          "【簡單研讀 3 問】\n" +
+          "① 傳福音的能力與同在從哪裡來？\n" +
+          "② 我身邊哪一位親友現在最需要福音的安慰？\n" +
+          "③ 這週我要如何為他禱告、關心他或分享見證？"
+      }
+    };
+
+    const textFieldIds = [
+      "meetingDate",
+      "meetingTopic",
+      "stepR",
+      "stepS",
+      "stepV",
+      "stepP",
+      "victoryVerses",
+      "mentorPrivateNote"
+    ];
+    const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
+
+    let appData = {
+      mentees: [],
+      sessions: []
+    };
+
+    let currentMemoryVerses = [];
+    let currentPrayerItems = [];
+    let selectedMenteeId = "ALL";
+    let expandedSessionIds = new Set();
+    let undoStack = [];
+    let isApplying = false;
+    let hasUnsavedChanges = false;
+
+    function markUnsaved(flag) {
+      hasUnsavedChanges = flag;
+      const badge = document.getElementById("unsavedBadge");
+      if (badge) {
+        badge.classList.toggle("show", flag);
+      }
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData.mentees = Array.isArray(parsed.mentees) ? parsed.mentees : [];
+          appData.sessions = Array.isArray(parsed.sessions) ? parsed.sessions : [];
+        }
+      } catch {
+        appData = { mentees: [], sessions: [] };
+      }
+    }
+
+    function persistData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function getFullSnapshot() {
+      return {
+        appData: JSON.parse(JSON.stringify(appData)),
+        selectedMenteeId,
+        expandedIds: Array.from(expandedSessionIds),
+        form: getFormState()
+      };
+    }
+
+    function pushUndoSnapshot(snapshot) {
+      if (isApplying || !snapshot) return;
+      const last = undoStack[undoStack.length - 1];
+      if (last && JSON.stringify(last) === JSON.stringify(snapshot)) return;
+      undoStack.push(JSON.parse(JSON.stringify(snapshot)));
+      if (undoStack.length > 30) undoStack.shift();
+      updateUndoButton();
+    }
+
+    function restoreSnapshot(snapshot) {
+      if (!snapshot) return;
+      isApplying = true;
+      appData = JSON.parse(JSON.stringify(snapshot.appData));
+      selectedMenteeId = snapshot.selectedMenteeId || "ALL";
+      expandedSessionIds = new Set(snapshot.expandedIds || []);
+      persistData();
+      renderAll();
+      applyFormState(snapshot.form);
+      isApplying = false;
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      document.getElementById("undoBtn").disabled = undoStack.length === 0;
+    }
+
+    function setStatus(msg) {
+      document.getElementById("saveStatus").textContent = msg;
+      const bottomStatus = document.getElementById("bottomStatusText");
+      if (bottomStatus) bottomStatus.textContent = msg;
+    }
+
+    function getFormState() {
+      const form = {
+        editingSessionId: document.body.dataset.editingSessionId || "",
+        menteeId: document.getElementById("menteeSelect").value || "",
+        memoryVerses: JSON.parse(JSON.stringify(currentMemoryVerses)),
+        prayerItems: JSON.parse(JSON.stringify(currentPrayerItems)),
+        fields: {},
+        checks: {}
+      };
+      textFieldIds.forEach((id) => {
+        form.fields[id] = document.getElementById(id).value;
+      });
+      checkboxIds.forEach((id) => {
+        form.checks[id] = document.getElementById(id).checked;
+      });
+      return form;
+    }
+
+    function applyFormState(form) {
+      if (!form) return;
+      isApplying = true;
+      document.body.dataset.editingSessionId = form.editingSessionId || "";
+      if (form.menteeId !== undefined) {
+        document.getElementById("menteeSelect").value = form.menteeId;
+      }
+      currentMemoryVerses = Array.isArray(form.memoryVerses) ? JSON.parse(JSON.stringify(form.memoryVerses)) : [];
+      currentPrayerItems = Array.isArray(form.prayerItems) ? JSON.parse(JSON.stringify(form.prayerItems)) : [];
+      textFieldIds.forEach((id) => {
+        if (form.fields && id in form.fields) {
+          document.getElementById(id).value = form.fields[id];
+        }
+      });
+      checkboxIds.forEach((id) => {
+        if (form.checks && id in form.checks) {
+          document.getElementById(id).checked = Boolean(form.checks[id]);
+        }
+      });
+      renderMemoryVerses();
+      renderPrayerItems();
+      isApplying = false;
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+    }
+
+    function resetFormForMentee(menteeId) {
+      const menteeObj = appData.mentees.find((m) => m.id === menteeId);
+      applyFormState({
+        editingSessionId: "",
+        menteeId: menteeId || "",
+        memoryVerses: [],
+        prayerItems: [],
+        fields: {
+          meetingDate: new Date().toISOString().split("T")[0],
+          meetingTopic: menteeObj && menteeObj.goal ? menteeObj.goal : "",
+          stepR: "",
+          stepS: "",
+          stepV: "",
+          stepP: "",
+          victoryVerses: "",
+          mentorPrivateNote: ""
+        },
+        checks: {
+          extraMeetVerses: false,
+          extraSendVerses: false
+        }
+      });
+      document.getElementById("newVerseRef").value = "";
+      document.getElementById("newVerseText").value = "";
+      document.getElementById("newPrayerText").value = "";
+      markUnsaved(false);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 1. 背誦經節勾選清單
+    function addMemoryVerse() {
+      const refInput = document.getElementById("newVerseRef");
+      const textInput = document.getElementById("newVerseText");
+      const ref = refInput.value.trim();
+      const text = textInput.value.trim();
+
+      if (!ref && !text) {
+        setStatus("請先輸入經節出處或經文內容");
+        refInput.focus();
+        return;
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+      currentMemoryVerses.push({
+        id: "verse_" + Date.now(),
+        ref: ref || "背誦經節",
+        text,
+        done: false
+      });
+      refInput.value = "";
+      textInput.value = "";
+      renderMemoryVerses();
+      markUnsaved(true);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已加入背誦經節清單");
+    }
+
+    function toggleMemoryVerse(id) {
+      pushUndoSnapshot(getFullSnapshot());
+      const target = currentMemoryVerses.find((v) => v.id === id);
+      if (target) {
+        target.done = !target.done;
+        renderMemoryVerses();
+        markUnsaved(true);
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      }
+    }
+
+    function editMemoryVerse(id) {
+      const target = currentMemoryVerses.find((v) => v.id === id);
+      if (!target) return;
+      const newRef = prompt("修改經節出處：", target.ref);
+      if (newRef === null) return;
+      const newText = prompt("修改經文內容或重點：", target.text || "");
+      if (newText === null) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      target.ref = newRef.trim() || "背誦經節";
+      target.text = newText.trim();
+      renderMemoryVerses();
+      markUnsaved(true);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已更新背誦經節");
+    }
+
+    function deleteMemoryVerse(id) {
+      pushUndoSnapshot(getFullSnapshot());
+      currentMemoryVerses = currentMemoryVerses.filter((v) => v.id !== id);
+      renderMemoryVerses();
+      markUnsaved(true);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已刪除該節經文（可按「復原上一個步驟」救回）");
+    }
+
+    function renderMemoryVerses() {
+      const container = document.getElementById("verseListContainer");
+      const progressEl = document.getElementById("verseProgressText");
+      const doneCount = currentMemoryVerses.filter((v) => v.done).length;
+      progressEl.textContent = `${doneCount} / ${currentMemoryVerses.length} 已背熟`;
+
+      if (currentMemoryVerses.length === 0) {
+        container.innerHTML =
+          '<div style="font-size:0.84rem;color:#9ca3af;padding:4px 2px;">尚未新增背誦經節，在上方輸入出處並按「＋ 加入經節」即可建立勾選清單。</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      currentMemoryVerses.forEach((v) => {
+        const item = document.createElement("div");
+        item.className = "check-item" + (v.done ? " done" : "");
+
+        const main = document.createElement("label");
+        main.className = "check-item-main";
+        main.style.marginBottom = "0";
+        main.style.fontWeight = "400";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(v.done);
+        cb.addEventListener("change", () => toggleMemoryVerse(v.id));
+
+        const span = document.createElement("span");
+        span.className = "check-item-text verse-strike";
+        span.innerHTML = `<span class="ref-tag">${escapeHtml(v.ref)}</span>${escapeHtml(v.text)}`;
+
+        main.appendChild(cb);
+        main.appendChild(span);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = "編輯";
+        editBtn.addEventListener("click", () => editMemoryVerse(v.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", () => deleteMemoryVerse(v.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(main);
+        item.appendChild(actions);
+        container.appendChild(item);
+      });
+    }
+
+    // 2. 代禱事項「已蒙應允」見證清單
+    function addPrayerItem() {
+      const input = document.getElementById("newPrayerText");
+      const text = input.value.trim();
+      if (!text) {
+        setStatus("請先輸入代禱事項");
+        input.focus();
+        return;
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+      currentPrayerItems.push({
+        id: "prayer_" + Date.now(),
+        text,
+        answered: false,
+        answeredDate: "",
+        testimony: ""
+      });
+      input.value = "";
+      renderPrayerItems();
+      markUnsaved(true);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已加入代禱事項清單");
+    }
+
+    function togglePrayerAnswered(id) {
+      const target = currentPrayerItems.find((p) => p.id === id);
+      if (!target) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      target.answered = !target.answered;
+      if (target.answered) {
+        target.answeredDate = new Date().toISOString().split("T")[0];
+        const note = prompt("感謝主！記錄神如何應允這個禱告（選填感恩見證）：", target.testimony || "");
+        if (note !== null) {
+          target.testimony = note.trim();
+        }
+        setStatus("已標記「已蒙應允」，儲存後將同步顯示於見證牆！");
+      } else {
+        target.answeredDate = "";
+      }
+      renderPrayerItems();
+      markUnsaved(true);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+    }
+
+    function editPrayerItem(id) {
+      const target = currentPrayerItems.find((p) => p.id === id);
+      if (!target) return;
+      const newText = prompt("修改代禱事項內容：", target.text);
+      if (newText === null) return;
+      let newTestimony = target.testimony;
+      if (target.answered) {
+        const t = prompt("修改感恩見證：", target.testimony || "");
+        if (t !== null) newTestimony = t.trim();
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+      target.text = newText.trim() || target.text;
+      target.testimony = newTestimony;
+      renderPrayerItems();
+      markUnsaved(true);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已更新代禱事項");
+    }
+
+    function deletePrayerItem(id) {
+      pushUndoSnapshot(getFullSnapshot());
+      currentPrayerItems = currentPrayerItems.filter((p) => p.id !== id);
+      renderPrayerItems();
+      markUnsaved(true);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已刪除該代禱事項（可按「復原上一個步驟」救回）");
+    }
+
+    function renderPrayerItems() {
+      const container = document.getElementById("prayerListContainer");
+      const progressEl = document.getElementById("prayerProgressText");
+      const answeredCount = currentPrayerItems.filter((p) => p.answered).length;
+      progressEl.textContent = `${answeredCount} / ${currentPrayerItems.length} 已蒙應允`;
+
+      if (currentPrayerItems.length === 0) {
+        container.innerHTML =
+          '<div style="font-size:0.84rem;color:#9ca3af;padding:4px 2px;">尚未新增代禱項目，在上方輸入後按「＋ 加入代禱」即可追蹤禱告應允。</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      currentPrayerItems.forEach((p) => {
+        const item = document.createElement("div");
+        item.className = "check-item" + (p.answered ? " done" : "");
+
+        const main = document.createElement("label");
+        main.className = "check-item-main";
+        main.style.marginBottom = "0";
+        main.style.fontWeight = "400";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(p.answered);
+        cb.addEventListener("change", () => togglePrayerAnswered(p.id));
+
+        const span = document.createElement("span");
+        span.className = "check-item-text";
+        let html = escapeHtml(p.text);
+        if (p.answered) {
+          html += `<span class="answered-tag">🙌 已蒙應允（${escapeHtml(p.answeredDate || "已記錄")}）</span>`;
+          if (p.testimony) {
+            html += `<span class="testimony-note">見證：${escapeHtml(p.testimony)}</span>`;
+          }
+        }
+        span.innerHTML = html;
+
+        main.appendChild(cb);
+        main.appendChild(span);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = "編輯";
+        editBtn.addEventListener("click", () => editPrayerItem(p.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", () => deletePrayerItem(p.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(main);
+        item.appendChild(actions);
+        container.appendChild(item);
+      });
+    }
+
+    // 格式化分享文字（不含門訓者私密筆記）
+    function formatShareText(menteeName, fields, checks, verses, prayers) {
+      const lines = [];
+      lines.push(`📖【R.S.V.P. 門訓會面紀錄】`);
+      lines.push(`對象：${menteeName || "門訓夥伴"}`);
+      lines.push(`日期：${fields.meetingDate || "未填日期"}`);
+      if (fields.meetingTopic && fields.meetingTopic.trim()) {
+        lines.push(`本次焦點／得勝領域：${fields.meetingTopic.trim()}`);
+      }
+      lines.push(`──────────────`);
+
+      const vList = Array.isArray(verses) ? verses : [];
+      if (vList.length > 0 || (fields.stepR && fields.stepR.trim())) {
+        lines.push(`🔹 R — 複習（背誦經節 / 上週行動）`);
+        vList.forEach((v) => {
+          lines.push(`  ${v.done ? "☑" : "☐"} ${v.ref}${v.text ? "：" + v.text : ""}`);
+        });
+        if (fields.stepR && fields.stepR.trim()) {
+          lines.push(fields.stepR.trim());
+        }
+        lines.push(``);
+      }
+
+      if (fields.stepS && fields.stepS.trim()) {
+        lines.push(`🔹 S — 分享與神獨處`);
+        lines.push(fields.stepS.trim());
+        lines.push(``);
+      }
+
+      if (fields.stepV && fields.stepV.trim()) {
+        lines.push(`🔹 V — 討論投入心力的對象`);
+        lines.push(fields.stepV.trim());
+        lines.push(``);
+      }
+
+      const pList = Array.isArray(prayers) ? prayers : [];
+      if (pList.length > 0 || (fields.stepP && fields.stepP.trim())) {
+        lines.push(`🔹 P — 彼此禱告與代禱事項`);
+        pList.forEach((p) => {
+          if (p.answered) {
+            lines.push(`  🙌 [已蒙應允 ${p.answeredDate || ""}] ${p.text}${p.testimony ? "（見證：" + p.testimony + "）" : ""}`);
+          } else {
+            lines.push(`  🙏 ${p.text}`);
+          }
+        });
+        if (fields.stepP && fields.stepP.trim()) {
+          lines.push(fields.stepP.trim());
+        }
+        lines.push(``);
+      }
+
+      if (fields.victoryVerses && fields.victoryVerses.trim()) {
+        lines.push(`✨ 得勝領域研讀經節：`);
+        lines.push(fields.victoryVerses.trim());
+        lines.push(``);
+      }
+
+      lines.push(`願主賜福我們在祂話語與禱告中一起成長！`);
+      return lines.join("\n").trim();
+    }
+
+    async function copyTextToClipboard(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus(successMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        setStatus(successMsg);
+      }
+    }
+
+    function copyCurrentFormToShare() {
+      const form = getFormState();
+      const menteeObj = appData.mentees.find((m) => m.id === form.menteeId);
+      const name = menteeObj ? menteeObj.name : "門訓夥伴";
+      const text = formatShareText(name, form.fields, form.checks, form.memoryVerses, form.prayerItems);
+      copyTextToClipboard(text, `已複製「${name}」的紀錄（不含門訓者私密筆記），可直接傳給對方！`);
+    }
+
+    // 門訓對象管理
+    function addMentee() {
+      const nameInput = document.getElementById("newMenteeName");
+      const goalInput = document.getElementById("newMenteeGoal");
+      const cadenceSelect = document.getElementById("newMenteeCadence");
+      const multCheck = document.getElementById("newMenteeIsMultiplier");
+
+      const name = nameInput.value.trim();
+      const goal = goalInput.value.trim();
+      const cadenceDays = parseInt(cadenceSelect.value, 10) || 0;
+      const isMultiplier = multCheck.checked;
+
+      if (!name) {
+        setStatus("請先輸入門訓對象姓名");
+        nameInput.focus();
+        return;
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+
+      const newMentee = {
+        id: "mentee_" + Date.now(),
+        name,
+        goal,
+        cadenceDays,
+        isMultiplier,
+        createdAt: new Date().toLocaleDateString("zh-TW")
+      };
+
+      appData.mentees.push(newMentee);
+      selectedMenteeId = newMentee.id;
+      persistData();
+
+      nameInput.value = "";
+      goalInput.value = "";
+      multCheck.checked = false;
+      renderAll();
+      resetFormForMentee(newMentee.id);
+      setStatus(`已建立「${name}」的專屬門訓筆記本，並清空表單供填寫新紀錄`);
+    }
+
+    function updateSelectedMentee() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+
+      const newName = document.getElementById("editMenteeNameInput").value.trim();
+      const newGoal = document.getElementById("editMenteeGoalInput").value.trim();
+      const newCadence = parseInt(document.getElementById("editMenteeCadenceSelect").value, 10) || 0;
+      const newMult = document.getElementById("editMenteeMultiplierCheck").checked;
+
+      if (!newName) {
+        setStatus("對象姓名不能為空");
+        return;
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+      mentee.name = newName;
+      mentee.goal = newGoal;
+      mentee.cadenceDays = newCadence;
+      mentee.isMultiplier = newMult;
+
+      appData.sessions.forEach((s) => {
+        if (s.menteeId === mentee.id) {
+          s.menteeName = newName;
+        }
+      });
+
+      persistData();
+      document.getElementById("editMenteeBox").classList.remove("open");
+      renderAll();
+      setStatus(`已更新「${newName}」的筆記本資料`);
+    }
+
+    function deleteSelectedMentee() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      const deletedName = mentee.name;
+      appData.mentees = appData.mentees.filter((m) => m.id !== mentee.id);
+      appData.sessions = appData.sessions.filter((s) => s.menteeId !== mentee.id);
+      selectedMenteeId = "ALL";
+      persistData();
+      renderAll();
+      resetFormForMentee(appData.mentees[0] ? appData.mentees[0].id : "");
+      setStatus(`已刪除「${deletedName}」的專屬筆記本（可按「復原上一個步驟」救回）`);
+    }
+
+    function saveSession() {
+      const selectEl = document.getElementById("menteeSelect");
+      let menteeId = selectEl.value;
+      let menteeObj = appData.mentees.find((m) => m.id === menteeId);
+
+      if (!menteeObj) {
+        pushUndoSnapshot(getFullSnapshot());
+        menteeObj = {
+          id: "mentee_" + Date.now(),
+          name: "一般門訓對象",
+          goal: "",
+          cadenceDays: 7,
+          isMultiplier: false,
+          createdAt: new Date().toLocaleDateString("zh-TW")
+        };
+        appData.mentees.push(menteeObj);
+        menteeId = menteeObj.id;
+      } else {
+        pushUndoSnapshot(getFullSnapshot());
+      }
+
+      const form = getFormState();
+      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+      const editingId = document.body.dataset.editingSessionId;
+
+      const record = {
+        id: editingId || "session_" + Date.now(),
+        menteeId: menteeObj.id,
+        menteeName: menteeObj.name,
+        updatedAt: nowStr,
+        memoryVerses: form.memoryVerses,
+        prayerItems: form.prayerItems,
+        fields: form.fields,
+        checks: form.checks
+      };
+
+      const idx = appData.sessions.findIndex((s) => s.id === record.id);
+      if (idx >= 0) {
+        appData.sessions[idx] = record;
+      } else {
+        appData.sessions.unshift(record);
+      }
+
+      expandedSessionIds.add(record.id);
+      document.body.dataset.editingSessionId = record.id;
+      selectedMenteeId = menteeObj.id;
+      persistData();
+      renderAll();
+      markUnsaved(false);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus(`已儲存至「${menteeObj.name}」的專屬筆記本（${nowStr}）`);
+    }
+
+    function startNewSessionForm() {
+      pushUndoSnapshot(getFullSnapshot());
+      const currentMenteeId =
+        selectedMenteeId !== "ALL"
+          ? selectedMenteeId
+          : document.getElementById("menteeSelect").value;
+      resetFormForMentee(currentMenteeId);
+      renderLastSessionRecall();
+      setStatus("已清空表單，可記錄新一次門訓會面");
+    }
+
+    function deleteSessionById(sessionId) {
+      pushUndoSnapshot(getFullSnapshot());
+      appData.sessions = appData.sessions.filter((s) => s.id !== sessionId);
+      expandedSessionIds.delete(sessionId);
+      if (document.body.dataset.editingSessionId === sessionId) {
+        document.body.dataset.editingSessionId = "";
+      }
+      persistData();
+      renderAll();
+      setStatus("已刪除該筆會面紀錄（可按「復原上一個步驟」救回）");
+    }
+
+    function editSessionById(sessionId) {
+      const s = appData.sessions.find((item) => item.id === sessionId);
+      if (!s) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      selectedMenteeId = s.menteeId;
+      renderAll();
+      applyFormState({
+        editingSessionId: s.id,
+        menteeId: s.menteeId,
+        memoryVerses: s.memoryVerses || [],
+        prayerItems: s.prayerItems || [],
+        fields: s.fields,
+        checks: s.checks || {}
+      });
+      markUnsaved(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setStatus(`正在編輯「${s.menteeName}」於 ${s.fields.meetingDate || "未填日期"} 的紀錄`);
+    }
+
+    function toggleExpandSession(sessionId) {
+      if (expandedSessionIds.has(sessionId)) {
+        expandedSessionIds.delete(sessionId);
+      } else {
+        expandedSessionIds.add(sessionId);
+      }
+      renderNotebookEntries();
+    }
+
+    // 渲染所有區塊
+    function renderAll() {
+      renderNotebookTabs();
+      renderGenealogy();
+      renderMenteeSelect();
+      renderActiveBanner();
+      renderLastSessionRecall();
+      renderTestimonyWall();
+      renderNotebookEntries();
+    }
+
+    function renderNotebookTabs() {
+      const tabsContainer = document.getElementById("notebookTabs");
+      tabsContainer.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "notebook-tab" + (selectedMenteeId === "ALL" ? " active" : "");
+      allBtn.innerHTML = `全部門訓紀錄 <span class="count-pill">${appData.sessions.length}</span>`;
+      allBtn.addEventListener("click", () => {
+        if (selectedMenteeId === "ALL") return;
+        pushUndoSnapshot(getFullSnapshot());
+        selectedMenteeId = "ALL";
+        renderAll();
+        const firstMenteeId = appData.mentees[0] ? appData.mentees[0].id : "";
+        resetFormForMentee(firstMenteeId);
+        renderLastSessionRecall();
+        setStatus("已切換至全部門訓紀錄，表單已清空供填寫新內容");
+      });
+      tabsContainer.appendChild(allBtn);
+
+      appData.mentees.forEach((m) => {
+        const count = appData.sessions.filter((s) => s.menteeId === m.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "notebook-tab" + (selectedMenteeId === m.id ? " active" : "");
+        const multIcon = m.isMultiplier ? "🌱 " : "📘 ";
+        btn.innerHTML = `${multIcon}${escapeHtml(m.name)} <span class="count-pill">${count}</span>`;
+        btn.addEventListener("click", () => {
+          if (selectedMenteeId === m.id && !document.body.dataset.editingSessionId) return;
+          pushUndoSnapshot(getFullSnapshot());
+          selectedMenteeId = m.id;
+          renderAll();
+          resetFormForMentee(m.id);
+          renderLastSessionRecall();
+          setStatus(`已切換至「${m.name}」的專屬筆記本，表單已清空可填寫新紀錄`);
+        });
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function renderGenealogy() {
+      const tree = document.getElementById("genealogyTree");
+      const stats = document.getElementById("genealogyStats");
+      const multipliers = appData.mentees.filter((m) => m.isMultiplier).length;
+      stats.textContent = `直接門訓 ${appData.mentees.length} 人 ｜ 已開始帶門訓（倍增者） ${multipliers} 人`;
+
+      if (appData.mentees.length === 0) {
+        tree.innerHTML = '<div style="font-size:0.85rem;color:#64748b;">尚未建立門訓對象，建立後可在此看見倍增傳承關聯。</div>';
+        return;
+      }
+
+      tree.innerHTML = "";
+      appData.mentees.forEach((m) => {
+        const mSessions = appData.sessions
+          .filter((s) => s.menteeId === m.id)
+          .sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
+        const latestInvest = mSessions.find((s) => s.fields.stepV && s.fields.stepV.trim());
+        const investText = latestInvest
+          ? latestInvest.fields.stepV.trim().split("\n")[0].slice(0, 36)
+          : "尚未記錄投入對象（V 步驟）";
+
+        const node = document.createElement("div");
+        node.className = "gen-node" + (m.isMultiplier ? " multiplier" : "");
+        node.innerHTML =
+          `<div class="gen-node-head">你 ➔ ${escapeHtml(m.name)} ${m.isMultiplier ? "🌱(倍增者)" : ""}</div>` +
+          `<div class="gen-node-sub">↳ 投入對象(V)：${escapeHtml(investText)}</div>`;
+        tree.appendChild(node);
+      });
+    }
+
+    function renderMenteeSelect() {
+      const selectEl = document.getElementById("menteeSelect");
+      const prevVal = selectEl.value;
+      selectEl.innerHTML = "";
+
+      if (appData.mentees.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "（請先在上方建立門訓對象筆記本，或直接按儲存自動建立）";
+        selectEl.appendChild(opt);
+        return;
+      }
+
+      appData.mentees.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.goal ? `${m.name}（目標：${m.goal}）` : m.name;
+        selectEl.appendChild(opt);
+      });
+
+      if (selectedMenteeId !== "ALL" && appData.mentees.some((m) => m.id === selectedMenteeId)) {
+        selectEl.value = selectedMenteeId;
+      } else if (prevVal && appData.mentees.some((m) => m.id === prevVal)) {
+        selectEl.value = prevVal;
+      }
+    }
+
+    function renderActiveBanner() {
+      const banner = document.getElementById("activeNotebookBanner");
+      const editBox = document.getElementById("editMenteeBox");
+
+      if (selectedMenteeId === "ALL") {
+        banner.style.display = "none";
+        editBox.classList.remove("open");
+        document.getElementById("notebookViewTitle").textContent = "全部門訓會面紀錄彙整";
+        return;
+      }
+
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) {
+        selectedMenteeId = "ALL";
+        banner.style.display = "none";
+        return;
+      }
+
+      const mSessions = appData.sessions
+        .filter((s) => s.menteeId === mentee.id)
+        .sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
+
+      banner.style.display = "flex";
+      document.getElementById("bannerTitle").textContent =
+        `${mentee.isMultiplier ? "🌱" : "📘"} ${mentee.name} 的專屬門訓筆記本（共 ${mSessions.length} 次會面）`;
+      document.getElementById("bannerSubtitle").textContent = mentee.goal
+        ? `渴望得勝的領域／目標：${mentee.goal}`
+        : "尚未設定渴望得勝的領域，可點右側「修改對象資料」補充";
+
+      const cadenceEl = document.getElementById("bannerCadence");
+      const cadenceDays = Number(mentee.cadenceDays || 0);
+      const cadenceLabel =
+        cadenceDays === 7 ? "每週一次" : cadenceDays === 14 ? "雙週一次" : cadenceDays === 30 ? "每月一次" : "不固定週期";
+
+      if (mSessions.length > 0 && mSessions[0].fields.meetingDate) {
+        const lastDate = new Date(mSessions[0].fields.meetingDate + "T00:00:00");
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const diffDays = Math.max(0, Math.floor((today - lastDate) / (1000 * 60 * 60 * 24)));
+        const isOverdue = cadenceDays > 0 && diffDays >= cadenceDays;
+        cadenceEl.className = "cadence-badge" + (isOverdue ? " overdue" : "");
+        cadenceEl.textContent =
+          `週期：${cadenceLabel} ｜ 距離上次會面（${mSessions[0].fields.meetingDate}）已過 ${diffDays} 天` +
+          (isOverdue ? "（⏰ 該安排下次門訓約見囉！）" : "");
+      } else {
+        cadenceEl.className = "cadence-badge";
+        cadenceEl.textContent = `週期：${cadenceLabel} ｜ 尚未有會面日期紀錄`;
+      }
+
+      document.getElementById("notebookViewTitle").textContent = `${mentee.name} 的歷次門訓筆記本內容`;
+    }
+
+    // 上次承諾自動帶入提醒卡
+    function renderLastSessionRecall() {
+      const recallBox = document.getElementById("lastSessionRecall");
+      const activeMenteeId =
+        selectedMenteeId !== "ALL" ? selectedMenteeId : document.getElementById("menteeSelect").value;
+
+      if (!activeMenteeId) {
+        recallBox.style.display = "none";
+        return;
+      }
+
+      const mentee = appData.mentees.find((m) => m.id === activeMenteeId);
+      const sessions = appData.sessions
+        .filter((s) => s.menteeId === activeMenteeId)
+        .sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
+
+      if (!mentee || sessions.length === 0) {
+        recallBox.style.display = "none";
+        return;
+      }
+
+      const last = sessions[0];
+      const uncompletedVerses = (last.memoryVerses || [])
+        .filter((v) => !v.done)
+        .map((v) => `☐ ${v.ref}`)
+        .join("、");
+      const actionParts = [];
+      if (uncompletedVerses) actionParts.push(`待背熟經節：${uncompletedVerses}`);
+      if (last.fields.stepR && last.fields.stepR.trim()) actionParts.push(last.fields.stepR.trim());
+
+      const unAnsweredPrayers = (last.prayerItems || [])
+        .filter((p) => !p.answered)
+        .map((p) => `🙏 ${p.text}`)
+        .join("\n");
+      const prayerParts = [];
+      if (unAnsweredPrayers) prayerParts.push(unAnsweredPrayers);
+      if (last.fields.stepP && last.fields.stepP.trim()) prayerParts.push(last.fields.stepP.trim());
+
+      recallBox.style.display = "block";
+      document.getElementById("recallTitle").textContent = `📌 與「${mentee.name}」上次會面承諾與代禱追蹤`;
+      document.getElementById("recallDateTag").textContent = `上次日期：${last.fields.meetingDate || "未填日期"}`;
+      document.getElementById("recallActionText").textContent =
+        actionParts.length > 0 ? actionParts.join("\n") : "（上次未填寫行動或經節紀錄）";
+      document.getElementById("recallPrayerText").textContent =
+        prayerParts.length > 0 ? prayerParts.join("\n") : "（上次未填寫代禱事項）";
+    }
+
+    // 已蒙應允代禱見證牆
+    function renderTestimonyWall() {
+      const wall = document.getElementById("testimonyWall");
+      const listEl = document.getElementById("testimonyWallList");
+
+      let list = appData.sessions.slice();
+      if (selectedMenteeId !== "ALL") {
+        list = list.filter((s) => s.menteeId === selectedMenteeId);
+      }
+
+      const testimonies = [];
+      list.forEach((s) => {
+        (s.prayerItems || []).forEach((p) => {
+          if (p.answered) {
+            testimonies.push({
+              menteeName: s.menteeName,
+              meetingDate: s.fields.meetingDate || "",
+              answeredDate: p.answeredDate || s.fields.meetingDate || "",
+              text: p.text,
+              testimony: p.testimony || ""
+            });
+          }
+        });
+      });
+
+      if (testimonies.length === 0) {
+        wall.style.display = "none";
+        return;
+      }
+
+      wall.style.display = "block";
+      listEl.innerHTML = "";
+      testimonies.forEach((t) => {
+        const div = document.createElement("div");
+        div.className = "testimony-wall-item";
+        div.innerHTML =
+          `<strong>🙌 ${escapeHtml(t.menteeName)} · ${escapeHtml(t.text)}</strong>` +
+          `<span style="color:#059669; font-size:0.82rem; margin-left:6px;">（應允日期：${escapeHtml(t.answeredDate)}）</span>` +
+          (t.testimony ? `<div style="color:#374151; margin-top:2px;">見證分享：${escapeHtml(t.testimony)}</div>` : "");
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderNotebookEntries() {
+      const container = document.getElementById("sessionList");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      let list = appData.sessions.slice();
+      if (selectedMenteeId !== "ALL") {
+        list = list.filter((s) => s.menteeId === selectedMenteeId);
+      }
+
+      list.sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
+
+      if (keyword) {
+        list = list.filter((s) => {
+          const vText = (s.memoryVerses || []).map((v) => `${v.ref} ${v.text}`).join(" ");
+          const pText = (s.prayerItems || []).map((p) => `${p.text} ${p.testimony || ""}`).join(" ");
+          const combined = [
+            s.menteeName,
+            s.fields.meetingDate,
+            s.fields.meetingTopic,
+            vText,
+            pText,
+            s.fields.stepR,
+            s.fields.stepS,
+            s.fields.stepV,
+            s.fields.stepP,
+            s.fields.victoryVerses,
+            s.fields.mentorPrivateNote
+          ]
+            .join(" ")
+            .toLowerCase();
+          return combined.includes(keyword);
+        });
+      }
+
+      if (list.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state">這本筆記本目前還沒有符合的會面紀錄。填寫上方 R.S.V.P. 內容後按「儲存本次會面紀錄」即可加入！</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach((s) => {
+        const isExpanded = expandedSessionIds.has(s.id);
+        const card = document.createElement("article");
+        card.className = "notebook-entry" + (isExpanded ? " expanded" : "");
+
+        const top = document.createElement("div");
+        top.className = "entry-top";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "entry-title";
+        const dateStr = s.fields.meetingDate || "未填日期";
+        const topicStr = s.fields.meetingTopic ? `｜焦點：${s.fields.meetingTopic}` : "";
+        titleDiv.innerHTML = `<strong>${escapeHtml(s.menteeName)} · ${escapeHtml(dateStr)}${escapeHtml(topicStr)}</strong><span>最後更新：${escapeHtml(s.updatedAt || "")}（點擊展開／收合詳情）</span>`;
+        titleDiv.addEventListener("click", () => toggleExpandSession(s.id));
+
+        const btns = document.createElement("div");
+        btns.className = "btn-group";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "success";
+        copyBtn.textContent = "一鍵複製";
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const txt = formatShareText(
+            s.menteeName,
+            s.fields,
+            s.checks || {},
+            s.memoryVerses || [],
+            s.prayerItems || []
+          );
+          copyTextToClipboard(txt, `已複製「${s.menteeName}（${dateStr}）」的紀錄（不含私密筆記），可直接貼給對方！`);
+        });
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.textContent = isExpanded ? "收合詳情" : "查看詳情";
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleExpandSession(s.id);
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = "修改";
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          editSessionById(s.id);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteSessionById(s.id);
+        });
+
+        btns.appendChild(copyBtn);
+        btns.appendChild(toggleBtn);
+        btns.appendChild(editBtn);
+        btns.appendChild(delBtn);
+        top.appendChild(titleDiv);
+        top.appendChild(btns);
+        card.appendChild(top);
+
+        const previewText = [s.fields.stepR, s.fields.stepS, s.fields.stepV, s.fields.stepP]
+          .filter(Boolean)
+          .join(" ／ ");
+        const previewDiv = document.createElement("div");
+        previewDiv.className = "entry-preview";
+        previewDiv.textContent = previewText ? `摘要：${previewText}` : "（點選可查看詳細內容）";
+        previewDiv.addEventListener("click", () => toggleExpandSession(s.id));
+        card.appendChild(previewDiv);
+
+        const body = document.createElement("div");
+        body.className = "entry-body";
+
+        const versesSummary = (s.memoryVerses || [])
+          .map((v) => `${v.done ? "☑" : "☐"} ${v.ref}${v.text ? "：" + v.text : ""}`)
+          .join("\n");
+
+        const prayersSummary = (s.prayerItems || [])
+          .map((p) =>
+            p.answered
+              ? `🙌 [已蒙應允 ${p.answeredDate || ""}] ${p.text}${p.testimony ? "（見證：" + p.testimony + "）" : ""}`
+              : `🙏 ${p.text}`
+          )
+          .join("\n");
+
+        const notes = [];
+        if (s.checks && s.checks.extraMeetVerses) notes.push("✓ 見面時使用 1–2 節經節完成與神獨處");
+        if (s.checks && s.checks.extraSendVerses) notes.push("✓ 寄給對方 3–5 處得勝領域經節進行簡單研讀");
+
+        const sections = [
+          { label: "背誦經節勾選清單", val: versesSummary, isPrivate: false },
+          { label: "R — 複習（背誦經節 / 上週行動）", val: s.fields.stepR, isPrivate: false },
+          { label: "S — 分享與神獨處", val: s.fields.stepS, isPrivate: false },
+          { label: "V — 討論投入心力的對象", val: s.fields.stepV, isPrivate: false },
+          { label: "代禱事項與應允追蹤", val: prayersSummary, isPrivate: false },
+          { label: "P — 彼此禱告並為門訓對象禱告（近況分享）", val: s.fields.stepP, isPrivate: false },
+          { label: "補足方式勾選", val: notes.join("\n"), isPrivate: false },
+          { label: "3–5 處得勝領域經節與簡單研讀筆記", val: s.fields.victoryVerses, isPrivate: false },
+          { label: "🔒 門訓者專屬私密筆記（僅自己看，匯出/複製給門徒時不會包含）", val: s.fields.mentorPrivateNote, isPrivate: true }
+        ];
+
+        let hasAnyDetail = false;
+        sections.forEach((sec) => {
+          if (sec.val && sec.val.trim()) {
+            hasAnyDetail = true;
+            const row = document.createElement("div");
+            row.className = "entry-row" + (sec.isPrivate ? " private-row" : "");
+            row.innerHTML = `<span class="entry-row-label">${escapeHtml(sec.label)}</span>${escapeHtml(sec.val)}`;
+            body.appendChild(row);
+          }
+        });
+
+        if (!hasAnyDetail) {
+          const emptyDetail = document.createElement("div");
+          emptyDetail.className = "entry-row";
+          emptyDetail.textContent = "這筆會面紀錄目前沒有填寫 R / S / V / P 詳細文字。";
+          body.appendChild(emptyDetail);
+        }
+
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+    }
+
+    function exportSingleNotebookPdf() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) {
+        setStatus("請先選擇一位門訓對象筆記本");
+        return;
+      }
+
+      const count = appData.sessions.filter((s) => s.menteeId === mentee.id).length;
+      const prevTitle = document.title;
+      document.title = `R.S.V.P.門訓紀錄_${mentee.name}`;
+      document.getElementById("pdfTitle").textContent = `📘 ${mentee.name} — R.S.V.P. 四步驟門訓紀錄`;
+      document.getElementById("pdfMeta").textContent =
+        `累計會面：${count} 次` +
+        (mentee.goal ? ` ｜ 渴望得勝領域：${mentee.goal}` : "") +
+        ` ｜ 匯出日期：${new Date().toLocaleDateString("zh-TW")}`;
+
+      setStatus(`正在準備「${mentee.name}」的 PDF 紀錄（含見證牆，已自動隱藏門訓者私密筆記）`);
+
+      window.addEventListener(
+        "afterprint",
+        () => {
+          document.title = prevTitle;
+          setStatus(`已完成「${mentee.name}」的 PDF 匯出視窗`);
+        },
+        { once: true }
       );
-    })
-  );
-});
+
+      window.print();
+    }
+
+    function exportSingleNotebookTxt() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+
+      const records = appData.sessions
+        .filter((s) => s.menteeId === mentee.id)
+        .sort((a, b) => (a.fields.meetingDate || "").localeCompare(b.fields.meetingDate || ""));
+
+      let lines = [];
+      lines.push(`========================================`);
+      lines.push(`【R.S.V.P. 門訓紀錄】${mentee.name}`);
+      if (mentee.goal) lines.push(`渴望得勝的領域／目標：${mentee.goal}`);
+      lines.push(`累計會面次數：${records.length} 次`);
+      lines.push(`匯出時間：${new Date().toLocaleString("zh-TW", { hour12: false })}`);
+      lines.push(`========================================\n`);
+
+      records.forEach((r, idx) => {
+        lines.push(`【第 ${idx + 1} 次會面】日期：${r.fields.meetingDate || "未填"}`);
+        if (r.fields.meetingTopic) lines.push(`本次焦點：${r.fields.meetingTopic}`);
+        lines.push(`----------------------------------------`);
+        if (Array.isArray(r.memoryVerses) && r.memoryVerses.length > 0) {
+          lines.push(`背誦經節清單：`);
+          r.memoryVerses.forEach((v) => {
+            lines.push(`  ${v.done ? "[已背熟]" : "[進行中]"} ${v.ref}${v.text ? "：" + v.text : ""}`);
+          });
+          lines.push(``);
+        }
+        lines.push(`R（複習背誦經節／上週行動）：\n${r.fields.stepR || "（無）"}\n`);
+        lines.push(`S（分享與神獨處）：\n${r.fields.stepS || "（無）"}\n`);
+        lines.push(`V（討論投入心力的對象）：\n${r.fields.stepV || "（無）"}\n`);
+        if (Array.isArray(r.prayerItems) && r.prayerItems.length > 0) {
+          lines.push(`代禱事項追蹤：`);
+          r.prayerItems.forEach((p) => {
+            lines.push(
+              p.answered
+                ? `  [已蒙應允 ${p.answeredDate || ""}] ${p.text}${p.testimony ? "（見證：" + p.testimony + "）" : ""}`
+                : `  [代禱中] ${p.text}`
+            );
+          });
+          lines.push(``);
+        }
+        lines.push(`P（彼此禱告與近況分享）：\n${r.fields.stepP || "（無）"}\n`);
+        if (r.fields.victoryVerses) {
+          lines.push(`得勝領域 3–5 處經節與研讀：\n${r.fields.victoryVerses}\n`);
+        }
+        lines.push(`========================================\n`);
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `RSVP門訓紀錄_${mentee.name}_${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus(`已匯出「${mentee.name}」的紀錄 (.txt，不含門訓者私密筆記)`);
+    }
+
+    function exportAllJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        appData
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `RSVP_全部門訓筆記本備份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("已匯出全部門訓筆記本 JSON 備份（含門訓者私密筆記）");
+    }
+
+    function importJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.appData) {
+            setStatus("檔案格式不符，請選擇本系統匯出的備份檔");
+            return;
+          }
+          pushUndoSnapshot(getFullSnapshot());
+
+          const menteeMap = new Map();
+          [...appData.mentees, ...(parsed.appData.mentees || [])].forEach((m) => {
+            if (m && m.id) menteeMap.set(m.id, m);
+          });
+          appData.mentees = Array.from(menteeMap.values());
+
+          const sessionMap = new Map();
+          [...appData.sessions, ...(parsed.appData.sessions || [])].forEach((s) => {
+            if (s && s.id) sessionMap.set(s.id, s);
+          });
+          appData.sessions = Array.from(sessionMap.values());
+
+          persistData();
+          renderAll();
+          setStatus("已成功匯入並合併門訓筆記本資料");
+        } catch {
+          setStatus("JSON 檔案解析失敗");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // 未儲存離開提醒
+    window.addEventListener("beforeunload", (e) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    // 註冊 PWA Service Worker（離線快取）
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    loadData();
+    document.getElementById("meetingDate").value = new Date().toISOString().split("T")[0];
+
+    let snapshotBeforeTyping = getFullSnapshot();
+    [...textFieldIds, ...checkboxIds].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("focus", () => {
+        snapshotBeforeTyping = getFullSnapshot();
+      });
+      el.addEventListener("input", () => {
+        if (isApplying) return;
+        pushUndoSnapshot(snapshotBeforeTyping);
+        snapshotBeforeTyping = getFullSnapshot();
+        markUnsaved(true);
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+        setStatus("草稿已自動暫存（記得按儲存歸檔至筆記本）");
+      });
+      el.addEventListener("change", () => {
+        if (isApplying) return;
+        pushUndoSnapshot(snapshotBeforeTyping);
+        snapshotBeforeTyping = getFullSnapshot();
+        markUnsaved(true);
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      });
+    });
+
+    // 下拉選單切換被門訓者時，自動清空表單並載入上次承諾提醒
+    document.getElementById("menteeSelect").addEventListener("change", (e) => {
+      if (isApplying) return;
+      const newMenteeId = e.target.value;
+      pushUndoSnapshot(snapshotBeforeTyping);
+      if (newMenteeId) {
+        selectedMenteeId = newMenteeId;
+      }
+      renderAll();
+      resetFormForMentee(newMenteeId);
+      renderLastSessionRecall();
+      snapshotBeforeTyping = getFullSnapshot();
+      const menteeObj = appData.mentees.find((m) => m.id === newMenteeId);
+      setStatus(
+        menteeObj
+          ? `已切換至「${menteeObj.name}」，表單已清空可填寫新紀錄`
+          : "已清空表單"
+      );
+    });
+
+    // 快速標籤插入
+    document.querySelectorAll(".quick-tag-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        const tag = btn.dataset.tag;
+        const ta = document.getElementById(targetId);
+        if (!ta) return;
+        pushUndoSnapshot(getFullSnapshot());
+        const prefix = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+        ta.value = ta.value + prefix + tag + "\n";
+        ta.focus();
+        markUnsaved(true);
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      });
+    });
+
+    // 渴望得勝領域經文包帶入
+    document.querySelectorAll(".topic-pack-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pack = VERSE_PACKS[btn.dataset.pack];
+        if (!pack) return;
+        pushUndoSnapshot(getFullSnapshot());
+        document.getElementById("extraSendVerses").checked = true;
+        const ta = document.getElementById("victoryVerses");
+        ta.value = pack.content;
+        const topicInput = document.getElementById("meetingTopic");
+        if (!topicInput.value.trim()) {
+          topicInput.value = pack.title;
+        }
+        markUnsaved(true);
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+        setStatus(`已帶入「${pack.title}」3–5 處經節與研讀問題`);
+      });
+    });
+
+    document.getElementById("toggleGenealogyBtn").addEventListener("click", () => {
+      const box = document.getElementById("genealogyBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+
+    document.getElementById("addVerseBtn").addEventListener("click", addMemoryVerse);
+    document.getElementById("addPrayerBtn").addEventListener("click", addPrayerItem);
+    document.getElementById("addMenteeBtn").addEventListener("click", addMentee);
+
+    document.getElementById("toggleEditMenteeBtn").addEventListener("click", () => {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+      const box = document.getElementById("editMenteeBox");
+      document.getElementById("editMenteeNameInput").value = mentee.name;
+      document.getElementById("editMenteeGoalInput").value = mentee.goal || "";
+      document.getElementById("editMenteeCadenceSelect").value = String(mentee.cadenceDays ?? 7);
+      document.getElementById("editMenteeMultiplierCheck").checked = Boolean(mentee.isMultiplier);
+      box.classList.toggle("open");
+    });
+    document.getElementById("confirmEditMenteeBtn").addEventListener("click", updateSelectedMentee);
+    document.getElementById("cancelEditMenteeBtn").addEventListener("click", () => {
+      document.getElementById("editMenteeBox").classList.remove("open");
+    });
+    document.getElementById("deleteMenteeBtn").addEventListener("click", deleteSelectedMentee);
+    document.getElementById("exportNotebookPdfBtn").addEventListener("click", exportSingleNotebookPdf);
+    document.getElementById("exportNotebookTxtBtn").addEventListener("click", exportSingleNotebookTxt);
+
+    document.getElementById("saveSessionBtn").addEventListener("click", saveSession);
+    document.getElementById("saveSessionBtnBottom").addEventListener("click", saveSession);
+    document.getElementById("copyCurrentBtn").addEventListener("click", copyCurrentFormToShare);
+    document.getElementById("copyCurrentBtnBottom").addEventListener("click", copyCurrentFormToShare);
+    document.getElementById("newSessionBtn").addEventListener("click", startNewSessionForm);
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      if (undoStack.length === 0) return;
+      const prev = undoStack.pop();
+      restoreSnapshot(prev);
+      setStatus("已復原上一個步驟");
+    });
+
+    document.getElementById("exportAllJsonBtn").addEventListener("click", exportAllJson);
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        importJsonFile(e.target.files[0]);
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderNotebookEntries);
+
+    renderMemoryVerses();
+    renderPrayerItems();
+    renderAll();
+
+    try {
+      const savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+      if (savedDraft) {
+        applyFormState(savedDraft);
+      }
+    } catch {
+      // 忽略損毀草稿
+    }
+  </script>
+</body>
+</html>
