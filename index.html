@@ -119,6 +119,7 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+      font-weight: 600;
     }
 
     button.primary:hover:not(:disabled) {
@@ -139,8 +140,9 @@
     }
 
     .status-text {
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .notebook-section {
@@ -286,7 +288,7 @@
     }
 
     textarea {
-      min-height: 96px;
+      min-height: 92px;
       resize: vertical;
     }
 
@@ -328,6 +330,91 @@
       color: var(--muted);
     }
 
+    /* 背誦經節勾選清單 */
+    .verse-checklist-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .verse-checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .verse-add-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.6fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .verse-add-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .verse-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .verse-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .verse-item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .verse-item-main input[type="checkbox"] {
+      margin-top: 4px;
+    }
+
+    .verse-item-text {
+      font-size: 0.9rem;
+    }
+
+    .verse-item.done .verse-item-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .verse-ref-tag {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .verse-item-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .verse-item-actions button {
+      padding: 3px 8px;
+      font-size: 0.78rem;
+    }
+
     .extra-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -353,6 +440,19 @@
       margin-top: 4px;
     }
 
+    .bottom-save-bar {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .history-section {
       margin-top: 20px;
       background: var(--card);
@@ -367,12 +467,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .history-header h2 {
       margin: 0;
       font-size: 1.15rem;
+    }
+
+    .history-tip {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
     .search-bar {
@@ -405,15 +511,24 @@
       background: #fafafa;
     }
 
+    .notebook-entry.expanded {
+      background: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+    }
+
     .entry-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .entry-title {
+      flex: 1;
+      min-width: 220px;
     }
 
     .entry-title strong {
@@ -427,17 +542,37 @@
       color: var(--muted);
     }
 
+    .entry-preview {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #4b5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notebook-entry.expanded .entry-preview {
+      display: none;
+    }
+
     .entry-body {
-      display: grid;
+      display: none;
       gap: 8px;
       font-size: 0.92rem;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .notebook-entry.expanded .entry-body {
+      display: grid;
     }
 
     .entry-row {
-      background: #fff;
+      background: #f9fafb;
       border: 1px solid #eef0f3;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       white-space: pre-wrap;
     }
 
@@ -446,7 +581,7 @@
       color: var(--accent);
       font-size: 0.82rem;
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .empty-state {
@@ -475,7 +610,6 @@
       }
     }
 
-    /* 匯出 PDF（列印）專用樣式 */
     @media print {
       body {
         background: #fff;
@@ -489,6 +623,8 @@
       .meta-grid,
       .step-card,
       .extra-box,
+      .bottom-save-bar,
+      .history-tip,
       .search-bar,
       .entry-top button,
       .inline-edit-box {
@@ -508,6 +644,9 @@
         page-break-inside: avoid;
         border: 1px solid #d1d5db;
       }
+      .notebook-entry .entry-body {
+        display: grid !important;
+      }
       .entry-row {
         border: 1px solid #e5e7eb;
       }
@@ -520,9 +659,9 @@
       <h1>R.S.V.P. 四步驟門訓專屬筆記本</h1>
       <p class="subtitle">為每位門訓對象建立專屬分類筆記本，持續累積每一次會面的經文、行動與代禱軌跡。</p>
       <div class="vision-box">
-        <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」[cite: 1]</p>
-        <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」[cite: 1]</p>
-        <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；R.S.V.P. 敬請賜復。[cite: 1]</p>
+        <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」</p>
+        <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」</p>
+        <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；R.S.V.P. 敬請賜復。</p>
       </div>
     </header>
 
@@ -530,6 +669,7 @@
     <div class="toolbar">
       <div class="btn-group">
         <button type="button" class="primary" id="saveSessionBtn">儲存本次會面紀錄</button>
+        <button type="button" class="success" id="copyCurrentBtn">一鍵複製傳給對方</button>
         <button type="button" id="newSessionBtn">清空開新會面</button>
         <button type="button" id="undoBtn" disabled>復原上一個步驟</button>
       </div>
@@ -597,7 +737,22 @@
         <span class="step-badge">成為有神話語</span>
       </div>
       <p class="step-desc">複習：背誦經節 / 上週行動。一起檢視上週承諾的順服行動與背誦經文狀況。</p>
-      <textarea id="stepR" placeholder="記錄背誦經節進度、上週順服行動的實際經歷與卡關處..."></textarea>
+
+      <!-- 背誦經節勾選清單 -->
+      <div class="verse-checklist-box">
+        <div class="verse-checklist-header">
+          <span>背誦經節勾選清單（勾選代表已背熟）</span>
+          <span id="verseProgressText" style="color: var(--accent);">0 / 0 已完成</span>
+        </div>
+        <div class="verse-add-row">
+          <input type="text" id="newVerseRef" placeholder="經節出處（如：約翰福音 3:16）" />
+          <input type="text" id="newVerseText" placeholder="經文內容或重點提示（選填）" />
+          <button type="button" class="primary" id="addVerseBtn">＋ 加入經節</button>
+        </div>
+        <div class="verse-list" id="verseListContainer"></div>
+      </div>
+
+      <textarea id="stepR" placeholder="記錄上週順服行動的實際經歷、背誦心得與本週新承諾的順服行動..."></textarea>
     </section>
 
     <section class="step-card">
@@ -641,6 +796,14 @@
       <textarea id="victoryVerses" placeholder="填入 3–5 處經文出處與簡短研讀問題，方便會後傳給對方..."></textarea>
     </section>
 
+    <div class="bottom-save-bar">
+      <span class="status-text" id="bottomStatusText">填寫完成後可按右側按鈕儲存，或直接一鍵複製傳給對方</span>
+      <div class="btn-group">
+        <button type="button" class="success" id="copyCurrentBtnBottom">一鍵複製傳給對方</button>
+        <button type="button" class="primary" id="saveSessionBtnBottom">儲存本次會面紀錄</button>
+      </div>
+    </div>
+
     <!-- 3. 專屬筆記本歷次會面彙整區 -->
     <section class="history-section">
       <div class="pdf-summary-header" id="pdfSummaryHeader">
@@ -650,6 +813,7 @@
       <div class="history-header">
         <h2 id="notebookViewTitle">全部門訓會面紀錄彙整</h2>
       </div>
+      <p class="history-tip">點選任何一筆紀錄即可展開詳細內容，也可按「一鍵複製」貼給對方、「修改」重新編輯或「刪除」。</p>
       <div class="search-bar">
         <input type="text" id="searchInput" placeholder="在目前筆記本中搜尋日期、焦點、經節或禱告內容..." />
       </div>
@@ -659,7 +823,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v2";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v3";
 
     const textFieldIds = ["meetingDate", "meetingTopic", "stepR", "stepS", "stepV", "stepP", "victoryVerses"];
     const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
@@ -669,7 +833,11 @@
       sessions: []
     };
 
+    // 目前表單中的背誦經節清單：[{ id, ref, text, done }]
+    let currentMemoryVerses = [];
+
     let selectedMenteeId = "ALL";
+    let expandedSessionIds = new Set();
     let undoStack = [];
     let isApplying = false;
 
@@ -694,6 +862,7 @@
       return {
         appData: JSON.parse(JSON.stringify(appData)),
         selectedMenteeId,
+        expandedIds: Array.from(expandedSessionIds),
         form: getFormState()
       };
     }
@@ -714,6 +883,7 @@
       isApplying = true;
       appData = JSON.parse(JSON.stringify(snapshot.appData));
       selectedMenteeId = snapshot.selectedMenteeId || "ALL";
+      expandedSessionIds = new Set(snapshot.expandedIds || []);
       persistData();
       renderAll();
       applyFormState(snapshot.form);
@@ -727,12 +897,15 @@
 
     function setStatus(msg) {
       document.getElementById("saveStatus").textContent = msg;
+      const bottomStatus = document.getElementById("bottomStatusText");
+      if (bottomStatus) bottomStatus.textContent = msg;
     }
 
     function getFormState() {
       const form = {
         editingSessionId: document.body.dataset.editingSessionId || "",
         menteeId: document.getElementById("menteeSelect").value || "",
+        memoryVerses: JSON.parse(JSON.stringify(currentMemoryVerses)),
         fields: {},
         checks: {}
       };
@@ -752,6 +925,7 @@
       if (form.menteeId) {
         document.getElementById("menteeSelect").value = form.menteeId;
       }
+      currentMemoryVerses = Array.isArray(form.memoryVerses) ? JSON.parse(JSON.stringify(form.memoryVerses)) : [];
       textFieldIds.forEach((id) => {
         if (form.fields && id in form.fields) {
           document.getElementById(id).value = form.fields[id];
@@ -762,6 +936,7 @@
           document.getElementById(id).checked = Boolean(form.checks[id]);
         }
       });
+      renderMemoryVerses();
       isApplying = false;
       localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
     }
@@ -772,6 +947,198 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    // 背誦經節清單操作
+    function addMemoryVerse() {
+      const refInput = document.getElementById("newVerseRef");
+      const textInput = document.getElementById("newVerseText");
+      const ref = refInput.value.trim();
+      const text = textInput.value.trim();
+
+      if (!ref && !text) {
+        setStatus("請先輸入經節出處或經文內容");
+        refInput.focus();
+        return;
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+      currentMemoryVerses.push({
+        id: "verse_" + Date.now(),
+        ref: ref || "背誦經節",
+        text,
+        done: false
+      });
+      refInput.value = "";
+      textInput.value = "";
+      renderMemoryVerses();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已加入背誦經節清單");
+    }
+
+    function toggleMemoryVerse(id) {
+      pushUndoSnapshot(getFullSnapshot());
+      const target = currentMemoryVerses.find((v) => v.id === id);
+      if (target) {
+        target.done = !target.done;
+        renderMemoryVerses();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      }
+    }
+
+    function editMemoryVerse(id) {
+      const target = currentMemoryVerses.find((v) => v.id === id);
+      if (!target) return;
+      const newRef = prompt("修改經節出處：", target.ref);
+      if (newRef === null) return;
+      const newText = prompt("修改經文內容或重點：", target.text || "");
+      if (newText === null) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      target.ref = newRef.trim() || "背誦經節";
+      target.text = newText.trim();
+      renderMemoryVerses();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已更新背誦經節");
+    }
+
+    function deleteMemoryVerse(id) {
+      pushUndoSnapshot(getFullSnapshot());
+      currentMemoryVerses = currentMemoryVerses.filter((v) => v.id !== id);
+      renderMemoryVerses();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus("已刪除該節經文（可按「復原上一個步驟」救回）");
+    }
+
+    function renderMemoryVerses() {
+      const container = document.getElementById("verseListContainer");
+      const progressEl = document.getElementById("verseProgressText");
+      const doneCount = currentMemoryVerses.filter((v) => v.done).length;
+      progressEl.textContent = `${doneCount} / ${currentMemoryVerses.length} 已背熟`;
+
+      if (currentMemoryVerses.length === 0) {
+        container.innerHTML =
+          '<div style="font-size:0.84rem;color:#9ca3af;padding:4px 2px;">尚未新增背誦經節，在上方輸入出處並按「＋ 加入經節」即可建立勾選清單。</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      currentMemoryVerses.forEach((v) => {
+        const item = document.createElement("div");
+        item.className = "verse-item" + (v.done ? " done" : "");
+
+        const main = document.createElement("label");
+        main.className = "verse-item-main";
+        main.style.marginBottom = "0";
+        main.style.fontWeight = "400";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(v.done);
+        cb.addEventListener("change", () => toggleMemoryVerse(v.id));
+
+        const span = document.createElement("span");
+        span.className = "verse-item-text";
+        span.innerHTML = `<span class="verse-ref-tag">${escapeHtml(v.ref)}</span>${escapeHtml(v.text)}`;
+
+        main.appendChild(cb);
+        main.appendChild(span);
+
+        const actions = document.createElement("div");
+        actions.className = "verse-item-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = "編輯";
+        editBtn.addEventListener("click", () => editMemoryVerse(v.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", () => deleteMemoryVerse(v.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(main);
+        item.appendChild(actions);
+        container.appendChild(item);
+      });
+    }
+
+    // 產生給門訓對象看的純文字摘要（一鍵複製用）
+    function formatShareText(menteeName, fields, checks, verses) {
+      const lines = [];
+      lines.push(`📖【R.S.V.P. 門訓會面紀錄】`);
+      lines.push(`對象：${menteeName || "門訓夥伴"}`);
+      lines.push(`日期：${fields.meetingDate || "未填日期"}`);
+      if (fields.meetingTopic && fields.meetingTopic.trim()) {
+        lines.push(`本次焦點／得勝領域：${fields.meetingTopic.trim()}`);
+      }
+      lines.push(`──────────────`);
+
+      const vList = Array.isArray(verses) ? verses : [];
+      if (vList.length > 0 || (fields.stepR && fields.stepR.trim())) {
+        lines.push(`🔹 R — 複習（背誦經節 / 上週行動）`);
+        vList.forEach((v) => {
+          lines.push(`  ${v.done ? "☑" : "☐"} ${v.ref}${v.text ? "：" + v.text : ""}`);
+        });
+        if (fields.stepR && fields.stepR.trim()) {
+          lines.push(fields.stepR.trim());
+        }
+        lines.push(``);
+      }
+
+      if (fields.stepS && fields.stepS.trim()) {
+        lines.push(`🔹 S — 分享與神獨處`);
+        lines.push(fields.stepS.trim());
+        lines.push(``);
+      }
+
+      if (fields.stepV && fields.stepV.trim()) {
+        lines.push(`🔹 V — 討論投入心力的對象`);
+        lines.push(fields.stepV.trim());
+        lines.push(``);
+      }
+
+      if (fields.stepP && fields.stepP.trim()) {
+        lines.push(`🔹 P — 彼此禱告與代禱事項`);
+        lines.push(fields.stepP.trim());
+        lines.push(``);
+      }
+
+      if (fields.victoryVerses && fields.victoryVerses.trim()) {
+        lines.push(`✨ 得勝領域研讀經節：`);
+        lines.push(fields.victoryVerses.trim());
+        lines.push(``);
+      }
+
+      lines.push(`願主賜福我們在祂話語與禱告中一起成長！`);
+      return lines.join("\n").trim();
+    }
+
+    async function copyTextToClipboard(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus(successMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        setStatus(successMsg);
+      }
+    }
+
+    function copyCurrentFormToShare() {
+      const form = getFormState();
+      const menteeObj = appData.mentees.find((m) => m.id === form.menteeId);
+      const name = menteeObj ? menteeObj.name : "門訓夥伴";
+      const text = formatShareText(name, form.fields, form.checks, form.memoryVerses);
+      copyTextToClipboard(text, `已複製「${name}」的本次會面紀錄，可直接貼到 LINE / 訊息傳給對方！`);
     }
 
     function addMentee() {
@@ -879,6 +1246,7 @@
         menteeId: menteeObj.id,
         menteeName: menteeObj.name,
         updatedAt: nowStr,
+        memoryVerses: form.memoryVerses,
         fields: form.fields,
         checks: form.checks
       };
@@ -890,6 +1258,7 @@
         appData.sessions.unshift(record);
       }
 
+      expandedSessionIds.add(record.id);
       document.body.dataset.editingSessionId = record.id;
       selectedMenteeId = menteeObj.id;
       persistData();
@@ -909,6 +1278,7 @@
       applyFormState({
         editingSessionId: "",
         menteeId: currentMenteeId || "",
+        memoryVerses: [],
         fields: {
           meetingDate: new Date().toISOString().split("T")[0],
           meetingTopic: menteeObj && menteeObj.goal ? menteeObj.goal : "",
@@ -929,6 +1299,7 @@
     function deleteSessionById(sessionId) {
       pushUndoSnapshot(getFullSnapshot());
       appData.sessions = appData.sessions.filter((s) => s.id !== sessionId);
+      expandedSessionIds.delete(sessionId);
       if (document.body.dataset.editingSessionId === sessionId) {
         document.body.dataset.editingSessionId = "";
       }
@@ -945,11 +1316,21 @@
       applyFormState({
         editingSessionId: s.id,
         menteeId: s.menteeId,
+        memoryVerses: s.memoryVerses || [],
         fields: s.fields,
         checks: s.checks || {}
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
       setStatus(`正在編輯「${s.menteeName}」於 ${s.fields.meetingDate || "未填日期"} 的紀錄`);
+    }
+
+    function toggleExpandSession(sessionId) {
+      if (expandedSessionIds.has(sessionId)) {
+        expandedSessionIds.delete(sessionId);
+      } else {
+        expandedSessionIds.add(sessionId);
+      }
+      renderNotebookEntries();
     }
 
     function renderAll() {
@@ -999,7 +1380,7 @@
       if (appData.mentees.length === 0) {
         const opt = document.createElement("option");
         opt.value = "";
-        opt.textContent = "（請先在上方建立門訓對象筆記本）";
+        opt.textContent = "（請先在上方建立門訓對象筆記本，或直接按儲存自動建立）";
         selectEl.appendChild(opt);
         return;
       }
@@ -1058,10 +1439,12 @@
 
       if (keyword) {
         list = list.filter((s) => {
+          const vText = (s.memoryVerses || []).map((v) => `${v.ref} ${v.text}`).join(" ");
           const combined = [
             s.menteeName,
             s.fields.meetingDate,
             s.fields.meetingTopic,
+            vText,
             s.fields.stepR,
             s.fields.stepS,
             s.fields.stepV,
@@ -1082,8 +1465,9 @@
 
       container.innerHTML = "";
       list.forEach((s) => {
+        const isExpanded = expandedSessionIds.has(s.id);
         const card = document.createElement("article");
-        card.className = "notebook-entry";
+        card.className = "notebook-entry" + (isExpanded ? " expanded" : "");
 
         const top = document.createElement("div");
         top.className = "entry-top";
@@ -1092,41 +1476,89 @@
         titleDiv.className = "entry-title";
         const dateStr = s.fields.meetingDate || "未填日期";
         const topicStr = s.fields.meetingTopic ? `｜焦點：${s.fields.meetingTopic}` : "";
-        titleDiv.innerHTML = `<strong>${escapeHtml(s.menteeName)} · ${escapeHtml(dateStr)}${escapeHtml(topicStr)}</strong><span>最後更新：${escapeHtml(s.updatedAt || "")}</span>`;
+        titleDiv.innerHTML = `<strong>${escapeHtml(s.menteeName)} · ${escapeHtml(dateStr)}${escapeHtml(topicStr)}</strong><span>最後更新：${escapeHtml(s.updatedAt || "")}（點擊展開／收合詳情）</span>`;
+        titleDiv.addEventListener("click", () => toggleExpandSession(s.id));
 
         const btns = document.createElement("div");
         btns.className = "btn-group";
 
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "success";
+        copyBtn.textContent = "一鍵複製";
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const txt = formatShareText(s.menteeName, s.fields, s.checks || {}, s.memoryVerses || []);
+          copyTextToClipboard(txt, `已複製「${s.menteeName}（${dateStr}）」的紀錄，可直接貼給對方！`);
+        });
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.textContent = isExpanded ? "收合詳情" : "查看詳情";
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleExpandSession(s.id);
+        });
+
         const editBtn = document.createElement("button");
         editBtn.type = "button";
         editBtn.textContent = "修改";
-        editBtn.addEventListener("click", () => editSessionById(s.id));
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          editSessionById(s.id);
+        });
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "danger";
         delBtn.textContent = "刪除";
-        delBtn.addEventListener("click", () => deleteSessionById(s.id));
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteSessionById(s.id);
+        });
 
+        btns.appendChild(copyBtn);
+        btns.appendChild(toggleBtn);
         btns.appendChild(editBtn);
         btns.appendChild(delBtn);
         top.appendChild(titleDiv);
         top.appendChild(btns);
         card.appendChild(top);
 
+        const previewText = [s.fields.stepR, s.fields.stepS, s.fields.stepV, s.fields.stepP]
+          .filter(Boolean)
+          .join(" ／ ");
+        const previewDiv = document.createElement("div");
+        previewDiv.className = "entry-preview";
+        previewDiv.textContent = previewText ? `摘要：${previewText}` : "（點選可查看詳細內容）";
+        previewDiv.addEventListener("click", () => toggleExpandSession(s.id));
+        card.appendChild(previewDiv);
+
         const body = document.createElement("div");
         body.className = "entry-body";
 
+        const versesSummary = (s.memoryVerses || [])
+          .map((v) => `${v.done ? "☑" : "☐"} ${v.ref}${v.text ? "：" + v.text : ""}`)
+          .join("\n");
+
+        const notes = [];
+        if (s.checks && s.checks.extraMeetVerses) notes.push("✓ 見面時使用 1–2 節經節完成與神獨處");
+        if (s.checks && s.checks.extraSendVerses) notes.push("✓ 寄給對方 3–5 處得勝領域經節進行簡單研讀");
+
         const sections = [
+          { label: "背誦經節勾選清單", val: versesSummary },
           { label: "R — 複習（背誦經節 / 上週行動）", val: s.fields.stepR },
           { label: "S — 分享與神獨處", val: s.fields.stepS },
           { label: "V — 討論投入心力的對象", val: s.fields.stepV },
           { label: "P — 彼此禱告並為門訓對象禱告（近況分享）", val: s.fields.stepP },
-          { label: "得勝領域 3–5 處經節與研讀", val: s.fields.victoryVerses }
+          { label: "補足方式勾選", val: notes.join("\n") },
+          { label: "3–5 處得勝領域經節與簡單研讀筆記", val: s.fields.victoryVerses }
         ];
 
+        let hasAnyDetail = false;
         sections.forEach((sec) => {
           if (sec.val && sec.val.trim()) {
+            hasAnyDetail = true;
             const row = document.createElement("div");
             row.className = "entry-row";
             row.innerHTML = `<span class="entry-row-label">${escapeHtml(sec.label)}</span>${escapeHtml(sec.val)}`;
@@ -1134,12 +1566,18 @@
           }
         });
 
+        if (!hasAnyDetail) {
+          const emptyDetail = document.createElement("div");
+          emptyDetail.className = "entry-row";
+          emptyDetail.textContent = "這筆會面紀錄目前沒有填寫 R / S / V / P 詳細文字。";
+          body.appendChild(emptyDetail);
+        }
+
         card.appendChild(body);
         container.appendChild(card);
       });
     }
 
-    // 匯出單一門訓對象的 PDF（透過瀏覽器列印／另存為 PDF）
     function exportSingleNotebookPdf() {
       const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
       if (!mentee) {
@@ -1190,6 +1628,13 @@
         lines.push(`【第 ${idx + 1} 次會面】日期：${r.fields.meetingDate || "未填"}`);
         if (r.fields.meetingTopic) lines.push(`本次焦點：${r.fields.meetingTopic}`);
         lines.push(`----------------------------------------`);
+        if (Array.isArray(r.memoryVerses) && r.memoryVerses.length > 0) {
+          lines.push(`背誦經節清單：`);
+          r.memoryVerses.forEach((v) => {
+            lines.push(`  ${v.done ? "[已背熟]" : "[進行中]"} ${v.ref}${v.text ? "：" + v.text : ""}`);
+          });
+          lines.push(``);
+        }
         lines.push(`R（複習背誦經節／上週行動）：\n${r.fields.stepR || "（無）"}\n`);
         lines.push(`S（分享與神獨處）：\n${r.fields.stepS || "（無）"}\n`);
         lines.push(`V（討論投入心力的對象）：\n${r.fields.stepV || "（無）"}\n`);
@@ -1282,6 +1727,7 @@
       });
     });
 
+    document.getElementById("addVerseBtn").addEventListener("click", addMemoryVerse);
     document.getElementById("addMenteeBtn").addEventListener("click", addMentee);
     document.getElementById("toggleEditMenteeBtn").addEventListener("click", () => {
       const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
@@ -1300,6 +1746,9 @@
     document.getElementById("exportNotebookTxtBtn").addEventListener("click", exportSingleNotebookTxt);
 
     document.getElementById("saveSessionBtn").addEventListener("click", saveSession);
+    document.getElementById("saveSessionBtnBottom").addEventListener("click", saveSession);
+    document.getElementById("copyCurrentBtn").addEventListener("click", copyCurrentFormToShare);
+    document.getElementById("copyCurrentBtnBottom").addEventListener("click", copyCurrentFormToShare);
     document.getElementById("newSessionBtn").addEventListener("click", startNewSessionForm);
     document.getElementById("undoBtn").addEventListener("click", () => {
       if (undoStack.length === 0) return;
@@ -1321,6 +1770,7 @@
 
     document.getElementById("searchInput").addEventListener("input", renderNotebookEntries);
 
+    renderMemoryVerses();
     renderAll();
 
     try {
