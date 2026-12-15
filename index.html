@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>R.S.V.P. 四步驟門訓會面記錄</title>
+  <title>R.S.V.P. 四步驟門訓專屬筆記本</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f5f7fa;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
@@ -15,7 +15,9 @@
       --accent-soft: #eff6ff;
       --border: #e5e7eb;
       --danger: #dc2626;
+      --danger-soft: #fef2f2;
       --success: #059669;
+      --success-soft: #ecfdf5;
     }
 
     * {
@@ -31,41 +33,41 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 20px 16px 72px;
     }
 
     header {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
+      margin: 0 0 6px;
+      font-size: 1.45rem;
     }
 
     .subtitle {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .vision-box {
       background: #f9fafb;
       border-left: 4px solid var(--accent);
       border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
+      padding: 10px 14px;
+      font-size: 0.88rem;
       color: #374151;
     }
 
     .vision-box p {
-      margin: 4px 0;
+      margin: 3px 0;
     }
 
     .toolbar {
@@ -79,19 +81,24 @@
       border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
     .btn-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     button {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 8px;
       font-size: 0.88rem;
       cursor: pointer;
@@ -118,10 +125,17 @@
       background: #1d4ed8;
     }
 
+    button.success {
+      background: var(--success-soft);
+      border-color: #a7f3d0;
+      color: var(--success);
+      font-weight: 600;
+    }
+
     button.danger {
       color: var(--danger);
       border-color: #fecaca;
-      background: #fef2f2;
+      background: var(--danger-soft);
     }
 
     .status-text {
@@ -129,15 +143,111 @@
       color: var(--muted);
     }
 
+    .notebook-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-top h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .add-mentee-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .add-mentee-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notebook-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .notebook-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .notebook-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .notebook-tab .count-pill {
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .notebook-tab.active .count-pill {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .active-notebook-banner {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .banner-info strong {
+      font-size: 1rem;
+      color: #1e3a8a;
+      display: block;
+    }
+
+    .banner-info span {
+      font-size: 0.85rem;
+      color: #3b82f6;
+    }
+
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     label {
@@ -150,12 +260,13 @@
 
     input[type="text"],
     input[type="date"],
+    select,
     textarea {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
+      padding: 9px 12px;
+      font-size: 0.94rem;
       font-family: inherit;
       color: var(--text);
       background: #fff;
@@ -167,6 +278,7 @@
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
       outline: none;
       border-color: var(--accent);
@@ -174,7 +286,7 @@
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 96px;
       resize: vertical;
     }
 
@@ -183,7 +295,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .step-header {
@@ -192,17 +304,17 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .step-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #111827;
     }
 
     .step-badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       background: var(--accent-soft);
       color: var(--accent);
       padding: 3px 9px;
@@ -212,7 +324,7 @@
 
     .step-desc {
       margin: 0 0 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -220,21 +332,21 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
-      margin-top: 16px;
+      padding: 16px 18px;
+      margin-top: 12px;
     }
 
-    .extra-box h2 {
+    .extra-box h3 {
       margin: 0 0 6px;
-      font-size: 1.12rem;
+      font-size: 1.05rem;
     }
 
     .check-row {
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      margin: 10px 0;
-      font-size: 0.92rem;
+      margin: 8px 0;
+      font-size: 0.9rem;
     }
 
     .check-row input[type="checkbox"] {
@@ -242,82 +354,232 @@
     }
 
     .history-section {
-      margin-top: 24px;
+      margin-top: 20px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
     }
 
-    .history-section h2 {
-      margin: 0 0 12px;
-      font-size: 1.12rem;
-    }
-
-    .search-bar {
-      margin-bottom: 12px;
-    }
-
-    .session-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+    .history-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .history-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .search-bar {
+      margin-bottom: 14px;
+    }
+
+    .pdf-summary-header {
+      display: none;
+      border-bottom: 2px solid #1f2937;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pdf-summary-header h3 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .pdf-summary-header p {
+      margin: 2px 0;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .notebook-entry {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       background: #fafafa;
     }
 
-    .session-info strong {
-      display: block;
-      font-size: 0.98rem;
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .session-info span {
-      font-size: 0.84rem;
+    .entry-title strong {
+      font-size: 1.02rem;
+      color: #111827;
+    }
+
+    .entry-title span {
+      display: block;
+      font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .entry-body {
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .entry-row {
+      background: #fff;
+      border: 1px solid #eef0f3;
+      border-radius: 8px;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+    }
+
+    .entry-row-label {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.82rem;
+      display: block;
+      margin-bottom: 2px;
     }
 
     .empty-state {
       color: var(--muted);
-      font-size: 0.9rem;
-      padding: 12px 0;
+      font-size: 0.92rem;
+      padding: 16px 0;
+      text-align: center;
+    }
+
+    .inline-edit-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: none;
+      gap: 8px;
+      grid-template-columns: 1fr 1.2fr auto auto;
+    }
+
+    .inline-edit-box.open {
+      display: grid;
+    }
+
+    @media (max-width: 640px) {
+      .inline-edit-box.open {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 匯出 PDF（列印）專用樣式 */
+    @media print {
+      body {
+        background: #fff;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .toolbar,
+      .notebook-section,
+      .meta-grid,
+      .step-card,
+      .extra-box,
+      .search-bar,
+      .entry-top button,
+      .inline-edit-box {
+        display: none !important;
+      }
+      .history-section {
+        border: none;
+        padding: 0;
+        margin-top: 0;
+      }
+      .pdf-summary-header {
+        display: block;
+      }
+      .notebook-entry {
+        background: #fff;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #d1d5db;
+      }
+      .entry-row {
+        border: 1px solid #e5e7eb;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>R.S.V.P. 四步驟的門訓會面</h1>
-      <p class="subtitle">就算沒有課程，也可以不論層級，在任何時間、與任何人都能進行的會面。</p>
+      <h1>R.S.V.P. 四步驟門訓專屬筆記本</h1>
+      <p class="subtitle">為每位門訓對象建立專屬分類筆記本，持續累積每一次會面的經文、行動與代禱軌跡。</p>
       <div class="vision-box">
-        <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」</p>
-        <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」</p>
-        <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；大誡命遞出了回應的邀請，R.S.V.P. 敬請賜復。</p>
+        <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」[cite: 1]</p>
+        <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」[cite: 1]</p>
+        <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；R.S.V.P. 敬請賜復。[cite: 1]</p>
       </div>
     </header>
 
+    <!-- 全域工具列 -->
     <div class="toolbar">
       <div class="btn-group">
         <button type="button" class="primary" id="saveSessionBtn">儲存本次會面紀錄</button>
         <button type="button" id="newSessionBtn">清空開新會面</button>
-        <button type="button" id="undoBtn" disabled>復原上一個內容</button>
+        <button type="button" id="undoBtn" disabled>復原上一個步驟</button>
       </div>
       <div class="btn-group">
-        <button type="button" id="exportJsonBtn">匯出 JSON</button>
-        <button type="button" id="importJsonBtn">匯入 JSON</button>
+        <button type="button" id="exportAllJsonBtn">備份全部資料</button>
+        <button type="button" id="importJsonBtn">匯入資料</button>
         <input type="file" id="importFileInput" accept="application/json" hidden />
       </div>
       <div class="status-text" id="saveStatus">已自動載入本機資料</div>
     </div>
 
+    <!-- 1. 門訓對象分類筆記本管理區 -->
+    <section class="notebook-section">
+      <div class="section-top">
+        <h2>門訓對象專屬筆記本分類</h2>
+      </div>
+
+      <div class="add-mentee-bar">
+        <input type="text" id="newMenteeName" placeholder="輸入新門訓對象姓名（如：王小明）..." />
+        <input type="text" id="newMenteeGoal" placeholder="渴望得勝的領域或門訓目標（選填）..." />
+        <button type="button" class="primary" id="addMenteeBtn">＋ 建立專屬筆記本</button>
+      </div>
+
+      <div class="notebook-tabs" id="notebookTabs"></div>
+
+      <div class="active-notebook-banner" id="activeNotebookBanner" style="display: none;">
+        <div class="banner-info">
+          <strong id="bannerTitle"></strong>
+          <span id="bannerSubtitle"></span>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="primary" id="exportNotebookPdfBtn">匯出此人紀錄 (PDF)</button>
+          <button type="button" class="success" id="exportNotebookTxtBtn">匯出此人筆記本 (.txt)</button>
+          <button type="button" id="toggleEditMenteeBtn">修改對象資料</button>
+          <button type="button" class="danger" id="deleteMenteeBtn">刪除筆記本</button>
+        </div>
+        <div class="inline-edit-box" id="editMenteeBox">
+          <input type="text" id="editMenteeNameInput" placeholder="修改對象姓名..." />
+          <input type="text" id="editMenteeGoalInput" placeholder="修改渴望得勝領域..." />
+          <button type="button" class="primary" id="confirmEditMenteeBtn">儲存修改</button>
+          <button type="button" id="cancelEditMenteeBtn">取消</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 本次 R.S.V.P. 會面輸入表單 -->
     <section class="meta-grid">
       <div>
-        <label for="menteeName">門訓對象／同工姓名</label>
-        <input type="text" id="menteeName" placeholder="例如：王小明、林姊妹..." />
+        <label for="menteeSelect">歸檔至哪一本門訓筆記本</label>
+        <select id="menteeSelect"></select>
       </div>
       <div>
         <label for="meetingDate">會面日期</label>
@@ -325,7 +587,7 @@
       </div>
       <div>
         <label for="meetingTopic">本次焦點／渴望得勝的領域</label>
-        <input type="text" id="meetingTopic" placeholder="例如：穩定靈修、情緒管理、傳福音..." />
+        <input type="text" id="meetingTopic" placeholder="例如：穩定靈修、情緒得勝、傳福音..." />
       </div>
     </section>
 
@@ -366,8 +628,7 @@
     </section>
 
     <section class="extra-box">
-      <h2>補足 R.S.V.P. 門訓會面的幾個方式</h2>
-      <p class="step-desc">靈活搭配以下方式，讓會面更有彈性與造就：</p>
+      <h3>補足 R.S.V.P. 門訓會面的幾個方式</h3>
       <label class="check-row">
         <input type="checkbox" id="extraMeetVerses" />
         <span>見面時，使用一到二的經節完成與神獨處</span>
@@ -376,80 +637,87 @@
         <input type="checkbox" id="extraSendVerses" />
         <span>寄給對方 3–5 處經節，進行簡單的聖經研讀，主題為他渴望得勝的領域</span>
       </label>
-      <label for="victoryVerses" style="margin-top: 10px;">3–5 處得勝領域經節與簡單研讀筆記</label>
+      <label for="victoryVerses" style="margin-top: 8px;">3–5 處得勝領域經節與簡單研讀筆記</label>
       <textarea id="victoryVerses" placeholder="填入 3–5 處經文出處與簡短研讀問題，方便會後傳給對方..."></textarea>
     </section>
 
+    <!-- 3. 專屬筆記本歷次會面彙整區 -->
     <section class="history-section">
-      <h2>已儲存的門訓會面紀錄</h2>
+      <div class="pdf-summary-header" id="pdfSummaryHeader">
+        <h3 id="pdfTitle">R.S.V.P. 門訓紀錄</h3>
+        <p id="pdfMeta"></p>
+      </div>
+      <div class="history-header">
+        <h2 id="notebookViewTitle">全部門訓會面紀錄彙整</h2>
+      </div>
       <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="搜尋對象姓名、主題或 R/S/V/P 內容..." />
+        <input type="text" id="searchInput" placeholder="在目前筆記本中搜尋日期、焦點、經節或禱告內容..." />
       </div>
       <div id="sessionList"></div>
     </section>
   </div>
 
   <script>
-    const DRAFT_KEY = "rsvp_discipleship_draft_v1";
-    const SESSIONS_KEY = "rsvp_discipleship_sessions_v1";
+    const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v2";
 
-    const fieldIds = [
-      "menteeName",
-      "meetingDate",
-      "meetingTopic",
-      "stepR",
-      "stepS",
-      "stepV",
-      "stepP",
-      "victoryVerses"
-    ];
+    const textFieldIds = ["meetingDate", "meetingTopic", "stepR", "stepS", "stepV", "stepP", "victoryVerses"];
     const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
 
+    let appData = {
+      mentees: [],
+      sessions: []
+    };
+
+    let selectedMenteeId = "ALL";
     let undoStack = [];
-    let isApplyingState = false;
+    let isApplying = false;
 
-    function getCurrentFormState() {
-      const state = {
-        id: document.body.dataset.editingId || null,
-        fields: {},
-        checks: {}
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData.mentees = Array.isArray(parsed.mentees) ? parsed.mentees : [];
+          appData.sessions = Array.isArray(parsed.sessions) ? parsed.sessions : [];
+        }
+      } catch {
+        appData = { mentees: [], sessions: [] };
+      }
+    }
+
+    function persistData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function getFullSnapshot() {
+      return {
+        appData: JSON.parse(JSON.stringify(appData)),
+        selectedMenteeId,
+        form: getFormState()
       };
-      fieldIds.forEach((id) => {
-        state.fields[id] = document.getElementById(id).value;
-      });
-      checkboxIds.forEach((id) => {
-        state.checks[id] = document.getElementById(id).checked;
-      });
-      return state;
     }
 
-    function applyFormState(state) {
-      if (!state) return;
-      isApplyingState = true;
-      document.body.dataset.editingId = state.id || "";
-      fieldIds.forEach((id) => {
-        if (state.fields && id in state.fields) {
-          document.getElementById(id).value = state.fields[id];
-        }
-      });
-      checkboxIds.forEach((id) => {
-        if (state.checks && id in state.checks) {
-          document.getElementById(id).checked = Boolean(state.checks[id]);
-        }
-      });
-      isApplyingState = false;
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
-      updateUndoButton();
-    }
-
-    function pushUndoSnapshot(prevState) {
-      if (isApplyingState || !prevState) return;
+    function pushUndoSnapshot(snapshot) {
+      if (isApplying || !snapshot) return;
       const last = undoStack[undoStack.length - 1];
-      if (last && JSON.stringify(last) === JSON.stringify(prevState)) return;
-      undoStack.push(JSON.parse(JSON.stringify(prevState)));
+      if (last && JSON.stringify(last) === JSON.stringify(snapshot)) return;
+      undoStack.push(JSON.parse(JSON.stringify(snapshot)));
       if (undoStack.length > 30) {
         undoStack.shift();
       }
+      updateUndoButton();
+    }
+
+    function restoreSnapshot(snapshot) {
+      if (!snapshot) return;
+      isApplying = true;
+      appData = JSON.parse(JSON.stringify(snapshot.appData));
+      selectedMenteeId = snapshot.selectedMenteeId || "ALL";
+      persistData();
+      renderAll();
+      applyFormState(snapshot.form);
+      isApplying = false;
       updateUndoButton();
     }
 
@@ -461,53 +729,189 @@
       document.getElementById("saveStatus").textContent = msg;
     }
 
-    function getSavedSessions() {
-      try {
-        return JSON.parse(localStorage.getItem(SESSIONS_KEY) || "[]");
-      } catch {
-        return [];
+    function getFormState() {
+      const form = {
+        editingSessionId: document.body.dataset.editingSessionId || "",
+        menteeId: document.getElementById("menteeSelect").value || "",
+        fields: {},
+        checks: {}
+      };
+      textFieldIds.forEach((id) => {
+        form.fields[id] = document.getElementById(id).value;
+      });
+      checkboxIds.forEach((id) => {
+        form.checks[id] = document.getElementById(id).checked;
+      });
+      return form;
+    }
+
+    function applyFormState(form) {
+      if (!form) return;
+      isApplying = true;
+      document.body.dataset.editingSessionId = form.editingSessionId || "";
+      if (form.menteeId) {
+        document.getElementById("menteeSelect").value = form.menteeId;
       }
+      textFieldIds.forEach((id) => {
+        if (form.fields && id in form.fields) {
+          document.getElementById(id).value = form.fields[id];
+        }
+      });
+      checkboxIds.forEach((id) => {
+        if (form.checks && id in form.checks) {
+          document.getElementById(id).checked = Boolean(form.checks[id]);
+        }
+      });
+      isApplying = false;
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
     }
 
-    function saveSessionsList(list) {
-      localStorage.setItem(SESSIONS_KEY, JSON.stringify(list));
-      renderSessions();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function saveCurrentSession() {
-      const current = getCurrentFormState();
-      const sessions = getSavedSessions();
-      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+    function addMentee() {
+      const nameInput = document.getElementById("newMenteeName");
+      const goalInput = document.getElementById("newMenteeGoal");
+      const name = nameInput.value.trim();
+      const goal = goalInput.value.trim();
 
-      const record = {
-        id: current.id || "session_" + Date.now(),
-        updatedAt: nowStr,
-        fields: current.fields,
-        checks: current.checks
+      if (!name) {
+        setStatus("請先輸入門訓對象姓名");
+        nameInput.focus();
+        return;
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+
+      const newMentee = {
+        id: "mentee_" + Date.now(),
+        name,
+        goal,
+        createdAt: new Date().toLocaleDateString("zh-TW")
       };
 
-      const existingIndex = sessions.findIndex((s) => s.id === record.id);
-      if (existingIndex >= 0) {
-        sessions[existingIndex] = record;
-      } else {
-        sessions.unshift(record);
-      }
+      appData.mentees.push(newMentee);
+      selectedMenteeId = newMentee.id;
+      persistData();
 
-      document.body.dataset.editingId = record.id;
-      saveSessionsList(sessions);
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
-      setStatus(`已儲存紀錄（${nowStr}）`);
+      nameInput.value = "";
+      goalInput.value = "";
+      renderAll();
+
+      document.getElementById("menteeSelect").value = newMentee.id;
+      if (goal && !document.getElementById("meetingTopic").value.trim()) {
+        document.getElementById("meetingTopic").value = goal;
+      }
+      setStatus(`已建立「${name}」的專屬門訓筆記本`);
     }
 
-    function startNewSession() {
-      pushUndoSnapshot(getCurrentFormState());
-      const today = new Date().toISOString().split("T")[0];
+    function updateSelectedMentee() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+
+      const newName = document.getElementById("editMenteeNameInput").value.trim();
+      const newGoal = document.getElementById("editMenteeGoalInput").value.trim();
+      if (!newName) {
+        setStatus("對象姓名不能為空");
+        return;
+      }
+
+      pushUndoSnapshot(getFullSnapshot());
+      mentee.name = newName;
+      mentee.goal = newGoal;
+
+      appData.sessions.forEach((s) => {
+        if (s.menteeId === mentee.id) {
+          s.menteeName = newName;
+        }
+      });
+
+      persistData();
+      document.getElementById("editMenteeBox").classList.remove("open");
+      renderAll();
+      setStatus(`已更新「${newName}」的筆記本資料`);
+    }
+
+    function deleteSelectedMentee() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      const deletedName = mentee.name;
+      appData.mentees = appData.mentees.filter((m) => m.id !== mentee.id);
+      appData.sessions = appData.sessions.filter((s) => s.menteeId !== mentee.id);
+      selectedMenteeId = "ALL";
+      persistData();
+      renderAll();
+      setStatus(`已刪除「${deletedName}」的專屬筆記本（可按「復原上一個步驟」救回）`);
+    }
+
+    function saveSession() {
+      const selectEl = document.getElementById("menteeSelect");
+      let menteeId = selectEl.value;
+      let menteeObj = appData.mentees.find((m) => m.id === menteeId);
+
+      if (!menteeObj) {
+        pushUndoSnapshot(getFullSnapshot());
+        menteeObj = {
+          id: "mentee_" + Date.now(),
+          name: "一般門訓對象",
+          goal: "",
+          createdAt: new Date().toLocaleDateString("zh-TW")
+        };
+        appData.mentees.push(menteeObj);
+        menteeId = menteeObj.id;
+      } else {
+        pushUndoSnapshot(getFullSnapshot());
+      }
+
+      const form = getFormState();
+      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+      const editingId = document.body.dataset.editingSessionId;
+
+      const record = {
+        id: editingId || "session_" + Date.now(),
+        menteeId: menteeObj.id,
+        menteeName: menteeObj.name,
+        updatedAt: nowStr,
+        fields: form.fields,
+        checks: form.checks
+      };
+
+      const idx = appData.sessions.findIndex((s) => s.id === record.id);
+      if (idx >= 0) {
+        appData.sessions[idx] = record;
+      } else {
+        appData.sessions.unshift(record);
+      }
+
+      document.body.dataset.editingSessionId = record.id;
+      selectedMenteeId = menteeObj.id;
+      persistData();
+      renderAll();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      setStatus(`已儲存至「${menteeObj.name}」的專屬筆記本（${nowStr}）`);
+    }
+
+    function startNewSessionForm() {
+      pushUndoSnapshot(getFullSnapshot());
+      const currentMenteeId =
+        selectedMenteeId !== "ALL"
+          ? selectedMenteeId
+          : document.getElementById("menteeSelect").value;
+      const menteeObj = appData.mentees.find((m) => m.id === currentMenteeId);
+
       applyFormState({
-        id: null,
+        editingSessionId: "",
+        menteeId: currentMenteeId || "",
         fields: {
-          menteeName: "",
-          meetingDate: today,
-          meetingTopic: "",
+          meetingDate: new Date().toISOString().split("T")[0],
+          meetingTopic: menteeObj && menteeObj.goal ? menteeObj.goal : "",
           stepR: "",
           stepS: "",
           stepV: "",
@@ -519,172 +923,392 @@
           extraSendVerses: false
         }
       });
-      setStatus("已建立空白會面表單");
+      setStatus("已清空表單，可記錄新一次門訓會面");
     }
 
-    function deleteSession(sessionId) {
-      const sessions = getSavedSessions().filter((s) => s.id !== sessionId);
-      saveSessionsList(sessions);
-      if (document.body.dataset.editingId === sessionId) {
-        document.body.dataset.editingId = "";
+    function deleteSessionById(sessionId) {
+      pushUndoSnapshot(getFullSnapshot());
+      appData.sessions = appData.sessions.filter((s) => s.id !== sessionId);
+      if (document.body.dataset.editingSessionId === sessionId) {
+        document.body.dataset.editingSessionId = "";
       }
-      setStatus("已刪除該筆會面紀錄");
+      persistData();
+      renderAll();
+      setStatus("已刪除該筆會面紀錄（可按「復原上一個步驟」救回）");
     }
 
-    function renderSessions() {
-      const container = document.getElementById("sessionList");
-      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sessions = getSavedSessions();
+    function editSessionById(sessionId) {
+      const s = appData.sessions.find((item) => item.id === sessionId);
+      if (!s) return;
 
-      const filtered = sessions.filter((s) => {
-        if (!keyword) return true;
-        const text = [
-          s.fields.menteeName,
-          s.fields.meetingDate,
-          s.fields.meetingTopic,
-          s.fields.stepR,
-          s.fields.stepS,
-          s.fields.stepV,
-          s.fields.stepP,
-          s.fields.victoryVerses
-        ]
-          .join(" ")
-          .toLowerCase();
-        return text.includes(keyword);
+      pushUndoSnapshot(getFullSnapshot());
+      applyFormState({
+        editingSessionId: s.id,
+        menteeId: s.menteeId,
+        fields: s.fields,
+        checks: s.checks || {}
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setStatus(`正在編輯「${s.menteeName}」於 ${s.fields.meetingDate || "未填日期"} 的紀錄`);
+    }
+
+    function renderAll() {
+      renderNotebookTabs();
+      renderMenteeSelect();
+      renderActiveBanner();
+      renderNotebookEntries();
+    }
+
+    function renderNotebookTabs() {
+      const tabsContainer = document.getElementById("notebookTabs");
+      tabsContainer.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "notebook-tab" + (selectedMenteeId === "ALL" ? " active" : "");
+      allBtn.innerHTML = `全部門訓紀錄 <span class="count-pill">${appData.sessions.length}</span>`;
+      allBtn.addEventListener("click", () => {
+        selectedMenteeId = "ALL";
+        renderAll();
+      });
+      tabsContainer.appendChild(allBtn);
+
+      appData.mentees.forEach((m) => {
+        const count = appData.sessions.filter((s) => s.menteeId === m.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "notebook-tab" + (selectedMenteeId === m.id ? " active" : "");
+        btn.innerHTML = `📘 ${escapeHtml(m.name)} <span class="count-pill">${count}</span>`;
+        btn.addEventListener("click", () => {
+          selectedMenteeId = m.id;
+          document.getElementById("menteeSelect").value = m.id;
+          if (m.goal && !document.getElementById("meetingTopic").value.trim()) {
+            document.getElementById("meetingTopic").value = m.goal;
+          }
+          renderAll();
+        });
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function renderMenteeSelect() {
+      const selectEl = document.getElementById("menteeSelect");
+      const prevVal = selectEl.value;
+      selectEl.innerHTML = "";
+
+      if (appData.mentees.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "（請先在上方建立門訓對象筆記本）";
+        selectEl.appendChild(opt);
+        return;
+      }
+
+      appData.mentees.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.goal ? `${m.name}（目標：${m.goal}）` : m.name;
+        selectEl.appendChild(opt);
       });
 
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="empty-state">目前沒有符合的會面紀錄。</div>';
+      if (selectedMenteeId !== "ALL" && appData.mentees.some((m) => m.id === selectedMenteeId)) {
+        selectEl.value = selectedMenteeId;
+      } else if (prevVal && appData.mentees.some((m) => m.id === prevVal)) {
+        selectEl.value = prevVal;
+      }
+    }
+
+    function renderActiveBanner() {
+      const banner = document.getElementById("activeNotebookBanner");
+      const editBox = document.getElementById("editMenteeBox");
+
+      if (selectedMenteeId === "ALL") {
+        banner.style.display = "none";
+        editBox.classList.remove("open");
+        document.getElementById("notebookViewTitle").textContent = "全部門訓會面紀錄彙整";
+        return;
+      }
+
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) {
+        selectedMenteeId = "ALL";
+        banner.style.display = "none";
+        return;
+      }
+
+      const count = appData.sessions.filter((s) => s.menteeId === mentee.id).length;
+      banner.style.display = "flex";
+      document.getElementById("bannerTitle").textContent = `📘 ${mentee.name} 的專屬門訓筆記本（共 ${count} 次會面）`;
+      document.getElementById("bannerSubtitle").textContent = mentee.goal
+        ? `渴望得勝的領域／目標：${mentee.goal}`
+        : "尚未設定渴望得勝的領域，可點右側「修改對象資料」補充";
+      document.getElementById("notebookViewTitle").textContent = `${mentee.name} 的歷次門訓筆記本內容`;
+    }
+
+    function renderNotebookEntries() {
+      const container = document.getElementById("sessionList");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      let list = appData.sessions.slice();
+      if (selectedMenteeId !== "ALL") {
+        list = list.filter((s) => s.menteeId === selectedMenteeId);
+      }
+
+      list.sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
+
+      if (keyword) {
+        list = list.filter((s) => {
+          const combined = [
+            s.menteeName,
+            s.fields.meetingDate,
+            s.fields.meetingTopic,
+            s.fields.stepR,
+            s.fields.stepS,
+            s.fields.stepV,
+            s.fields.stepP,
+            s.fields.victoryVerses
+          ]
+            .join(" ")
+            .toLowerCase();
+          return combined.includes(keyword);
+        });
+      }
+
+      if (list.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state">這本筆記本目前還沒有符合的會面紀錄。填寫上方 R.S.V.P. 內容後按「儲存本次會面紀錄」即可加入！</div>';
         return;
       }
 
       container.innerHTML = "";
-      filtered.forEach((s) => {
-        const div = document.createElement("div");
-        div.className = "session-item";
+      list.forEach((s) => {
+        const card = document.createElement("article");
+        card.className = "notebook-entry";
 
-        const info = document.createElement("div");
-        info.className = "session-info";
-        const name = s.fields.menteeName || "未命名對象";
-        const date = s.fields.meetingDate || "未填日期";
-        const topic = s.fields.meetingTopic ? `｜焦點：${s.fields.meetingTopic}` : "";
-        info.innerHTML = `<strong>${escapeHtml(name)}（${escapeHtml(date)}${escapeHtml(topic)}）</strong><span>最後更新：${escapeHtml(s.updatedAt || "")}</span>`;
+        const top = document.createElement("div");
+        top.className = "entry-top";
 
-        const actions = document.createElement("div");
-        actions.className = "btn-group";
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "entry-title";
+        const dateStr = s.fields.meetingDate || "未填日期";
+        const topicStr = s.fields.meetingTopic ? `｜焦點：${s.fields.meetingTopic}` : "";
+        titleDiv.innerHTML = `<strong>${escapeHtml(s.menteeName)} · ${escapeHtml(dateStr)}${escapeHtml(topicStr)}</strong><span>最後更新：${escapeHtml(s.updatedAt || "")}</span>`;
+
+        const btns = document.createElement("div");
+        btns.className = "btn-group";
 
         const editBtn = document.createElement("button");
         editBtn.type = "button";
-        editBtn.textContent = "載入／編輯";
-        editBtn.addEventListener("click", () => {
-          pushUndoSnapshot(getCurrentFormState());
-          applyFormState({
-            id: s.id,
-            fields: s.fields,
-            checks: s.checks || {}
-          });
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          setStatus(`已載入 ${name} 的會面紀錄`);
-        });
+        editBtn.textContent = "修改";
+        editBtn.addEventListener("click", () => editSessionById(s.id));
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "danger";
         delBtn.textContent = "刪除";
-        delBtn.addEventListener("click", () => deleteSession(s.id));
+        delBtn.addEventListener("click", () => deleteSessionById(s.id));
 
-        actions.appendChild(editBtn);
-        actions.appendChild(delBtn);
-        div.appendChild(info);
-        div.appendChild(actions);
-        container.appendChild(div);
+        btns.appendChild(editBtn);
+        btns.appendChild(delBtn);
+        top.appendChild(titleDiv);
+        top.appendChild(btns);
+        card.appendChild(top);
+
+        const body = document.createElement("div");
+        body.className = "entry-body";
+
+        const sections = [
+          { label: "R — 複習（背誦經節 / 上週行動）", val: s.fields.stepR },
+          { label: "S — 分享與神獨處", val: s.fields.stepS },
+          { label: "V — 討論投入心力的對象", val: s.fields.stepV },
+          { label: "P — 彼此禱告並為門訓對象禱告（近況分享）", val: s.fields.stepP },
+          { label: "得勝領域 3–5 處經節與研讀", val: s.fields.victoryVerses }
+        ];
+
+        sections.forEach((sec) => {
+          if (sec.val && sec.val.trim()) {
+            const row = document.createElement("div");
+            row.className = "entry-row";
+            row.innerHTML = `<span class="entry-row-label">${escapeHtml(sec.label)}</span>${escapeHtml(sec.val)}`;
+            body.appendChild(row);
+          }
+        });
+
+        card.appendChild(body);
+        container.appendChild(card);
       });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // 匯出單一門訓對象的 PDF（透過瀏覽器列印／另存為 PDF）
+    function exportSingleNotebookPdf() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) {
+        setStatus("請先選擇一位門訓對象筆記本");
+        return;
+      }
+
+      const count = appData.sessions.filter((s) => s.menteeId === mentee.id).length;
+      const prevTitle = document.title;
+      document.title = `R.S.V.P.門訓紀錄_${mentee.name}`;
+      document.getElementById("pdfTitle").textContent = `📘 ${mentee.name} — R.S.V.P. 四步驟門訓紀錄`;
+      document.getElementById("pdfMeta").textContent =
+        `累計會面：${count} 次` +
+        (mentee.goal ? ` ｜ 渴望得勝領域：${mentee.goal}` : "") +
+        ` ｜ 匯出日期：${new Date().toLocaleDateString("zh-TW")}`;
+
+      setStatus(`正在準備「${mentee.name}」的 PDF 紀錄（請在列印視窗選擇「另存為 PDF」）`);
+
+      window.addEventListener(
+        "afterprint",
+        () => {
+          document.title = prevTitle;
+          setStatus(`已完成「${mentee.name}」的 PDF 匯出視窗`);
+        },
+        { once: true }
+      );
+
+      window.print();
     }
 
-    function exportJson() {
+    function exportSingleNotebookTxt() {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+
+      const records = appData.sessions
+        .filter((s) => s.menteeId === mentee.id)
+        .sort((a, b) => (a.fields.meetingDate || "").localeCompare(b.fields.meetingDate || ""));
+
+      let lines = [];
+      lines.push(`========================================`);
+      lines.push(`【R.S.V.P. 門訓專屬筆記本】${mentee.name}`);
+      if (mentee.goal) lines.push(`渴望得勝的領域／目標：${mentee.goal}`);
+      lines.push(`累計會面次數：${records.length} 次`);
+      lines.push(`匯出時間：${new Date().toLocaleString("zh-TW", { hour12: false })}`);
+      lines.push(`========================================\n`);
+
+      records.forEach((r, idx) => {
+        lines.push(`【第 ${idx + 1} 次會面】日期：${r.fields.meetingDate || "未填"}`);
+        if (r.fields.meetingTopic) lines.push(`本次焦點：${r.fields.meetingTopic}`);
+        lines.push(`----------------------------------------`);
+        lines.push(`R（複習背誦經節／上週行動）：\n${r.fields.stepR || "（無）"}\n`);
+        lines.push(`S（分享與神獨處）：\n${r.fields.stepS || "（無）"}\n`);
+        lines.push(`V（討論投入心力的對象）：\n${r.fields.stepV || "（無）"}\n`);
+        lines.push(`P（彼此禱告與近況分享）：\n${r.fields.stepP || "（無）"}\n`);
+        if (r.fields.victoryVerses) {
+          lines.push(`得勝領域 3–5 處經節與研讀：\n${r.fields.victoryVerses}\n`);
+        }
+        lines.push(`========================================\n`);
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `RSVP門訓筆記本_${mentee.name}_${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus(`已匯出「${mentee.name}」的專屬筆記本 (.txt)`);
+    }
+
+    function exportAllJson() {
       const payload = {
         exportedAt: new Date().toISOString(),
-        draft: getCurrentFormState(),
-        sessions: getSavedSessions()
+        appData
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `rsvp-discipleship-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `RSVP_全部門訓筆記本備份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("已匯出 JSON 備份檔");
+      setStatus("已匯出全部門訓筆記本 JSON 備份");
     }
 
     function importJsonFile(file) {
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const data = JSON.parse(reader.result);
-          pushUndoSnapshot(getCurrentFormState());
-          if (Array.isArray(data.sessions)) {
-            const currentSessions = getSavedSessions();
-            const map = new Map();
-            [...data.sessions, ...currentSessions].forEach((item) => {
-              if (item && item.id) map.set(item.id, item);
-            });
-            saveSessionsList(Array.from(map.values()));
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.appData) {
+            setStatus("檔案格式不符，請選擇本系統匯出的備份檔");
+            return;
           }
-          if (data.draft) {
-            applyFormState(data.draft);
-          }
-          setStatus("已成功匯入 JSON 紀錄");
+          pushUndoSnapshot(getFullSnapshot());
+
+          const menteeMap = new Map();
+          [...appData.mentees, ...(parsed.appData.mentees || [])].forEach((m) => {
+            if (m && m.id) menteeMap.set(m.id, m);
+          });
+          appData.mentees = Array.from(menteeMap.values());
+
+          const sessionMap = new Map();
+          [...appData.sessions, ...(parsed.appData.sessions || [])].forEach((s) => {
+            if (s && s.id) sessionMap.set(s.id, s);
+          });
+          appData.sessions = Array.from(sessionMap.values());
+
+          persistData();
+          renderAll();
+          setStatus("已成功匯入並合併門訓筆記本資料");
         } catch {
-          setStatus("JSON 格式無效，匯入失敗");
+          setStatus("JSON 檔案解析失敗");
         }
       };
       reader.readAsText(file);
     }
 
-    // 初始化
+    loadData();
     document.getElementById("meetingDate").value = new Date().toISOString().split("T")[0];
 
-    let snapshotBeforeInput = getCurrentFormState();
-    [...fieldIds, ...checkboxIds].forEach((id) => {
+    let snapshotBeforeTyping = getFullSnapshot();
+    [...textFieldIds, ...checkboxIds, "menteeSelect"].forEach((id) => {
       const el = document.getElementById(id);
       el.addEventListener("focus", () => {
-        snapshotBeforeInput = getCurrentFormState();
+        snapshotBeforeTyping = getFullSnapshot();
       });
       el.addEventListener("input", () => {
-        if (isApplyingState) return;
-        pushUndoSnapshot(snapshotBeforeInput);
-        snapshotBeforeInput = getCurrentFormState();
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
-        setStatus("草稿已自動暫存於本機");
+        if (isApplying) return;
+        pushUndoSnapshot(snapshotBeforeTyping);
+        snapshotBeforeTyping = getFullSnapshot();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+        setStatus("草稿已自動暫存");
       });
       el.addEventListener("change", () => {
-        if (isApplyingState) return;
-        pushUndoSnapshot(snapshotBeforeInput);
-        snapshotBeforeInput = getCurrentFormState();
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
+        if (isApplying) return;
+        pushUndoSnapshot(snapshotBeforeTyping);
+        snapshotBeforeTyping = getFullSnapshot();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
       });
     });
 
-    document.getElementById("saveSessionBtn").addEventListener("click", saveCurrentSession);
-    document.getElementById("newSessionBtn").addEventListener("click", startNewSession);
+    document.getElementById("addMenteeBtn").addEventListener("click", addMentee);
+    document.getElementById("toggleEditMenteeBtn").addEventListener("click", () => {
+      const mentee = appData.mentees.find((m) => m.id === selectedMenteeId);
+      if (!mentee) return;
+      const box = document.getElementById("editMenteeBox");
+      document.getElementById("editMenteeNameInput").value = mentee.name;
+      document.getElementById("editMenteeGoalInput").value = mentee.goal || "";
+      box.classList.toggle("open");
+    });
+    document.getElementById("confirmEditMenteeBtn").addEventListener("click", updateSelectedMentee);
+    document.getElementById("cancelEditMenteeBtn").addEventListener("click", () => {
+      document.getElementById("editMenteeBox").classList.remove("open");
+    });
+    document.getElementById("deleteMenteeBtn").addEventListener("click", deleteSelectedMentee);
+    document.getElementById("exportNotebookPdfBtn").addEventListener("click", exportSingleNotebookPdf);
+    document.getElementById("exportNotebookTxtBtn").addEventListener("click", exportSingleNotebookTxt);
+
+    document.getElementById("saveSessionBtn").addEventListener("click", saveSession);
+    document.getElementById("newSessionBtn").addEventListener("click", startNewSessionForm);
     document.getElementById("undoBtn").addEventListener("click", () => {
       if (undoStack.length === 0) return;
       const prev = undoStack.pop();
-      applyFormState(prev);
-      updateUndoButton();
-      setStatus("已復原上一個內容");
+      restoreSnapshot(prev);
+      setStatus("已復原上一個步驟");
     });
 
-    document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+    document.getElementById("exportAllJsonBtn").addEventListener("click", exportAllJson);
     document.getElementById("importJsonBtn").addEventListener("click", () => {
       document.getElementById("importFileInput").click();
     });
@@ -695,7 +1319,9 @@
       }
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderSessions);
+    document.getElementById("searchInput").addEventListener("input", renderNotebookEntries);
+
+    renderAll();
 
     try {
       const savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
@@ -705,8 +1331,6 @@
     } catch {
       // 忽略損毀草稿
     }
-
-    renderSessions();
   </script>
 </body>
 </html>
