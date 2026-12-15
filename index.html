@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #f3f5f9;
+      --bg: #f4f7fb;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
@@ -26,7 +26,9 @@
       --private-text: #92400e;
       --recall-bg: #f0f9ff;
       --recall-border: #bae6fd;
-      --tree-line: #94a3b8;
+      --tree-pink: #f9a8d4;
+      --tree-mint: #6ee7b7;
+      --tree-sky: #93c5fd;
     }
 
     * {
@@ -674,139 +676,195 @@
       text-align: left;
     }
 
-    .tree-wrapper {
-      overflow-x: auto;
-      padding: 12px 6px 8px;
+    /* ==================== 可愛活潑的延續樹狀門訓家譜 ==================== */
+    .cute-tree-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f5f9ff 100%);
+      border: 2px solid #dbeafe;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 12px;
       text-align: left;
     }
-    .tree-root-node {
+
+    .tree-wrapper {
+      overflow-x: auto;
+      padding: 10px 4px 12px;
+      text-align: left;
+    }
+
+    .cute-root-bubble {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #1e3a8a;
-      color: #fff;
+      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+      color: #ffffff;
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 9px 16px;
+      font-size: 0.96rem;
+      padding: 10px 18px;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+      border: 2px solid #c7d2fe;
     }
-    .tree-branches {
+
+    .cute-tree-list {
       list-style: none;
       margin: 0;
-      padding: 12px 0 0 24px;
+      padding: 14px 0 0 22px;
       position: relative;
     }
-    .tree-branches::before {
+
+    .cute-tree-list::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #93c5fd 0%, #f9a8d4 55%, #6ee7b7 100%);
+    }
+
+    .cute-branch-item {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .cute-branch-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cute-branch-item::before {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: -14px;
+      width: 14px;
+      height: 3px;
+      border-radius: 999px;
+      background: #93c5fd;
+    }
+
+    .cute-mentee-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
+    }
+
+    .cute-mentee-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+    }
+
+    .cute-mentee-pill.multiplier {
+      background: #ecfdf5;
+      border-color: #34d399;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.12);
+    }
+
+    .cute-name-bold {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.94rem;
+    }
+
+    .cute-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+
+    .cute-badge.mint {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+
+    .cute-sub-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0 0 24px;
+      position: relative;
+    }
+
+    .cute-sub-list::before {
       content: "";
       position: absolute;
       top: 0;
       left: 10px;
-      bottom: 18px;
-      width: 2px;
-      background: var(--tree-line);
+      bottom: 14px;
+      width: 2.5px;
+      border-radius: 999px;
+      background: #f9a8d4;
     }
-    .tree-branch {
+
+    .cute-leaf-item {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
-    .tree-branch:last-child {
+
+    .cute-leaf-item:last-child {
       margin-bottom: 0;
     }
-    .tree-branch::before {
+
+    .cute-leaf-item::before {
       content: "";
       position: absolute;
-      top: 18px;
+      top: 15px;
       left: -14px;
       width: 14px;
-      height: 2px;
-      background: var(--tree-line);
+      height: 2.5px;
+      border-radius: 999px;
+      background: #f9a8d4;
     }
-    .tree-mentee-card {
+
+    .cute-target-row {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
-      border-radius: 10px;
-      padding: 8px 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .tree-mentee-card:hover {
-      background: #dbeafe;
-      border-color: #2563eb;
-    }
-    .tree-mentee-card.multiplier {
-      background: #ecfdf5;
-      border-color: #34d399;
-    }
-    .tree-mentee-card.multiplier:hover {
-      background: #d1fae5;
-      border-color: #059669;
-    }
-    .tree-mentee-name {
-      font-weight: 700;
-      color: #0f172a;
-      font-size: 0.92rem;
-    }
-    .tree-meta-pill {
-      font-size: 0.76rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      color: #334155;
-      font-weight: 600;
-    }
-    .tree-mentee-card.multiplier .tree-meta-pill.mult-tag {
-      background: #d1fae5;
-      border-color: #6ee7b7;
-      color: #065f46;
-    }
-    .tree-children {
-      list-style: none;
-      margin: 0;
-      padding: 8px 0 0 26px;
-      position: relative;
-    }
-    .tree-children::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12px;
-      bottom: 12px;
-      width: 2px;
-      background: #cbd5e1;
-    }
-    .tree-leaf {
-      position: relative;
-      margin-bottom: 6px;
-    }
-    .tree-leaf:last-child {
-      margin-bottom: 0;
-    }
-    .tree-leaf::before {
-      content: "";
-      position: absolute;
-      top: 13px;
-      left: -14px;
-      width: 14px;
-      height: 2px;
-      background: #cbd5e1;
-    }
-    .tree-leaf-node {
-      display: inline-block;
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.84rem;
-      color: #334155;
+      gap: 6px;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      border-radius: 14px;
+      padding: 5px 11px;
+      font-size: 0.86rem;
+      color: #7c2d12;
+      box-shadow: 0 1px 4px rgba(251, 146, 60, 0.1);
     }
 
-    /* 門徒建立與編輯表單格線 */
+    .cute-target-row.level-deep {
+      background: #fdf2f8;
+      border-color: #f9a8d4;
+      color: #831843;
+    }
+
+    .mini-action-btn {
+      padding: 2px 8px !important;
+      font-size: 0.74rem !important;
+      border-radius: 999px !important;
+      font-weight: 600 !important;
+    }
+
+    .mini-extend-btn {
+      background: #eff6ff !important;
+      border-color: #93c5fd !important;
+      color: #1d4ed8 !important;
+    }
+    .mini-extend-btn:hover {
+      background: #dbeafe !important;
+    }
+
     .mentee-form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -1214,12 +1272,14 @@
     <section id="page-growth" class="page-view">
       <div class="notebook-tabs" id="growthFilterTabs"></div>
 
-      <div class="card">
+      <div class="cute-tree-card">
         <div class="step-header">
-          <h2 style="margin:0; font-size:1.12rem;">🌳 樹狀門訓倍增家譜（提摩太後書 2:2）</h2>
-          <span id="genealogyStats" style="font-size: 0.84rem; color: var(--success); font-weight:600;"></span>
+          <h2 style="margin:0; font-size:1.14rem; color:#1e3a8a;">🌸 可愛延續樹狀門訓家譜（提摩太後書 2:2）</h2>
+          <span id="genealogyStats" style="font-size: 0.84rem; color: var(--success); font-weight:700;"></span>
         </div>
-        <p class="step-desc">以樹狀分支呈現：你 ➔ 門訓對象 ➔ 他在 V 步驟投入心力的對象。點選門訓對象節點可開啟其專屬筆記本。</p>
+        <p class="step-desc">
+          門訓對象的投入對象如果也有他的投入對象，點右側「＋ 往下延伸」就能一直往下長出新分支！點選門訓對象卡片可開啟他的專屬筆記本。
+        </p>
         <div class="tree-wrapper" id="genealogyTree"></div>
       </div>
 
@@ -1316,7 +1376,7 @@
         <span class="tab-emoji">📘</span>
         <span>專屬筆記本</span>
       </button>
-      <button type="button" class="main-page-btn" data-page="page-growth" data-title="🙌 見證與家譜" data-desc="樹狀門訓倍增家譜與已蒙應允見證牆">
+      <button type="button" class="main-page-btn" data-page="page-growth" data-title="🙌 見證與家譜" data-desc="可愛延續樹狀門訓家譜與已蒙應允見證牆">
         <span class="tab-emoji">🙌</span>
         <span>見證與家譜</span>
       </button>
@@ -1329,7 +1389,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v12";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v13";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1411,6 +1471,8 @@
     ];
     const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
 
+    // 樹狀延續節點結構：
+    // mentee.investTree = [{ id, name, children: [{ id, name, children: [...] }] }]
     let appData = { mentees: [], sessions: [] };
     let currentMemoryVerses = [];
     let currentPrayerItems = [];
@@ -1461,6 +1523,10 @@
       } catch {
         appData = { mentees: [], sessions: [] };
       }
+      // 確保每個 mentee 都有 investTree 陣列
+      appData.mentees.forEach((m) => {
+        if (!Array.isArray(m.investTree)) m.investTree = [];
+      });
     }
 
     function persistData() {
@@ -1590,32 +1656,128 @@
         .replace(/"/g, "&quot;");
     }
 
-    function extractInvestTargets(menteeId) {
-      const sessions = appData.sessions
-        .filter((s) => s.menteeId === menteeId)
-        .sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
+    // 同步 V 步驟文字中的對象名稱到 mentee.investTree 第一層
+    function syncStepVIntoInvestTree(mentee, stepVText) {
+      if (!mentee || !stepVText || !stepVText.trim()) return;
+      if (!Array.isArray(mentee.investTree)) mentee.investTree = [];
 
-      const targets = [];
-      const seen = new Set();
+      const existingNames = new Set(mentee.investTree.map((n) => n.name));
+      const parsed = stepVText
+        .replace(/【關懷對象名單】|【下一步福音行動】/g, "")
+        .split(/[\n,，、/／;；]+/)
+        .map((item) => item.trim().replace(/^[-*•\d.)\s]+/, ""))
+        .filter(Boolean);
 
-      sessions.forEach((s) => {
-        if (!s.fields.stepV || !s.fields.stepV.trim()) return;
-        const cleaned = s.fields.stepV
-          .replace(/【關懷對象名單】|【下一步福音行動】/g, "")
-          .split(/[\n,，、/／;；]+/)
-          .map((item) => item.trim().replace(/^[-*•\d.)\s]+/, ""))
-          .filter(Boolean);
-
-        cleaned.forEach((item) => {
-          const shortItem = item.length > 28 ? item.slice(0, 28) + "…" : item;
-          if (!seen.has(shortItem)) {
-            seen.add(shortItem);
-            targets.push(shortItem);
-          }
-        });
+      parsed.forEach((rawName) => {
+        const shortName = rawName.length > 26 ? rawName.slice(0, 26) + "…" : rawName;
+        if (!existingNames.has(shortName)) {
+          existingNames.add(shortName);
+          mentee.investTree.push({
+            id: "inv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            name: shortName,
+            children: []
+          });
+        }
       });
+    }
 
-      return targets;
+    // 在樹狀結構中遞迴尋找節點
+    function findTreeNodeById(nodes, targetId) {
+      for (const node of nodes || []) {
+        if (node.id === targetId) return node;
+        const found = findTreeNodeById(node.children || [], targetId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    // 在樹狀結構中遞迴刪除節點
+    function removeTreeNodeById(nodes, targetId) {
+      if (!Array.isArray(nodes)) return false;
+      const idx = nodes.findIndex((n) => n.id === targetId);
+      if (idx >= 0) {
+        nodes.splice(idx, 1);
+        return true;
+      }
+      for (const node of nodes) {
+        if (removeTreeNodeById(node.children || [], targetId)) return true;
+      }
+      return false;
+    }
+
+    // 新增某位投入對象底下的「再下一層投入對象」
+    function extendInvestNode(menteeId, parentNodeId) {
+      const mentee = appData.mentees.find((m) => m.id === menteeId);
+      if (!mentee) return;
+      const parentNode = findTreeNodeById(mentee.investTree || [], parentNodeId);
+      if (!parentNode) return;
+
+      const childName = prompt(`「${parentNode.name}」也在投入陪伴誰？（輸入投入對象姓名或簡稱）`);
+      if (!childName || !childName.trim()) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      if (!Array.isArray(parentNode.children)) parentNode.children = [];
+      parentNode.children.push({
+        id: "inv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        name: childName.trim(),
+        children: []
+      });
+      persistData();
+      renderGenealogy();
+      setStatus(`✨ 已在「${parentNode.name}」底下新增投入對象「${childName.trim()}」！`);
+    }
+
+    function renameInvestNode(menteeId, nodeId) {
+      const mentee = appData.mentees.find((m) => m.id === menteeId);
+      if (!mentee) return;
+      const target = findTreeNodeById(mentee.investTree || [], nodeId);
+      if (!target) return;
+
+      const nextName = prompt("修改這個投入對象的名稱：", target.name);
+      if (nextName === null || !nextName.trim()) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      target.name = nextName.trim();
+      persistData();
+      renderGenealogy();
+      setStatus("已更新投入對象名稱");
+    }
+
+    function deleteInvestNode(menteeId, nodeId) {
+      const mentee = appData.mentees.find((m) => m.id === menteeId);
+      if (!mentee) return;
+
+      pushUndoSnapshot(getFullSnapshot());
+      removeTreeNodeById(mentee.investTree || [], nodeId);
+      persistData();
+      renderGenealogy();
+      setStatus("已移除該投入分支（可按「復原上一步」救回）");
+    }
+
+    // 遞迴渲染任意深度的子分支
+    function renderSubTreeHtml(menteeId, nodes, depth) {
+      if (!Array.isArray(nodes) || nodes.length === 0) return "";
+      const deepClass = depth >= 2 ? " level-deep" : "";
+      const icon = depth === 1 ? "💛" : "🌸";
+
+      const itemsHtml = nodes
+        .map((node) => {
+          const nestedHtml = renderSubTreeHtml(menteeId, node.children || [], depth + 1);
+          return `
+            <li class="cute-leaf-item">
+              <div class="cute-target-row${deepClass}">
+                <span>${icon} <strong>${escapeHtml(node.name)}</strong></span>
+                <button type="button" class="mini-action-btn mini-extend-btn" data-action="extend" data-mentee="${escapeHtml(menteeId)}" data-node="${escapeHtml(node.id)}">＋ 往下延伸</button>
+                <button type="button" class="mini-action-btn" data-action="rename" data-mentee="${escapeHtml(menteeId)}" data-node="${escapeHtml(node.id)}">改名</button>
+                <button type="button" class="mini-action-btn danger" data-action="delete" data-mentee="${escapeHtml(menteeId)}" data-node="${escapeHtml(node.id)}">移除</button>
+              </div>
+              ${nestedHtml}
+            </li>
+          `;
+        })
+        .join("");
+
+      return `<ul class="cute-sub-list">${itemsHtml}</ul>`;
     }
 
     function renderGenealogy() {
@@ -1628,42 +1790,37 @@
       }
 
       const multipliers = appData.mentees.filter((m) => m.isMultiplier).length;
-      stats.textContent = `直接門訓 ${appData.mentees.length} 人 ｜ 倍增者 ${multipliers} 人`;
+      stats.textContent = `直接門訓 ${appData.mentees.length} 人 ｜ 倍增芽 ${multipliers} 位`;
 
       if (list.length === 0) {
-        container.innerHTML = '<div class="empty-state">尚未建立門訓對象，至「👥 門徒與備份」新增後即可展開樹狀家譜。</div>';
+        container.innerHTML = '<div class="empty-state">尚未建立門訓對象，至「👥 門徒與備份」新增後即可展開可愛樹狀家譜 ✨</div>';
         return;
       }
 
       const rootLabel =
         selectedMenteeId === "ALL"
-          ? "✝️ 門訓者（你）"
-          : `✝️ 門訓者（你）— 聚焦：${list[0].name}`;
+          ? "🌈 門訓者（你）的倍增花園"
+          : `🌈 門訓者（你）— 聚焦「${list[0].name}」`;
 
       const branchesHtml = list
         .map((m) => {
           const sessionCount = appData.sessions.filter((s) => s.menteeId === m.id).length;
-          const targets = extractInvestTargets(m.id);
+          const treeNodes = Array.isArray(m.investTree) ? m.investTree : [];
 
           const childrenHtml =
-            targets.length > 0
-              ? `<ul class="tree-children">${targets
-                  .map(
-                    (t) =>
-                      `<li class="tree-leaf"><span class="tree-leaf-node">🤝 投入對象：${escapeHtml(t)}</span></li>`
-                  )
-                  .join("")}</ul>`
-              : `<ul class="tree-children"><li class="tree-leaf"><span class="tree-leaf-node" style="color:#94a3b8;">尚未在 V 步驟填入投入對象</span></li></ul>`;
+            treeNodes.length > 0
+              ? renderSubTreeHtml(m.id, treeNodes, 1)
+              : `<ul class="cute-sub-list"><li class="cute-leaf-item"><span class="cute-target-row" style="background:#f8fafc;border-color:#cbd5e1;color:#64748b;">還沒有投入對象，可在「門訓記錄」V 步驟填寫或點左側卡片前往記錄</span></li></ul>`;
 
           return `
-            <li class="tree-branch">
-              <div class="tree-mentee-card ${m.isMultiplier ? "multiplier" : ""}" data-mentee-id="${escapeHtml(m.id)}" title="點擊開啟此人專屬筆記本">
-                <span class="tree-mentee-name">${m.isMultiplier ? "🌱" : "📘"} ${escapeHtml(m.name)}</span>
-                <span class="tree-meta-pill">${sessionCount} 次會面</span>
+            <li class="cute-branch-item">
+              <div class="cute-mentee-pill ${m.isMultiplier ? "multiplier" : ""}" data-mentee-id="${escapeHtml(m.id)}" title="點擊開啟此人專屬筆記本">
+                <span class="cute-name-bold">${m.isMultiplier ? "🌿" : "📘"} ${escapeHtml(m.name)}</span>
+                <span class="cute-badge">${sessionCount} 次會面</span>
                 ${
                   m.isMultiplier
-                    ? `<span class="tree-meta-pill mult-tag">已開始帶門訓</span>`
-                    : `<span class="tree-meta-pill">陪伴中</span>`
+                    ? `<span class="cute-badge mint">✨ 已開始帶門訓</span>`
+                    : `<span class="cute-badge">陪伴成長中</span>`
                 }
               </div>
               ${childrenHtml}
@@ -1673,17 +1830,29 @@
         .join("");
 
       container.innerHTML = `
-        <div class="tree-root-node">${escapeHtml(rootLabel)}</div>
-        <ul class="tree-branches">${branchesHtml}</ul>
+        <div class="cute-root-bubble">${escapeHtml(rootLabel)}</div>
+        <ul class="cute-tree-list">${branchesHtml}</ul>
       `;
 
-      container.querySelectorAll(".tree-mentee-card").forEach((card) => {
+      container.querySelectorAll(".cute-mentee-pill").forEach((card) => {
         card.addEventListener("click", () => {
           const id = card.dataset.menteeId;
           if (!id) return;
           selectedMenteeId = id;
           renderAll();
           switchPage("page-notebook");
+        });
+      });
+
+      container.querySelectorAll(".mini-action-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const action = btn.dataset.action;
+          const mId = btn.dataset.mentee;
+          const nId = btn.dataset.node;
+          if (action === "extend") extendInvestNode(mId, nId);
+          else if (action === "rename") renameInvestNode(mId, nId);
+          else if (action === "delete") deleteInvestNode(mId, nId);
         });
       });
     }
@@ -2024,7 +2193,6 @@
       copyTextToClipboard(text, `已複製「${name}」的紀錄（不含門訓者私密筆記），可直接傳給對方！`);
     }
 
-    // 建立新門訓對象（含第一次門訓日期 + 不固定時選填下次門訓日期）
     function addMentee() {
       const nameInput = document.getElementById("newMenteeName");
       const goalInput = document.getElementById("newMenteeGoal");
@@ -2056,6 +2224,7 @@
         cadenceDays: isNaN(cadenceDays) ? 7 : cadenceDays,
         nextMeetingDate,
         isMultiplier,
+        investTree: [],
         createdAt: new Date().toLocaleDateString("zh-TW")
       };
 
@@ -2087,6 +2256,7 @@
           cadenceDays: 7,
           nextMeetingDate: "",
           isMultiplier: false,
+          investTree: [],
           createdAt: new Date().toLocaleDateString("zh-TW")
         };
         appData.mentees.push(menteeObj);
@@ -2096,6 +2266,8 @@
       }
 
       const form = getFormState();
+      syncStepVIntoInvestTree(menteeObj, form.fields.stepV);
+
       const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
       const editingId = document.body.dataset.editingSessionId;
 
@@ -2859,7 +3031,10 @@
 
           const menteeMap = new Map();
           [...appData.mentees, ...(parsed.appData.mentees || [])].forEach((m) => {
-            if (m && m.id) menteeMap.set(m.id, m);
+            if (m && m.id) {
+              if (!Array.isArray(m.investTree)) m.investTree = [];
+              menteeMap.set(m.id, m);
+            }
           });
           appData.mentees = Array.from(menteeMap.values());
 
@@ -2896,7 +3071,6 @@
       btn.addEventListener("click", () => switchPage(btn.dataset.page));
     });
 
-    // 新增門訓對象時，選擇「不固定週期」才顯示「下次門訓日期」欄位
     const newCadenceEl = document.getElementById("newMenteeCadence");
     const newNextDateBox = document.getElementById("newNextDateBox");
     function syncNewNextDateBox() {
