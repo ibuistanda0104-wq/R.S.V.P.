@@ -8,12 +8,13 @@
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #f5f7fa;
+      --bg: #f3f5f9;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
       --placeholder: #9ca3af;
       --accent: #2563eb;
+      --accent-dark: #1d4ed8;
       --accent-soft: #eff6ff;
       --border: #e5e7eb;
       --danger: #dc2626;
@@ -40,54 +41,65 @@
       line-height: 1.6;
     }
 
-    /* 預留底部固定分頁列高度，避免內容被遮住 */
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 16px 14px 104px;
+      padding: 0 12px 104px;
     }
 
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 12px;
+    /* 仿記帳 App 藍色頂部標題卡 */
+    .app-hero {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      color: #ffffff;
+      border-radius: 0 0 22px 22px;
+      padding: 18px 18px 20px;
+      margin: 0 -12px 14px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+    }
+
+    .hero-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    header h1 {
+
+    .hero-title {
       margin: 0;
-      font-size: 1.28rem;
+      font-size: 1.25rem;
+      font-weight: 700;
     }
-    .status-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.9);
     }
-    .status-text {
-      font-size: 0.82rem;
-      color: var(--accent);
+
+    .status-pill {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
       font-weight: 600;
     }
+
     .unsaved-badge {
       display: none;
       font-size: 0.76rem;
       background: #fef3c7;
       color: #b45309;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .unsaved-badge.show {
       display: inline-block;
     }
 
-    /* 分頁顯示控制：只顯示目前選中的那一頁 */
+    /* 4 個獨立分頁顯示控制 */
     .page-view {
       display: none;
     }
@@ -98,9 +110,10 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
     }
 
     .btn-group {
@@ -114,8 +127,8 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 8px 13px;
+      border-radius: 10px;
       font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -135,7 +148,7 @@
       font-weight: 600;
     }
     button.primary:hover:not(:disabled) {
-      background: #1d4ed8;
+      background: var(--accent-dark);
     }
     button.success {
       background: var(--success-soft);
@@ -194,7 +207,7 @@
       justify-content: space-between;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px 14px;
       margin-bottom: 12px;
     }
@@ -236,7 +249,7 @@
     .last-session-recall {
       background: var(--recall-bg);
       border: 1px solid var(--recall-border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 12px;
     }
@@ -453,7 +466,7 @@
     .mentor-private-box {
       background: var(--private-bg);
       border: 1px solid var(--private-border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 12px;
     }
@@ -487,7 +500,7 @@
     .active-notebook-banner {
       background: var(--accent-soft);
       border: 1px solid #bfdbfe;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 14px;
       display: flex;
@@ -605,7 +618,7 @@
     .testimony-wall {
       background: #f0fdf4;
       border: 1px solid #86efac;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 12px;
     }
@@ -835,21 +848,21 @@
       color: #4b5563;
     }
 
-    /* 固定在底部的 4 個主分頁按鈕列 */
+    /* 固定在底部的 4 個主分頁按鈕列（仿記帳 App） */
     .bottom-tab-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 999;
+      z-index: 9999;
       background: #ffffff;
       border-top: 1px solid #d1d5db;
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
 
     .bottom-tab-bar-inner {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -864,38 +877,37 @@
       gap: 2px;
       padding: 8px 4px;
       border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-      color: #374151;
-      font-size: 0.82rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #4b5563;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       line-height: 1.2;
     }
 
     .main-page-btn .tab-emoji {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
     }
 
     .main-page-btn:hover {
-      background: #eff6ff;
-      border-color: #93c5fd;
+      background: #f3f4f6;
+      color: #111827;
     }
 
     .main-page-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      color: var(--accent);
     }
 
     @media (max-width: 540px) {
       .main-page-btn {
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         padding: 7px 2px;
       }
       .main-page-btn .tab-emoji {
-        font-size: 0.98rem;
+        font-size: 1rem;
       }
     }
 
@@ -907,7 +919,7 @@
         max-width: 100%;
         padding: 0;
       }
-      header,
+      .app-hero,
       .bottom-tab-bar,
       .sub-toolbar,
       .notebook-tabs,
@@ -947,13 +959,18 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>R.S.V.P. 四步驟門訓</h1>
-      <div class="status-wrap">
-        <span class="unsaved-badge" id="unsavedBadge">尚有未儲存變動</span>
-        <span class="status-text" id="saveStatus">已自動載入本機資料</span>
+    <div class="app-hero">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title" id="heroPageTitle">✍️ 門訓記錄</h1>
+          <p class="hero-sub" id="heroPageDesc">R.S.V.P. 四步驟門訓會面填寫與即時整理</p>
+        </div>
+        <div class="btn-group">
+          <span class="unsaved-badge" id="unsavedBadge">尚有未儲存變動</span>
+          <span class="status-pill" id="saveStatus">已自動載入本機資料</span>
+        </div>
       </div>
-    </header>
+    </div>
 
     <!-- ==================== 1. 門訓記錄 ==================== -->
     <main id="page-record" class="page-view active">
@@ -1232,22 +1249,22 @@
     </section>
   </div>
 
-  <!-- 底部 4 個主分頁按鈕列 -->
+  <!-- 固定在底部的 4 個主分頁按鈕列 -->
   <nav class="bottom-tab-bar" aria-label="底部 4 個主分頁按鈕">
     <div class="bottom-tab-bar-inner">
-      <button type="button" class="main-page-btn active" data-page="page-record">
+      <button type="button" class="main-page-btn active" data-page="page-record" data-title="✍️ 門訓記錄" data-desc="R.S.V.P. 四步驟門訓會面填寫與即時整理">
         <span class="tab-emoji">✍️</span>
         <span>門訓記錄</span>
       </button>
-      <button type="button" class="main-page-btn" data-page="page-notebook">
+      <button type="button" class="main-page-btn" data-page="page-notebook" data-title="📘 專屬筆記本" data-desc="查看個別或全部門徒的歷次會面紀錄、展開詳情與匯出">
         <span class="tab-emoji">📘</span>
         <span>專屬筆記本</span>
       </button>
-      <button type="button" class="main-page-btn" data-page="page-growth">
+      <button type="button" class="main-page-btn" data-page="page-growth" data-title="🙌 見證與家譜" data-desc="樹狀門訓倍增家譜與已蒙應允見證牆">
         <span class="tab-emoji">🙌</span>
         <span>見證與家譜</span>
       </button>
-      <button type="button" class="main-page-btn" data-page="page-settings">
+      <button type="button" class="main-page-btn" data-page="page-settings" data-title="👥 門徒與備份" data-desc="建立門訓對象、設定會面週期、修改／刪除與 JSON 備份">
         <span class="tab-emoji">👥</span>
         <span>門徒與備份</span>
       </button>
@@ -1256,7 +1273,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v9";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v10";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1349,7 +1366,12 @@
 
     function switchPage(pageId) {
       document.querySelectorAll(".main-page-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === pageId);
+        const isMatch = btn.dataset.page === pageId;
+        btn.classList.toggle("active", isMatch);
+        if (isMatch) {
+          document.getElementById("heroPageTitle").textContent = btn.dataset.title || "R.S.V.P. 四步驟門訓";
+          document.getElementById("heroPageDesc").textContent = btn.dataset.desc || "";
+        }
       });
       document.querySelectorAll(".page-view").forEach((view) => {
         view.classList.toggle("active", view.id === pageId);
