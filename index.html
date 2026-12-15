@@ -38,10 +38,11 @@
       line-height: 1.6;
     }
 
+    /* 留出底部固定分頁列空間 */
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 16px 14px 84px;
+      padding: 16px 14px 96px;
     }
 
     header {
@@ -70,42 +71,51 @@
     }
     .unsaved-badge.show { display: inline-block; }
 
-    .main-nav {
+    /* 底部固定 4 主分頁按鈕列 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      margin-bottom: 14px;
-      position: sticky;
-      top: 8px;
-      z-index: 30;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     }
 
     .nav-tab {
-      border: none;
-      background: transparent;
+      border: 1px solid transparent;
+      background: #f8fafc;
       color: #4b5563;
-      padding: 10px 6px;
+      padding: 9px 4px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
+      line-height: 1.25;
     }
-    .nav-tab:hover { background: #f3f4f6; color: #111827; }
+    .nav-tab:hover { background: #f1f5f9; color: #111827; }
     .nav-tab.active {
       background: var(--accent);
       color: #fff;
+      border-color: var(--accent);
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
     }
 
     @media (max-width: 600px) {
-      .nav-tab { font-size: 0.82rem; padding: 9px 4px; }
+      .nav-tab { font-size: 0.78rem; padding: 8px 2px; }
     }
 
     .page-view { display: none; }
@@ -502,12 +512,11 @@
       padding: 9px 12px;
     }
 
-    /* ==================== 樹狀門訓倍增家譜 ==================== */
+    /* 樹狀門訓倍增家譜 */
     .tree-wrapper {
       overflow-x: auto;
       padding: 12px 6px 8px;
     }
-
     .tree-root-node {
       display: inline-flex;
       align-items: center;
@@ -520,14 +529,12 @@
       border-radius: 999px;
       box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
     }
-
     .tree-branches {
       list-style: none;
       margin: 0;
       padding: 12px 0 0 24px;
       position: relative;
     }
-
     .tree-branches::before {
       content: "";
       position: absolute;
@@ -537,16 +544,11 @@
       width: 2px;
       background: var(--tree-line);
     }
-
     .tree-branch {
       position: relative;
       margin-bottom: 14px;
     }
-
-    .tree-branch:last-child {
-      margin-bottom: 0;
-    }
-
+    .tree-branch:last-child { margin-bottom: 0; }
     .tree-branch::before {
       content: "";
       position: absolute;
@@ -556,7 +558,6 @@
       height: 2px;
       background: var(--tree-line);
     }
-
     .tree-mentee-card {
       display: inline-flex;
       flex-wrap: wrap;
@@ -569,24 +570,10 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .tree-mentee-card:hover {
-      background: #dbeafe;
-      border-color: #2563eb;
-    }
-    .tree-mentee-card.multiplier {
-      background: #ecfdf5;
-      border-color: #34d399;
-    }
-    .tree-mentee-card.multiplier:hover {
-      background: #d1fae5;
-      border-color: #059669;
-    }
-
-    .tree-mentee-name {
-      font-weight: 700;
-      color: #0f172a;
-      font-size: 0.92rem;
-    }
+    .tree-mentee-card:hover { background: #dbeafe; border-color: #2563eb; }
+    .tree-mentee-card.multiplier { background: #ecfdf5; border-color: #34d399; }
+    .tree-mentee-card.multiplier:hover { background: #d1fae5; border-color: #059669; }
+    .tree-mentee-name { font-weight: 700; color: #0f172a; font-size: 0.92rem; }
     .tree-meta-pill {
       font-size: 0.76rem;
       padding: 2px 8px;
@@ -601,14 +588,12 @@
       border-color: #6ee7b7;
       color: #065f46;
     }
-
     .tree-children {
       list-style: none;
       margin: 0;
       padding: 8px 0 0 26px;
       position: relative;
     }
-
     .tree-children::before {
       content: "";
       position: absolute;
@@ -618,13 +603,8 @@
       width: 2px;
       background: #cbd5e1;
     }
-
-    .tree-leaf {
-      position: relative;
-      margin-bottom: 6px;
-    }
+    .tree-leaf { position: relative; margin-bottom: 6px; }
     .tree-leaf:last-child { margin-bottom: 0; }
-
     .tree-leaf::before {
       content: "";
       position: absolute;
@@ -634,7 +614,6 @@
       height: 2px;
       background: #cbd5e1;
     }
-
     .tree-leaf-node {
       display: inline-block;
       background: #f8fafc;
@@ -706,7 +685,7 @@
       body { background: #fff; }
       .container { max-width: 100%; padding: 0; }
       header,
-      .main-nav,
+      .bottom-nav,
       .sub-toolbar,
       .notebook-tabs,
       .active-notebook-banner,
@@ -743,13 +722,6 @@
         <span class="status-text" id="saveStatus">已自動載入本機資料</span>
       </div>
     </header>
-
-    <nav class="main-nav" aria-label="主功能頁面切換">
-      <button type="button" class="nav-tab active" data-page="page-record">✍️ 門訓記錄</button>
-      <button type="button" class="nav-tab" data-page="page-notebook">📘 專屬筆記本</button>
-      <button type="button" class="nav-tab" data-page="page-growth">🙌 見證與家譜</button>
-      <button type="button" class="nav-tab" data-page="page-settings">👥 門徒與備份</button>
-    </nav>
 
     <!-- ==================== 分頁 1：門訓記錄 ==================== -->
     <main id="page-record" class="page-view active">
@@ -1020,17 +992,27 @@
           <h2 style="margin:0; font-size:1.12rem;">R.S.V.P. 四步驟門訓異象與經文</h2>
         </div>
         <div class="vision-box">
-          <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」</p>
-          <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」</p>
-          <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；大誡命遞出了回應的邀請，R.S.V.P. 敬請賜復。</p>
+          <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」[cite: 1]</p>
+          <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」[cite: 1]</p>
+          <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；大誡命遞出了回應的邀請，R.S.V.P. 敬請賜復。[cite: 1]</p>
         </div>
       </div>
     </section>
   </div>
 
+  <!-- 固定在底部的 4 個主分頁按鈕列 -->
+  <nav class="bottom-nav" aria-label="底部主分頁切換">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-page="page-record">✍️ 門訓記錄</button>
+      <button type="button" class="nav-tab" data-page="page-notebook">📘 專屬筆記本</button>
+      <button type="button" class="nav-tab" data-page="page-growth">🙌 見證與家譜</button>
+      <button type="button" class="nav-tab" data-page="page-settings">👥 門徒與備份</button>
+    </div>
+  </nav>
+
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v7";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v8";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1277,7 +1259,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 從 V 步驟文字拆出多位投入對象節點
     function extractInvestTargets(menteeId) {
       const sessions = appData.sessions
         .filter((s) => s.menteeId === menteeId)
@@ -1306,7 +1287,6 @@
       return targets;
     }
 
-    // 渲染樹狀倍增家譜
     function renderGenealogy() {
       const container = document.getElementById("genealogyTree");
       const stats = document.getElementById("genealogyStats");
@@ -2078,7 +2058,7 @@
 
       if (list.length === 0) {
         container.innerHTML =
-          '<div class="empty-state">目前還沒有符合的會面紀錄。請至「✍️ 門訓記錄」分頁填寫並儲存！</div>';
+          '<div class="empty-state">目前還沒有符合的會面紀錄。請點下方「✍️ 門訓記錄」填寫並儲存！</div>';
         return;
       }
 
@@ -2604,7 +2584,7 @@
       if (undoStack.length === 0) return;
       const prev = undoStack.pop();
       restoreSnapshot(prev);
-      setStatus("已復原上一個步驟");
+      setStatus("已復原上一步");
     };
     document.getElementById("undoBtn").addEventListener("click", handleUndo);
     document.getElementById("undoBtnSettings").addEventListener("click", handleUndo);
