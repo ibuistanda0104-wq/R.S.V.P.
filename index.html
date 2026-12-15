@@ -45,9 +45,9 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0 12px 104px;
+      padding: 0 12px 106px;
     }
 
     .app-hero {
@@ -648,6 +648,35 @@
       color: var(--private-text);
     }
 
+    /* 為門徒代求頁面樣式 */
+    .intercede-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .intercede-card {
+      border: 1px solid #ddd6fe;
+      background: #faf5ff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .intercede-card.expanded {
+      background: #ffffff;
+      border-color: #a78bfa;
+      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.08);
+    }
+    .intercede-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
     .testimony-wall {
       background: #f0fdf4;
       border: 1px solid #86efac;
@@ -676,7 +705,6 @@
       text-align: left;
     }
 
-    /* ==================== 可愛活潑的延續樹狀門訓家譜 ==================== */
     .cute-tree-card {
       background: linear-gradient(180deg, #fffdf9 0%, #f5f9ff 100%);
       border: 2px solid #dbeafe;
@@ -944,6 +972,7 @@
       color: #4b5563;
     }
 
+    /* 底部固定 5 主分頁按鈕列 */
     .bottom-tab-bar {
       position: fixed;
       left: 0;
@@ -953,15 +982,15 @@
       background: #ffffff;
       border-top: 1px solid #d1d5db;
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     }
 
     .bottom-tab-bar-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
 
     .main-page-btn {
@@ -970,19 +999,19 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 8px 4px;
+      padding: 7px 2px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: #4b5563;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       line-height: 1.2;
     }
 
     .main-page-btn .tab-emoji {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     .main-page-btn:hover {
@@ -998,11 +1027,11 @@
 
     @media (max-width: 540px) {
       .main-page-btn {
-        font-size: 0.74rem;
-        padding: 7px 2px;
+        font-size: 0.68rem;
+        padding: 7px 1px;
       }
       .main-page-btn .tab-emoji {
-        font-size: 1rem;
+        font-size: 0.96rem;
       }
     }
 
@@ -1023,6 +1052,7 @@
       .entry-top button,
       .entry-row.private-row,
       #page-record,
+      #page-intercede,
       #page-growth,
       #page-settings {
         display: none !important;
@@ -1268,7 +1298,58 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 見證與家譜 ==================== -->
+    <!-- ==================== 3. 為門徒代求 ==================== -->
+    <section id="page-intercede" class="page-view">
+      <div class="notebook-tabs" id="intercedeFilterTabs"></div>
+
+      <section class="card">
+        <div class="step-header">
+          <h2 style="margin:0; font-size:1.12rem;">🙏 為門徒代求記錄</h2>
+          <div class="btn-group">
+            <button type="button" id="newIntercedeBtn">清空表單</button>
+            <button type="button" id="undoBtnIntercede" disabled>復原上一步</button>
+            <button type="button" class="primary" id="saveIntercedeBtn">儲存代求紀錄</button>
+          </div>
+        </div>
+        <p class="step-desc">在靈修或守望時為門訓對象代求，記錄日期、禱告主題及方向、領受，以及後續禱告後的轉變。</p>
+
+        <div class="intercede-grid-2">
+          <div>
+            <label for="intercedeMenteeSelect">為哪一位門徒代求</label>
+            <select id="intercedeMenteeSelect"></select>
+          </div>
+          <div>
+            <label for="intercedeDate">代求日期</label>
+            <input type="date" id="intercedeDate" />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label for="intercedeTopic">禱告主題及方向</label>
+          <textarea id="intercedeTopic" placeholder="例如：為他面對工作轉換時的眼光與平安禱告；祈求聖靈幫助他脫離懼怕、建立穩定的靈修節奏..."></textarea>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label for="intercedeReception">領受（經文亮光、聖靈提醒或感動）</label>
+          <textarea id="intercedeReception" placeholder="記錄代求時神賜下的經文、畫面、提醒或安慰話語..."></textarea>
+        </div>
+
+        <div>
+          <label for="intercedeTransformation">禱告後的轉變（生命成長、態度改變或環境翻轉）</label>
+          <textarea id="intercedeTransformation" placeholder="後來看見什麼轉變或感恩之處？可隨時回來修改補充..."></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step-header">
+          <h2 style="margin:0; font-size:1.12rem;">歷次代求紀錄列表</h2>
+        </div>
+        <p class="step-desc">點選任一筆代求卡片可展開或收合完整內容，也可按「修改」補充禱告後的轉變或「刪除」。</p>
+        <div id="intercedeListContainer"></div>
+      </section>
+    </section>
+
+    <!-- ==================== 4. 見證與家譜 ==================== -->
     <section id="page-growth" class="page-view">
       <div class="notebook-tabs" id="growthFilterTabs"></div>
 
@@ -1290,7 +1371,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. 門徒與備份 ==================== -->
+    <!-- ==================== 5. 門徒與備份 ==================== -->
     <section id="page-settings" class="page-view">
       <div class="card">
         <div class="step-header">
@@ -1345,7 +1426,7 @@
         <div class="step-header">
           <h2 style="margin:0; font-size:1.12rem;">資料備份與還原</h2>
         </div>
-        <p class="step-desc">定期匯出 JSON 備份檔（包含所有門徒筆記本與門訓者私密筆記），換手機或清除瀏覽器快取時可隨時匯入還原。</p>
+        <p class="step-desc">定期匯出 JSON 備份檔（包含所有門徒筆記本、代求紀錄與門訓者私密筆記），換手機或清除瀏覽器快取時可隨時匯入還原。</p>
         <div class="btn-group">
           <button type="button" class="primary" id="exportAllJsonBtn">備份全部資料 (.json)</button>
           <button type="button" id="importJsonBtn">匯入並合併備份檔</button>
@@ -1366,7 +1447,8 @@
     </section>
   </div>
 
-  <nav class="bottom-tab-bar" aria-label="底部 4 個主分頁按鈕">
+  <!-- 底部固定 5 個主分頁按鈕列 -->
+  <nav class="bottom-tab-bar" aria-label="底部 5 個主分頁按鈕">
     <div class="bottom-tab-bar-inner">
       <button type="button" class="main-page-btn active" data-page="page-record" data-title="✍️ 門訓記錄" data-desc="R.S.V.P. 四步驟門訓會面填寫與即時整理">
         <span class="tab-emoji">✍️</span>
@@ -1375,6 +1457,10 @@
       <button type="button" class="main-page-btn" data-page="page-notebook" data-title="📘 專屬筆記本" data-desc="查看個別或全部門徒的歷次會面紀錄、展開詳情與匯出">
         <span class="tab-emoji">📘</span>
         <span>專屬筆記本</span>
+      </button>
+      <button type="button" class="main-page-btn" data-page="page-intercede" data-title="🙏 為門徒代求" data-desc="記錄代求日期、禱告主題及方向、領受與禱告後的轉變">
+        <span class="tab-emoji">🙏</span>
+        <span>為門徒代求</span>
       </button>
       <button type="button" class="main-page-btn" data-page="page-growth" data-title="🙌 見證與家譜" data-desc="可愛延續樹狀門訓家譜與已蒙應允見證牆">
         <span class="tab-emoji">🙌</span>
@@ -1389,7 +1475,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v13";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v14";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1471,13 +1557,13 @@
     ];
     const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
 
-    // 樹狀延續節點結構：
-    // mentee.investTree = [{ id, name, children: [{ id, name, children: [...] }] }]
-    let appData = { mentees: [], sessions: [] };
+    // intercessions: [{ id, menteeId, menteeName, date, topic, reception, transformation, updatedAt }]
+    let appData = { mentees: [], sessions: [], intercessions: [] };
     let currentMemoryVerses = [];
     let currentPrayerItems = [];
     let selectedMenteeId = "ALL";
     let expandedSessionIds = new Set();
+    let expandedIntercedeIds = new Set();
     let undoStack = [];
     let isApplying = false;
     let hasUnsavedChanges = false;
@@ -1519,11 +1605,11 @@
           const parsed = JSON.parse(raw);
           appData.mentees = Array.isArray(parsed.mentees) ? parsed.mentees : [];
           appData.sessions = Array.isArray(parsed.sessions) ? parsed.sessions : [];
+          appData.intercessions = Array.isArray(parsed.intercessions) ? parsed.intercessions : [];
         }
       } catch {
-        appData = { mentees: [], sessions: [] };
+        appData = { mentees: [], sessions: [], intercessions: [] };
       }
-      // 確保每個 mentee 都有 investTree 陣列
       appData.mentees.forEach((m) => {
         if (!Array.isArray(m.investTree)) m.investTree = [];
       });
@@ -1538,7 +1624,9 @@
         appData: JSON.parse(JSON.stringify(appData)),
         selectedMenteeId,
         expandedIds: Array.from(expandedSessionIds),
-        form: getFormState()
+        expandedIntercedeIds: Array.from(expandedIntercedeIds),
+        form: getFormState(),
+        intercedeForm: getIntercedeFormState()
       };
     }
 
@@ -1555,11 +1643,14 @@
       if (!snapshot) return;
       isApplying = true;
       appData = JSON.parse(JSON.stringify(snapshot.appData));
+      if (!Array.isArray(appData.intercessions)) appData.intercessions = [];
       selectedMenteeId = snapshot.selectedMenteeId || "ALL";
       expandedSessionIds = new Set(snapshot.expandedIds || []);
+      expandedIntercedeIds = new Set(snapshot.expandedIntercedeIds || []);
       persistData();
       renderAll();
       applyFormState(snapshot.form);
+      if (snapshot.intercedeForm) applyIntercedeFormState(snapshot.intercedeForm);
       isApplying = false;
       updateUndoButtons();
     }
@@ -1569,6 +1660,8 @@
       document.getElementById("undoBtn").disabled = disabled;
       const settingsUndo = document.getElementById("undoBtnSettings");
       if (settingsUndo) settingsUndo.disabled = disabled;
+      const intercedeUndo = document.getElementById("undoBtnIntercede");
+      if (intercedeUndo) intercedeUndo.disabled = disabled;
     }
 
     function setStatus(msg) {
@@ -1648,6 +1741,234 @@
       markUnsaved(false);
     }
 
+    // ==================== 為門徒代求邏輯 ====================
+    function getIntercedeFormState() {
+      return {
+        editingId: document.body.dataset.editingIntercedeId || "",
+        menteeId: document.getElementById("intercedeMenteeSelect").value || "",
+        date: document.getElementById("intercedeDate").value || "",
+        topic: document.getElementById("intercedeTopic").value || "",
+        reception: document.getElementById("intercedeReception").value || "",
+        transformation: document.getElementById("intercedeTransformation").value || ""
+      };
+    }
+
+    function applyIntercedeFormState(state) {
+      if (!state) return;
+      isApplying = true;
+      document.body.dataset.editingIntercedeId = state.editingId || "";
+      if (state.menteeId !== undefined) {
+        document.getElementById("intercedeMenteeSelect").value = state.menteeId;
+      }
+      document.getElementById("intercedeDate").value = state.date || new Date().toISOString().split("T")[0];
+      document.getElementById("intercedeTopic").value = state.topic || "";
+      document.getElementById("intercedeReception").value = state.reception || "";
+      document.getElementById("intercedeTransformation").value = state.transformation || "";
+      isApplying = false;
+    }
+
+    function resetIntercedeForm(menteeId) {
+      const targetMenteeId =
+        menteeId ||
+        (selectedMenteeId !== "ALL" ? selectedMenteeId : appData.mentees[0] ? appData.mentees[0].id : "");
+      applyIntercedeFormState({
+        editingId: "",
+        menteeId: targetMenteeId,
+        date: new Date().toISOString().split("T")[0],
+        topic: "",
+        reception: "",
+        transformation: ""
+      });
+      markUnsaved(false);
+    }
+
+    function saveIntercedeRecord() {
+      const selectEl = document.getElementById("intercedeMenteeSelect");
+      let menteeId = selectEl.value;
+      let menteeObj = appData.mentees.find((m) => m.id === menteeId);
+
+      if (!menteeObj) {
+        pushUndoSnapshot(getFullSnapshot());
+        menteeObj = {
+          id: "mentee_" + Date.now(),
+          name: "一般門訓對象",
+          goal: "",
+          firstMeetingDate: new Date().toISOString().split("T")[0],
+          cadenceDays: 7,
+          nextMeetingDate: "",
+          isMultiplier: false,
+          investTree: [],
+          createdAt: new Date().toLocaleDateString("zh-TW")
+        };
+        appData.mentees.push(menteeObj);
+        menteeId = menteeObj.id;
+      } else {
+        pushUndoSnapshot(getFullSnapshot());
+      }
+
+      const form = getIntercedeFormState();
+      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+      const record = {
+        id: form.editingId || "intercede_" + Date.now(),
+        menteeId: menteeObj.id,
+        menteeName: menteeObj.name,
+        date: form.date || new Date().toISOString().split("T")[0],
+        topic: cleanLeftAlignLines(form.topic),
+        reception: cleanLeftAlignLines(form.reception),
+        transformation: cleanLeftAlignLines(form.transformation),
+        updatedAt: nowStr
+      };
+
+      const idx = appData.intercessions.findIndex((item) => item.id === record.id);
+      if (idx >= 0) {
+        appData.intercessions[idx] = record;
+      } else {
+        appData.intercessions.unshift(record);
+      }
+
+      expandedIntercedeIds.add(record.id);
+      document.body.dataset.editingIntercedeId = record.id;
+      selectedMenteeId = menteeObj.id;
+      persistData();
+      renderAll();
+      markUnsaved(false);
+      setStatus(`已儲存為「${menteeObj.name}」的代求紀錄（${nowStr}）`);
+    }
+
+    function editIntercedeRecord(id) {
+      const item = appData.intercessions.find((i) => i.id === id);
+      if (!item) return;
+      pushUndoSnapshot(getFullSnapshot());
+      selectedMenteeId = item.menteeId;
+      renderAll();
+      applyIntercedeFormState({
+        editingId: item.id,
+        menteeId: item.menteeId,
+        date: item.date,
+        topic: item.topic,
+        reception: item.reception,
+        transformation: item.transformation
+      });
+      switchPage("page-intercede");
+      setStatus(`正在編輯「${item.menteeName}」於 ${item.date || "未填日期"} 的代求紀錄`);
+    }
+
+    function deleteIntercedeRecord(id) {
+      pushUndoSnapshot(getFullSnapshot());
+      appData.intercessions = appData.intercessions.filter((i) => i.id !== id);
+      expandedIntercedeIds.delete(id);
+      if (document.body.dataset.editingIntercedeId === id) {
+        document.body.dataset.editingIntercedeId = "";
+      }
+      persistData();
+      renderAll();
+      setStatus("已刪除該筆代求紀錄（可按「復原上一步」救回）");
+    }
+
+    function renderIntercedeList() {
+      const container = document.getElementById("intercedeListContainer");
+      let list = (appData.intercessions || []).slice();
+      if (selectedMenteeId !== "ALL") {
+        list = list.filter((i) => i.menteeId === selectedMenteeId);
+      }
+      list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      if (list.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state">目前還沒有為門徒代求的紀錄。在上方填寫日期、禱告主題及方向、領受與轉變後按「儲存代求紀錄」即可加入！</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach((item) => {
+        const isExpanded = expandedIntercedeIds.has(item.id);
+        const card = document.createElement("article");
+        card.className = "intercede-card" + (isExpanded ? " expanded" : "");
+
+        const top = document.createElement("div");
+        top.className = "entry-top";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "entry-title";
+        const topicPreview = item.topic ? item.topic.split("\n")[0].slice(0, 32) : "代求守望";
+        titleDiv.innerHTML =
+          `<strong>🙏 ${escapeHtml(item.menteeName)} · ${escapeHtml(item.date || "未填日期")}</strong> ` +
+          `<span class="intercede-badge">${escapeHtml(topicPreview)}</span>` +
+          `<span>最後更新：${escapeHtml(item.updatedAt || "")}（點擊展開／收合詳情）</span>`;
+        titleDiv.addEventListener("click", () => {
+          if (expandedIntercedeIds.has(item.id)) expandedIntercedeIds.delete(item.id);
+          else expandedIntercedeIds.add(item.id);
+          renderIntercedeList();
+        });
+
+        const btns = document.createElement("div");
+        btns.className = "btn-group";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "success";
+        copyBtn.textContent = "複製代求";
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const txt = [
+            `🙏【為 ${item.menteeName} 代求】${item.date || ""}`,
+            item.topic ? `禱告主題及方向：\n${cleanLeftAlignLines(item.topic)}` : "",
+            item.reception ? `領受：\n${cleanLeftAlignLines(item.reception)}` : "",
+            item.transformation ? `禱告後的轉變：\n${cleanLeftAlignLines(item.transformation)}` : ""
+          ]
+            .filter(Boolean)
+            .join("\n\n");
+          copyTextToClipboard(txt, `已複製為「${item.menteeName}」的代求紀錄`);
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = "修改";
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          editIntercedeRecord(item.id);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteIntercedeRecord(item.id);
+        });
+
+        btns.appendChild(copyBtn);
+        btns.appendChild(editBtn);
+        btns.appendChild(delBtn);
+        top.appendChild(titleDiv);
+        top.appendChild(btns);
+        card.appendChild(top);
+
+        const body = document.createElement("div");
+        body.className = "entry-body";
+
+        const rows = [
+          { label: "日期", val: item.date },
+          { label: "禱告主題及方向", val: cleanLeftAlignLines(item.topic) },
+          { label: "領受", val: cleanLeftAlignLines(item.reception) },
+          { label: "禱告後的轉變", val: cleanLeftAlignLines(item.transformation) }
+        ];
+
+        rows.forEach((r) => {
+          if (r.val && r.val.trim()) {
+            const div = document.createElement("div");
+            div.className = "entry-row";
+            div.innerHTML = `<span class="entry-row-label">${escapeHtml(r.label)}</span>${escapeHtml(r.val)}`;
+            body.appendChild(div);
+          }
+        });
+
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1656,7 +1977,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 同步 V 步驟文字中的對象名稱到 mentee.investTree 第一層
     function syncStepVIntoInvestTree(mentee, stepVText) {
       if (!mentee || !stepVText || !stepVText.trim()) return;
       if (!Array.isArray(mentee.investTree)) mentee.investTree = [];
@@ -1681,7 +2001,6 @@
       });
     }
 
-    // 在樹狀結構中遞迴尋找節點
     function findTreeNodeById(nodes, targetId) {
       for (const node of nodes || []) {
         if (node.id === targetId) return node;
@@ -1691,7 +2010,6 @@
       return null;
     }
 
-    // 在樹狀結構中遞迴刪除節點
     function removeTreeNodeById(nodes, targetId) {
       if (!Array.isArray(nodes)) return false;
       const idx = nodes.findIndex((n) => n.id === targetId);
@@ -1705,7 +2023,6 @@
       return false;
     }
 
-    // 新增某位投入對象底下的「再下一層投入對象」
     function extendInvestNode(menteeId, parentNodeId) {
       const mentee = appData.mentees.find((m) => m.id === menteeId);
       if (!mentee) return;
@@ -1754,7 +2071,6 @@
       setStatus("已移除該投入分支（可按「復原上一步」救回）");
     }
 
-    // 遞迴渲染任意深度的子分支
     function renderSubTreeHtml(menteeId, nodes, depth) {
       if (!Array.isArray(nodes) || nodes.length === 0) return "";
       const deepClass = depth >= 2 ? " level-deep" : "";
@@ -2354,9 +2670,11 @@
     function renderAll() {
       renderAllMenteeFilterTabs();
       renderMenteeSelect();
+      renderIntercedeMenteeSelect();
       renderActiveBanner();
       renderLastSessionRecall();
       renderNotebookEntries();
+      renderIntercedeList();
       renderTestimonyWall();
       renderGenealogy();
       renderMenteeManageList();
@@ -2384,14 +2702,19 @@
         recordTabs.appendChild(btn);
       });
 
-      ["notebookFilterTabs", "growthFilterTabs"].forEach((containerId) => {
+      ["notebookFilterTabs", "intercedeFilterTabs", "growthFilterTabs"].forEach((containerId) => {
         const container = document.getElementById(containerId);
+        if (!container) return;
         container.innerHTML = "";
 
         const allBtn = document.createElement("button");
         allBtn.type = "button";
         allBtn.className = "notebook-tab" + (selectedMenteeId === "ALL" ? " active" : "");
-        allBtn.innerHTML = `全部門徒 <span class="count-pill">${appData.sessions.length}</span>`;
+        const totalBadge =
+          containerId === "intercedeFilterTabs"
+            ? (appData.intercessions || []).length
+            : appData.sessions.length;
+        allBtn.innerHTML = `全部門徒 <span class="count-pill">${totalBadge}</span>`;
         allBtn.addEventListener("click", () => {
           selectedMenteeId = "ALL";
           renderAll();
@@ -2399,7 +2722,10 @@
         container.appendChild(allBtn);
 
         appData.mentees.forEach((m) => {
-          const count = appData.sessions.filter((s) => s.menteeId === m.id).length;
+          const count =
+            containerId === "intercedeFilterTabs"
+              ? (appData.intercessions || []).filter((i) => i.menteeId === m.id).length
+              : appData.sessions.filter((s) => s.menteeId === m.id).length;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "notebook-tab" + (selectedMenteeId === m.id ? " active" : "");
@@ -2407,6 +2733,9 @@
           btn.addEventListener("click", () => {
             selectedMenteeId = m.id;
             renderAll();
+            if (containerId === "intercedeFilterTabs") {
+              document.getElementById("intercedeMenteeSelect").value = m.id;
+            }
           });
           container.appendChild(btn);
         });
@@ -2430,6 +2759,34 @@
         const opt = document.createElement("option");
         opt.value = m.id;
         opt.textContent = m.goal ? `${m.name}（目標：${m.goal}）` : m.name;
+        selectEl.appendChild(opt);
+      });
+
+      if (selectedMenteeId !== "ALL" && appData.mentees.some((m) => m.id === selectedMenteeId)) {
+        selectEl.value = selectedMenteeId;
+      } else if (prevVal && appData.mentees.some((m) => m.id === prevVal)) {
+        selectEl.value = prevVal;
+      }
+    }
+
+    function renderIntercedeMenteeSelect() {
+      const selectEl = document.getElementById("intercedeMenteeSelect");
+      if (!selectEl) return;
+      const prevVal = selectEl.value;
+      selectEl.innerHTML = "";
+
+      if (appData.mentees.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "（請先至「👥 門徒與備份」建立對象，或直接按儲存自動建立）";
+        selectEl.appendChild(opt);
+        return;
+      }
+
+      appData.mentees.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = m.name;
         selectEl.appendChild(opt);
       });
 
@@ -2815,6 +3172,7 @@
           const deletedName = m.name;
           appData.mentees = appData.mentees.filter((item) => item.id !== m.id);
           appData.sessions = appData.sessions.filter((s) => s.menteeId !== m.id);
+          appData.intercessions = (appData.intercessions || []).filter((i) => i.menteeId !== m.id);
           if (selectedMenteeId === m.id) selectedMenteeId = "ALL";
           persistData();
           renderAll();
@@ -2893,6 +3251,9 @@
 
           appData.sessions.forEach((s) => {
             if (s.menteeId === m.id) s.menteeName = newName;
+          });
+          (appData.intercessions || []).forEach((i) => {
+            if (i.menteeId === m.id) i.menteeName = newName;
           });
           persistData();
           renderAll();
@@ -3015,7 +3376,7 @@
       a.download = `RSVP_全部門訓筆記本備份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("已匯出全部門訓筆記本 JSON 備份（含門訓者私密筆記）");
+      setStatus("已匯出全部門訓筆記本 JSON 備份（含代求紀錄與私密筆記）");
     }
 
     function importJsonFile(file) {
@@ -3043,6 +3404,12 @@
             if (s && s.id) sessionMap.set(s.id, s);
           });
           appData.sessions = Array.from(sessionMap.values());
+
+          const intercedeMap = new Map();
+          [...(appData.intercessions || []), ...(parsed.appData.intercessions || [])].forEach((i) => {
+            if (i && i.id) intercedeMap.set(i.id, i);
+          });
+          appData.intercessions = Array.from(intercedeMap.values());
 
           persistData();
           renderAll();
@@ -3083,6 +3450,7 @@
     const todayStr = new Date().toISOString().split("T")[0];
     document.getElementById("meetingDate").value = todayStr;
     document.getElementById("newMenteeFirstDate").value = todayStr;
+    document.getElementById("intercedeDate").value = todayStr;
 
     let snapshotBeforeTyping = getFullSnapshot();
     [...textFieldIds, ...checkboxIds].forEach((id) => {
@@ -3104,6 +3472,19 @@
         snapshotBeforeTyping = getFullSnapshot();
         markUnsaved(true);
         localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormState()));
+      });
+    });
+
+    ["intercedeTopic", "intercedeReception", "intercedeTransformation"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("focus", () => {
+        snapshotBeforeTyping = getFullSnapshot();
+      });
+      el.addEventListener("input", () => {
+        if (isApplying) return;
+        pushUndoSnapshot(snapshotBeforeTyping);
+        snapshotBeforeTyping = getFullSnapshot();
+        markUnsaved(true);
       });
     });
 
@@ -3159,6 +3540,13 @@
     document.getElementById("addPrayerBtn").addEventListener("click", addPrayerItem);
     document.getElementById("addMenteeBtn").addEventListener("click", addMentee);
 
+    document.getElementById("saveIntercedeBtn").addEventListener("click", saveIntercedeRecord);
+    document.getElementById("newIntercedeBtn").addEventListener("click", () => {
+      pushUndoSnapshot(getFullSnapshot());
+      resetIntercedeForm();
+      setStatus("已清空代求表單");
+    });
+
     document.getElementById("exportNotebookPdfBtn").addEventListener("click", exportSingleNotebookPdf);
     document.getElementById("exportNotebookTxtBtn").addEventListener("click", exportSingleNotebookTxt);
 
@@ -3176,6 +3564,7 @@
     };
     document.getElementById("undoBtn").addEventListener("click", handleUndo);
     document.getElementById("undoBtnSettings").addEventListener("click", handleUndo);
+    document.getElementById("undoBtnIntercede").addEventListener("click", handleUndo);
 
     document.getElementById("exportAllJsonBtn").addEventListener("click", exportAllJson);
     document.getElementById("importJsonBtn").addEventListener("click", () => {
