@@ -25,6 +25,7 @@
       --private-text: #92400e;
       --recall-bg: #f0f9ff;
       --recall-border: #bae6fd;
+      --tree-line: #94a3b8;
     }
 
     * { box-sizing: border-box; }
@@ -38,12 +39,11 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 16px 14px 84px;
     }
 
-    /* 精簡頂部標題列 */
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -70,7 +70,6 @@
     }
     .unsaved-badge.show { display: inline-block; }
 
-    /* 主分頁導覽列（4 大頁面切換） */
     .main-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -109,11 +108,9 @@
       .nav-tab { font-size: 0.82rem; padding: 9px 4px; }
     }
 
-    /* 分頁區塊顯示控制 */
     .page-view { display: none; }
     .page-view.active { display: block; }
 
-    /* 通用按鈕與卡片 */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -169,7 +166,6 @@
     }
     textarea { min-height: 92px; resize: vertical; }
 
-    /* 頁面頂部操作條 */
     .sub-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -183,7 +179,6 @@
       margin-bottom: 12px;
     }
 
-    /* 門訓對象分類膠囊列 */
     .notebook-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -215,7 +210,6 @@
     }
     .notebook-tab.active .count-pill { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
-    /* 上次承諾提醒卡 */
     .last-session-recall {
       background: var(--recall-bg);
       border: 1px solid var(--recall-border);
@@ -405,7 +399,6 @@
     }
     .mentor-private-box textarea { background: #fffdf5; border-color: #fde68a; }
 
-    /* 專屬筆記本分頁樣式 */
     .active-notebook-banner {
       background: var(--accent-soft);
       border: 1px solid #bfdbfe;
@@ -493,13 +486,12 @@
     }
     .entry-row.private-row .entry-row-label { color: var(--private-text); }
 
-    /* 見證牆與倍增家譜分頁樣式 */
     .testimony-wall {
       background: #f0fdf4;
       border: 1px solid #86efac;
       border-radius: 14px;
       padding: 16px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .testimony-wall h3 { margin: 0 0 10px; font-size: 1.08rem; color: #065f46; }
     .testimony-wall-list { display: grid; gap: 8px; font-size: 0.9rem; }
@@ -510,24 +502,149 @@
       padding: 9px 12px;
     }
 
-    .genealogy-tree {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    /* ==================== 樹狀門訓倍增家譜 ==================== */
+    .tree-wrapper {
+      overflow-x: auto;
+      padding: 12px 6px 8px;
     }
-    .gen-node {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-    }
-    .gen-node.multiplier { border-color: #34d399; background: #ecfdf5; }
-    .gen-node-head { font-weight: 700; color: #1e293b; }
-    .gen-node-sub { font-size: 0.8rem; color: #475569; margin-top: 4px; }
 
-    /* 門徒管理分頁樣式 */
+    .tree-root-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+
+    .tree-branches {
+      list-style: none;
+      margin: 0;
+      padding: 12px 0 0 24px;
+      position: relative;
+    }
+
+    .tree-branches::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10px;
+      bottom: 18px;
+      width: 2px;
+      background: var(--tree-line);
+    }
+
+    .tree-branch {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .tree-branch:last-child {
+      margin-bottom: 0;
+    }
+
+    .tree-branch::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: -14px;
+      width: 14px;
+      height: 2px;
+      background: var(--tree-line);
+    }
+
+    .tree-mentee-card {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tree-mentee-card:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+    .tree-mentee-card.multiplier {
+      background: #ecfdf5;
+      border-color: #34d399;
+    }
+    .tree-mentee-card.multiplier:hover {
+      background: #d1fae5;
+      border-color: #059669;
+    }
+
+    .tree-mentee-name {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.92rem;
+    }
+    .tree-meta-pill {
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+    }
+    .tree-mentee-card.multiplier .tree-meta-pill.mult-tag {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .tree-children {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0 0 26px;
+      position: relative;
+    }
+
+    .tree-children::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: #cbd5e1;
+    }
+
+    .tree-leaf {
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .tree-leaf:last-child { margin-bottom: 0; }
+
+    .tree-leaf::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: -14px;
+      width: 14px;
+      height: 2px;
+      background: #cbd5e1;
+    }
+
+    .tree-leaf-node {
+      display: inline-block;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+
     .add-mentee-bar {
       display: grid;
       grid-template-columns: 1fr 1.1fr 0.8fr auto;
@@ -619,7 +736,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- 精簡頂部狀態列 -->
     <header>
       <h1>R.S.V.P. 四步驟門訓</h1>
       <div class="status-wrap">
@@ -628,7 +744,6 @@
       </div>
     </header>
 
-    <!-- 4 大獨立頁面導覽列 -->
     <nav class="main-nav" aria-label="主功能頁面切換">
       <button type="button" class="nav-tab active" data-page="page-record">✍️ 門訓記錄</button>
       <button type="button" class="nav-tab" data-page="page-notebook">📘 專屬筆記本</button>
@@ -636,7 +751,7 @@
       <button type="button" class="nav-tab" data-page="page-settings">👥 門徒與備份</button>
     </nav>
 
-    <!-- ==================== 分頁 1：門訓記錄（填寫本次會面） ==================== -->
+    <!-- ==================== 分頁 1：門訓記錄 ==================== -->
     <main id="page-record" class="page-view active">
       <div class="sub-toolbar">
         <div class="btn-group">
@@ -647,10 +762,8 @@
         </div>
       </div>
 
-      <!-- 快速切換門徒對象（切換自動清空表單） -->
       <div class="notebook-tabs" id="recordMenteeTabs"></div>
 
-      <!-- 上次承諾自動帶入提醒卡 -->
       <section class="last-session-recall" id="lastSessionRecall" style="display: none;">
         <div class="recall-header">
           <span id="recallTitle">📌 上次會面承諾與代禱追蹤</span>
@@ -728,12 +841,12 @@
           <span class="step-title">V — InVest：Discuss who you are inVesting in</span>
           <span class="step-badge">大使命</span>
         </div>
-        <p class="step-desc">討論您投入心力的對象。一起看目前正在陪伴、關懷或帶領的人與福音對象。</p>
+        <p class="step-desc">討論您投入心力的對象。一起看目前正在陪伴、關懷或帶領的人與福音對象（會延伸出樹狀家譜）。</p>
         <div class="quick-tags">
           <button type="button" class="quick-tag-btn" data-target="stepV" data-tag="【關懷對象名單】">＋ #關懷對象名單</button>
           <button type="button" class="quick-tag-btn" data-target="stepV" data-tag="【下一步福音行動】">＋ #下一步福音行動</button>
         </div>
-        <textarea id="stepV" placeholder="記錄正在投入心力的對象名單、互動近況、下一步陪伴或分享的計畫..."></textarea>
+        <textarea id="stepV" placeholder="記錄正在投入心力的對象名單（可用逗號、頓號或換行分開）、互動近況..."></textarea>
       </section>
 
       <section class="card">
@@ -805,7 +918,7 @@
       </div>
     </main>
 
-    <!-- ==================== 分頁 2：專屬筆記本（歷次彙整與匯出） ==================== -->
+    <!-- ==================== 分頁 2：專屬筆記本 ==================== -->
     <section id="page-notebook" class="page-view">
       <div class="notebook-tabs" id="notebookFilterTabs"></div>
 
@@ -839,23 +952,23 @@
       </div>
     </section>
 
-    <!-- ==================== 分頁 3：見證牆與倍增家譜 ==================== -->
+    <!-- ==================== 分頁 3：見證牆與樹狀倍增家譜 ==================== -->
     <section id="page-growth" class="page-view">
       <div class="notebook-tabs" id="growthFilterTabs"></div>
+
+      <div class="card">
+        <div class="step-header">
+          <h2 style="margin:0; font-size:1.12rem;">🌳 樹狀門訓倍增家譜（提摩太後書 2:2）</h2>
+          <span id="genealogyStats" style="font-size: 0.84rem; color: var(--success); font-weight:600;"></span>
+        </div>
+        <p class="step-desc">以樹狀分支呈現：你 ➔ 門訓對象 ➔ 他在 V 步驟投入心力的對象。點選門訓對象節點可開啟其專屬筆記本。</p>
+        <div class="tree-wrapper" id="genealogyTree"></div>
+      </div>
 
       <div class="testimony-wall">
         <h3>🙌 神垂聽禱告的「已蒙應允」見證牆（以賽亞書 60:22）</h3>
         <p class="step-desc" style="color:#047857;">在「門訓記錄」的 P 步驟中勾選代禱事項為「已蒙應允」，就會自動累積在這裡見證神的信實。</p>
         <div class="testimony-wall-list" id="testimonyWallList"></div>
-      </div>
-
-      <div class="card">
-        <div class="step-header">
-          <h2 style="margin:0; font-size:1.12rem;">🌱 門訓倍增家譜（提摩太後書 2:2）</h2>
-          <span id="genealogyStats" style="font-size: 0.84rem; color: var(--success); font-weight:600;"></span>
-        </div>
-        <p class="step-desc">交託那忠心能教導別人的人：一眼看見你直接陪伴的門徒，以及他們正在投入心力的福音／關懷對象。</p>
-        <div class="genealogy-tree" id="genealogyTree"></div>
       </div>
     </section>
 
@@ -878,7 +991,7 @@
         </div>
         <label class="check-row" style="margin:0;">
           <input type="checkbox" id="newMenteeIsMultiplier" />
-          <span>🌱 已開始帶門訓（在倍增家譜中標記為倍增者）</span>
+          <span>🌱 已開始帶門訓（在樹狀家譜中標記為倍增者）</span>
         </label>
       </div>
 
@@ -917,7 +1030,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v6";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v7";
 
     const VERSE_PACKS = {
       devotion: {
@@ -999,22 +1112,16 @@
     ];
     const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
 
-    let appData = {
-      mentees: [],
-      sessions: []
-    };
-
+    let appData = { mentees: [], sessions: [] };
     let currentMemoryVerses = [];
     let currentPrayerItems = [];
     let selectedMenteeId = "ALL";
-    let activePageId = "page-record";
     let expandedSessionIds = new Set();
     let undoStack = [];
     let isApplying = false;
     let hasUnsavedChanges = false;
 
     function switchPage(pageId) {
-      activePageId = pageId;
       document.querySelectorAll(".nav-tab").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.page === pageId);
       });
@@ -1170,7 +1277,106 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 1. 背誦經節勾選清單
+    // 從 V 步驟文字拆出多位投入對象節點
+    function extractInvestTargets(menteeId) {
+      const sessions = appData.sessions
+        .filter((s) => s.menteeId === menteeId)
+        .sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
+
+      const targets = [];
+      const seen = new Set();
+
+      sessions.forEach((s) => {
+        if (!s.fields.stepV || !s.fields.stepV.trim()) return;
+        const cleaned = s.fields.stepV
+          .replace(/【關懷對象名單】|【下一步福音行動】/g, "")
+          .split(/[\n,，、/／;；]+/)
+          .map((item) => item.trim().replace(/^[-*•\d.)\s]+/, ""))
+          .filter(Boolean);
+
+        cleaned.forEach((item) => {
+          const shortItem = item.length > 28 ? item.slice(0, 28) + "…" : item;
+          if (!seen.has(shortItem)) {
+            seen.add(shortItem);
+            targets.push(shortItem);
+          }
+        });
+      });
+
+      return targets;
+    }
+
+    // 渲染樹狀倍增家譜
+    function renderGenealogy() {
+      const container = document.getElementById("genealogyTree");
+      const stats = document.getElementById("genealogyStats");
+
+      let list = appData.mentees.slice();
+      if (selectedMenteeId !== "ALL") {
+        list = list.filter((m) => m.id === selectedMenteeId);
+      }
+
+      const multipliers = appData.mentees.filter((m) => m.isMultiplier).length;
+      stats.textContent = `直接門訓 ${appData.mentees.length} 人 ｜ 倍增者 ${multipliers} 人`;
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">尚未建立門訓對象，至「門徒與備份」新增後即可展開樹狀家譜。</div>';
+        return;
+      }
+
+      const rootLabel =
+        selectedMenteeId === "ALL"
+          ? "✝️ 門訓者（你）"
+          : `✝️ 門訓者（你）— 聚焦：${list[0].name}`;
+
+      const branchesHtml = list
+        .map((m) => {
+          const sessionCount = appData.sessions.filter((s) => s.menteeId === m.id).length;
+          const targets = extractInvestTargets(m.id);
+
+          const childrenHtml =
+            targets.length > 0
+              ? `<ul class="tree-children">${targets
+                  .map(
+                    (t) =>
+                      `<li class="tree-leaf"><span class="tree-leaf-node">🤝 投入對象：${escapeHtml(t)}</span></li>`
+                  )
+                  .join("")}</ul>`
+              : `<ul class="tree-children"><li class="tree-leaf"><span class="tree-leaf-node" style="color:#94a3b8;">尚未在 V 步驟填入投入對象</span></li></ul>`;
+
+          return `
+            <li class="tree-branch">
+              <div class="tree-mentee-card ${m.isMultiplier ? "multiplier" : ""}" data-mentee-id="${escapeHtml(m.id)}" title="點擊開啟此人專屬筆記本">
+                <span class="tree-mentee-name">${m.isMultiplier ? "🌱" : "📘"} ${escapeHtml(m.name)}</span>
+                <span class="tree-meta-pill">${sessionCount} 次會面</span>
+                ${
+                  m.isMultiplier
+                    ? `<span class="tree-meta-pill mult-tag">已開始帶門訓</span>`
+                    : `<span class="tree-meta-pill">陪伴中</span>`
+                }
+              </div>
+              ${childrenHtml}
+            </li>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = `
+        <div class="tree-root-node">${escapeHtml(rootLabel)}</div>
+        <ul class="tree-branches">${branchesHtml}</ul>
+      `;
+
+      container.querySelectorAll(".tree-mentee-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.dataset.menteeId;
+          if (!id) return;
+          selectedMenteeId = id;
+          renderAll();
+          switchPage("page-notebook");
+        });
+      });
+    }
+
     function addMemoryVerse() {
       const refInput = document.getElementById("newVerseRef");
       const textInput = document.getElementById("newVerseText");
@@ -1292,7 +1498,6 @@
       });
     }
 
-    // 2. 代禱事項清單
     function addPrayerItem() {
       const input = document.getElementById("newPrayerText");
       const text = input.value.trim();
@@ -1429,7 +1634,6 @@
       });
     }
 
-    // 格式化分享文字（不含門訓者私密筆記）
     function formatShareText(menteeName, fields, checks, verses, prayers) {
       const lines = [];
       lines.push(`📖【R.S.V.P. 門訓會面紀錄】`);
@@ -1509,7 +1713,6 @@
       copyTextToClipboard(text, `已複製「${name}」的紀錄（不含門訓者私密筆記），可直接傳給對方！`);
     }
 
-    // 門訓對象管理
     function addMentee() {
       const nameInput = document.getElementById("newMenteeName");
       const goalInput = document.getElementById("newMenteeGoal");
@@ -1655,7 +1858,6 @@
       renderNotebookEntries();
     }
 
-    // 渲染所有分頁內容
     function renderAll() {
       renderAllMenteeFilterTabs();
       renderMenteeSelect();
@@ -1667,9 +1869,7 @@
       renderMenteeManageList();
     }
 
-    // 同步渲染三個地方的門訓對象篩選分頁列
     function renderAllMenteeFilterTabs() {
-      // 1. 「門訓記錄」分頁頂部的對象快選列
       const recordTabs = document.getElementById("recordMenteeTabs");
       recordTabs.innerHTML = "";
       appData.mentees.forEach((m) => {
@@ -1691,7 +1891,6 @@
         recordTabs.appendChild(btn);
       });
 
-      // 2 & 3. 「專屬筆記本」與「見證與家譜」分頁的篩選列（含全部選項）
       ["notebookFilterTabs", "growthFilterTabs"].forEach((containerId) => {
         const container = document.getElementById(containerId);
         container.innerHTML = "";
@@ -2052,37 +2251,6 @@
       });
     }
 
-    function renderGenealogy() {
-      const tree = document.getElementById("genealogyTree");
-      const stats = document.getElementById("genealogyStats");
-      const multipliers = appData.mentees.filter((m) => m.isMultiplier).length;
-      stats.textContent = `直接門訓 ${appData.mentees.length} 人 ｜ 倍增者 ${multipliers} 人`;
-
-      if (appData.mentees.length === 0) {
-        tree.innerHTML = '<div class="empty-state">尚未建立門訓對象，建立後可在此看見倍增傳承關聯。</div>';
-        return;
-      }
-
-      tree.innerHTML = "";
-      appData.mentees.forEach((m) => {
-        const mSessions = appData.sessions
-          .filter((s) => s.menteeId === m.id)
-          .sort((a, b) => (b.fields.meetingDate || "").localeCompare(a.fields.meetingDate || ""));
-        const latestInvest = mSessions.find((s) => s.fields.stepV && s.fields.stepV.trim());
-        const investText = latestInvest
-          ? latestInvest.fields.stepV.trim().split("\n")[0].slice(0, 48)
-          : "尚未記錄投入對象（V 步驟）";
-
-        const node = document.createElement("div");
-        node.className = "gen-node" + (m.isMultiplier ? " multiplier" : "");
-        node.innerHTML =
-          `<div class="gen-node-head">你 ➔ ${escapeHtml(m.name)} ${m.isMultiplier ? "🌱(已帶門訓)" : ""}</div>` +
-          `<div class="gen-node-sub">↳ 投入對象(V)：${escapeHtml(investText)}</div>`;
-        tree.appendChild(node);
-      });
-    }
-
-    // 第 4 分頁：門徒管理列表（修改／刪除對象）
     function renderMenteeManageList() {
       const container = document.getElementById("menteeManageList");
       if (appData.mentees.length === 0) {
@@ -2157,14 +2325,8 @@
           <button type="button" class="cancel-edit">取消</button>
         `;
 
-        editBtn.addEventListener("click", () => {
-          editBox.classList.toggle("open");
-        });
-
-        editBox.querySelector(".cancel-edit").addEventListener("click", () => {
-          editBox.classList.remove("open");
-        });
-
+        editBtn.addEventListener("click", () => editBox.classList.toggle("open"));
+        editBox.querySelector(".cancel-edit").addEventListener("click", () => editBox.classList.remove("open"));
         editBox.querySelector(".save-edit").addEventListener("click", () => {
           const newName = editBox.querySelector(".edit-name").value.trim();
           const newGoal = editBox.querySelector(".edit-goal").value.trim();
@@ -2347,7 +2509,6 @@
       });
     }
 
-    // 主分頁導覽列綁定
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchPage(btn.dataset.page));
     });
