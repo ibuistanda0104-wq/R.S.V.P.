@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.S.V.P. 四步驟門訓會面記錄</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --placeholder: #9ca3af;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .vision-box {
+      background: #f9fafb;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .vision-box p {
+      margin: 4px 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    button.danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .status-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--placeholder);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .step-badge {
+      font-size: 0.8rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .step-desc {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .extra-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .extra-box h2 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 4px;
+    }
+
+    .history-section {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .history-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+    }
+
+    .search-bar {
+      margin-bottom: 12px;
+    }
+
+    .session-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fafafa;
+    }
+
+    .session-info strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .session-info span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>R.S.V.P. 四步驟的門訓會面</h1>
+      <p class="subtitle">就算沒有課程，也可以不論層級，在任何時間、與任何人都能進行的會面。</p>
+      <div class="vision-box">
+        <p><strong>為何？大誡命：</strong>馬太福音 28:18–20「……所以，你們要去使萬民作我的門徒……」</p>
+        <p><strong>為何？以賽亞書 60:22：</strong>「最小的要成為一族，微弱的要成為強盛的國……」</p>
+        <p><strong>門訓邀請：</strong>基於勇士的建造基石，以可重複、可再現的技能裝備彼此；大誡命遞出了回應的邀請，R.S.V.P. 敬請賜復。</p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button type="button" class="primary" id="saveSessionBtn">儲存本次會面紀錄</button>
+        <button type="button" id="newSessionBtn">清空開新會面</button>
+        <button type="button" id="undoBtn" disabled>復原上一個內容</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="exportJsonBtn">匯出 JSON</button>
+        <button type="button" id="importJsonBtn">匯入 JSON</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+      </div>
+      <div class="status-text" id="saveStatus">已自動載入本機資料</div>
+    </div>
+
+    <section class="meta-grid">
+      <div>
+        <label for="menteeName">門訓對象／同工姓名</label>
+        <input type="text" id="menteeName" placeholder="例如：王小明、林姊妹..." />
+      </div>
+      <div>
+        <label for="meetingDate">會面日期</label>
+        <input type="date" id="meetingDate" />
+      </div>
+      <div>
+        <label for="meetingTopic">本次焦點／渴望得勝的領域</label>
+        <input type="text" id="meetingTopic" placeholder="例如：穩定靈修、情緒管理、傳福音..." />
+      </div>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">R — Review：memory verses / obedience act</span>
+        <span class="step-badge">成為有神話語</span>
+      </div>
+      <p class="step-desc">複習：背誦經節 / 上週行動。一起檢視上週承諾的順服行動與背誦經文狀況。</p>
+      <textarea id="stepR" placeholder="記錄背誦經節進度、上週順服行動的實際經歷與卡關處..."></textarea>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">S — Share Quiet Times</span>
+        <span class="step-badge">大誡命</span>
+      </div>
+      <p class="step-desc">分享與神獨處。交流近期靈修時神透過經文對彼此說的話與感動。</p>
+      <textarea id="stepS" placeholder="記錄今天的靈修經文、神光照的亮光、或見面時一起讀的 1–2 節經文心得..."></textarea>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">V — InVest：Discuss who you are inVesting in</span>
+        <span class="step-badge">大使命</span>
+      </div>
+      <p class="step-desc">討論您投入心力的對象。一起看目前正在陪伴、關懷或帶領的人與福音對象。</p>
+      <textarea id="stepV" placeholder="記錄正在投入心力的對象名單、互動近況、下一步陪伴或分享的計畫..."></textarea>
+    </section>
+
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-title">P — Pray together and for men/people you're discipling</span>
+        <span class="step-badge">成為禱告的人</span>
+      </div>
+      <p class="step-desc">彼此禱告並為您門訓的人禱告（近況分享）。為彼此的生活近況、軟弱與門訓對象代求。</p>
+      <textarea id="stepP" placeholder="記錄近況分享、彼此代禱事項，以及為所門訓對象祈求的內容..."></textarea>
+    </section>
+
+    <section class="extra-box">
+      <h2>補足 R.S.V.P. 門訓會面的幾個方式</h2>
+      <p class="step-desc">靈活搭配以下方式，讓會面更有彈性與造就：</p>
+      <label class="check-row">
+        <input type="checkbox" id="extraMeetVerses" />
+        <span>見面時，使用一到二的經節完成與神獨處</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="extraSendVerses" />
+        <span>寄給對方 3–5 處經節，進行簡單的聖經研讀，主題為他渴望得勝的領域</span>
+      </label>
+      <label for="victoryVerses" style="margin-top: 10px;">3–5 處得勝領域經節與簡單研讀筆記</label>
+      <textarea id="victoryVerses" placeholder="填入 3–5 處經文出處與簡短研讀問題，方便會後傳給對方..."></textarea>
+    </section>
+
+    <section class="history-section">
+      <h2>已儲存的門訓會面紀錄</h2>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="搜尋對象姓名、主題或 R/S/V/P 內容..." />
+      </div>
+      <div id="sessionList"></div>
+    </section>
+  </div>
+
+  <script>
+    const DRAFT_KEY = "rsvp_discipleship_draft_v1";
+    const SESSIONS_KEY = "rsvp_discipleship_sessions_v1";
+
+    const fieldIds = [
+      "menteeName",
+      "meetingDate",
+      "meetingTopic",
+      "stepR",
+      "stepS",
+      "stepV",
+      "stepP",
+      "victoryVerses"
+    ];
+    const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
+
+    let undoStack = [];
+    let isApplyingState = false;
+
+    function getCurrentFormState() {
+      const state = {
+        id: document.body.dataset.editingId || null,
+        fields: {},
+        checks: {}
+      };
+      fieldIds.forEach((id) => {
+        state.fields[id] = document.getElementById(id).value;
+      });
+      checkboxIds.forEach((id) => {
+        state.checks[id] = document.getElementById(id).checked;
+      });
+      return state;
+    }
+
+    function applyFormState(state) {
+      if (!state) return;
+      isApplyingState = true;
+      document.body.dataset.editingId = state.id || "";
+      fieldIds.forEach((id) => {
+        if (state.fields && id in state.fields) {
+          document.getElementById(id).value = state.fields[id];
+        }
+      });
+      checkboxIds.forEach((id) => {
+        if (state.checks && id in state.checks) {
+          document.getElementById(id).checked = Boolean(state.checks[id]);
+        }
+      });
+      isApplyingState = false;
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
+      updateUndoButton();
+    }
+
+    function pushUndoSnapshot(prevState) {
+      if (isApplyingState || !prevState) return;
+      const last = undoStack[undoStack.length - 1];
+      if (last && JSON.stringify(last) === JSON.stringify(prevState)) return;
+      undoStack.push(JSON.parse(JSON.stringify(prevState)));
+      if (undoStack.length > 30) {
+        undoStack.shift();
+      }
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      document.getElementById("undoBtn").disabled = undoStack.length === 0;
+    }
+
+    function setStatus(msg) {
+      document.getElementById("saveStatus").textContent = msg;
+    }
+
+    function getSavedSessions() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSIONS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSessionsList(list) {
+      localStorage.setItem(SESSIONS_KEY, JSON.stringify(list));
+      renderSessions();
+    }
+
+    function saveCurrentSession() {
+      const current = getCurrentFormState();
+      const sessions = getSavedSessions();
+      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+
+      const record = {
+        id: current.id || "session_" + Date.now(),
+        updatedAt: nowStr,
+        fields: current.fields,
+        checks: current.checks
+      };
+
+      const existingIndex = sessions.findIndex((s) => s.id === record.id);
+      if (existingIndex >= 0) {
+        sessions[existingIndex] = record;
+      } else {
+        sessions.unshift(record);
+      }
+
+      document.body.dataset.editingId = record.id;
+      saveSessionsList(sessions);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
+      setStatus(`已儲存紀錄（${nowStr}）`);
+    }
+
+    function startNewSession() {
+      pushUndoSnapshot(getCurrentFormState());
+      const today = new Date().toISOString().split("T")[0];
+      applyFormState({
+        id: null,
+        fields: {
+          menteeName: "",
+          meetingDate: today,
+          meetingTopic: "",
+          stepR: "",
+          stepS: "",
+          stepV: "",
+          stepP: "",
+          victoryVerses: ""
+        },
+        checks: {
+          extraMeetVerses: false,
+          extraSendVerses: false
+        }
+      });
+      setStatus("已建立空白會面表單");
+    }
+
+    function deleteSession(sessionId) {
+      const sessions = getSavedSessions().filter((s) => s.id !== sessionId);
+      saveSessionsList(sessions);
+      if (document.body.dataset.editingId === sessionId) {
+        document.body.dataset.editingId = "";
+      }
+      setStatus("已刪除該筆會面紀錄");
+    }
+
+    function renderSessions() {
+      const container = document.getElementById("sessionList");
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sessions = getSavedSessions();
+
+      const filtered = sessions.filter((s) => {
+        if (!keyword) return true;
+        const text = [
+          s.fields.menteeName,
+          s.fields.meetingDate,
+          s.fields.meetingTopic,
+          s.fields.stepR,
+          s.fields.stepS,
+          s.fields.stepV,
+          s.fields.stepP,
+          s.fields.victoryVerses
+        ]
+          .join(" ")
+          .toLowerCase();
+        return text.includes(keyword);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">目前沒有符合的會面紀錄。</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      filtered.forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "session-item";
+
+        const info = document.createElement("div");
+        info.className = "session-info";
+        const name = s.fields.menteeName || "未命名對象";
+        const date = s.fields.meetingDate || "未填日期";
+        const topic = s.fields.meetingTopic ? `｜焦點：${s.fields.meetingTopic}` : "";
+        info.innerHTML = `<strong>${escapeHtml(name)}（${escapeHtml(date)}${escapeHtml(topic)}）</strong><span>最後更新：${escapeHtml(s.updatedAt || "")}</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "btn-group";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = "載入／編輯";
+        editBtn.addEventListener("click", () => {
+          pushUndoSnapshot(getCurrentFormState());
+          applyFormState({
+            id: s.id,
+            fields: s.fields,
+            checks: s.checks || {}
+          });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setStatus(`已載入 ${name} 的會面紀錄`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", () => deleteSession(s.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        div.appendChild(info);
+        div.appendChild(actions);
+        container.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function exportJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        draft: getCurrentFormState(),
+        sessions: getSavedSessions()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `rsvp-discipleship-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("已匯出 JSON 備份檔");
+    }
+
+    function importJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          pushUndoSnapshot(getCurrentFormState());
+          if (Array.isArray(data.sessions)) {
+            const currentSessions = getSavedSessions();
+            const map = new Map();
+            [...data.sessions, ...currentSessions].forEach((item) => {
+              if (item && item.id) map.set(item.id, item);
+            });
+            saveSessionsList(Array.from(map.values()));
+          }
+          if (data.draft) {
+            applyFormState(data.draft);
+          }
+          setStatus("已成功匯入 JSON 紀錄");
+        } catch {
+          setStatus("JSON 格式無效，匯入失敗");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // 初始化
+    document.getElementById("meetingDate").value = new Date().toISOString().split("T")[0];
+
+    let snapshotBeforeInput = getCurrentFormState();
+    [...fieldIds, ...checkboxIds].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("focus", () => {
+        snapshotBeforeInput = getCurrentFormState();
+      });
+      el.addEventListener("input", () => {
+        if (isApplyingState) return;
+        pushUndoSnapshot(snapshotBeforeInput);
+        snapshotBeforeInput = getCurrentFormState();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
+        setStatus("草稿已自動暫存於本機");
+      });
+      el.addEventListener("change", () => {
+        if (isApplyingState) return;
+        pushUndoSnapshot(snapshotBeforeInput);
+        snapshotBeforeInput = getCurrentFormState();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(getCurrentFormState()));
+      });
+    });
+
+    document.getElementById("saveSessionBtn").addEventListener("click", saveCurrentSession);
+    document.getElementById("newSessionBtn").addEventListener("click", startNewSession);
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      if (undoStack.length === 0) return;
+      const prev = undoStack.pop();
+      applyFormState(prev);
+      updateUndoButton();
+      setStatus("已復原上一個內容");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        importJsonFile(e.target.files[0]);
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderSessions);
+
+    try {
+      const savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+      if (savedDraft) {
+        applyFormState(savedDraft);
+      }
+    } catch {
+      // 忽略損毀草稿
+    }
+
+    renderSessions();
+  </script>
+</body>
+</html>
