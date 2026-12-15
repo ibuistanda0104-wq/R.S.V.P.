@@ -633,6 +633,7 @@
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 12px;
+      cursor: pointer;
     }
     .intercede-card.expanded {
       background: #ffffff;
@@ -899,7 +900,6 @@
       color: #4b5563;
     }
 
-    /* 5 顆主分頁按鈕固定在最底端 */
     .bottom-tab-bar {
       position: fixed;
       left: 0;
@@ -1274,6 +1274,7 @@
         <div class="step-header">
           <h2 style="margin:0; font-size:1.12rem;">歷次代求紀錄列表</h2>
         </div>
+        <p class="step-desc">點選任一筆代求卡片即可展開或收合完整內容，也可按「修改」補充禱告後的轉變或「刪除」。</p>
         <div id="intercedeListContainer"></div>
       </section>
     </section>
@@ -1404,7 +1405,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v15";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v16";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1792,6 +1793,15 @@
       setStatus("已刪除該筆代求紀錄（可按「復原上一步」救回）");
     }
 
+    function toggleIntercedeExpand(id) {
+      if (expandedIntercedeIds.has(id)) {
+        expandedIntercedeIds.delete(id);
+      } else {
+        expandedIntercedeIds.add(id);
+      }
+      renderIntercedeList();
+    }
+
     function renderIntercedeList() {
       const container = document.getElementById("intercedeListContainer");
       let list = (appData.intercessions || []).slice();
@@ -1811,6 +1821,7 @@
         const isExpanded = expandedIntercedeIds.has(item.id);
         const card = document.createElement("article");
         card.className = "intercede-card" + (isExpanded ? " expanded" : "");
+        card.addEventListener("click", () => toggleIntercedeExpand(item.id));
 
         const top = document.createElement("div");
         top.className = "entry-top";
@@ -1821,12 +1832,7 @@
         titleDiv.innerHTML =
           `<strong>🙏 ${escapeHtml(item.menteeName)} · ${escapeHtml(item.date || "未填日期")}</strong> ` +
           `<span class="intercede-badge">${escapeHtml(topicPreview)}</span>` +
-          `<span>最後更新：${escapeHtml(item.updatedAt || "")}（點擊展開／收合詳情）</span>`;
-        titleDiv.addEventListener("click", () => {
-          if (expandedIntercedeIds.has(item.id)) expandedIntercedeIds.delete(item.id);
-          else expandedIntercedeIds.add(item.id);
-          renderIntercedeList();
-        });
+          `<span>最後更新：${escapeHtml(item.updatedAt || "")}（點擊卡片可${isExpanded ? "收合" : "展開"}詳情）</span>`;
 
         const btns = document.createElement("div");
         btns.className = "btn-group";
@@ -1874,6 +1880,7 @@
 
         const body = document.createElement("div");
         body.className = "entry-body";
+        body.addEventListener("click", (e) => e.stopPropagation());
 
         const rows = [
           { label: "日期", val: item.date },
@@ -1882,14 +1889,23 @@
           { label: "禱告後的轉變", val: cleanLeftAlignLines(item.transformation) }
         ];
 
+        let hasAny = false;
         rows.forEach((r) => {
           if (r.val && r.val.trim()) {
+            hasAny = true;
             const div = document.createElement("div");
             div.className = "entry-row";
             div.innerHTML = `<span class="entry-row-label">${escapeHtml(r.label)}</span>${escapeHtml(r.val)}`;
             body.appendChild(div);
           }
         });
+
+        if (!hasAny) {
+          const emptyRow = document.createElement("div");
+          emptyRow.className = "entry-row";
+          emptyRow.textContent = "這筆代求紀錄目前沒有填寫文字內容。";
+          body.appendChild(emptyRow);
+        }
 
         card.appendChild(body);
         container.appendChild(card);
