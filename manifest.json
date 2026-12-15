@@ -1,0 +1,9 @@
+{
+  "name": "R.S.V.P. 四步驟門訓專屬筆記本",
+  "short_name": "R.S.V.P. 門訓",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#2563eb",
+  "icons": []
+}
