@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2563eb" />
-  <title>R.S.V.P. 四步驟門訓專屬筆記本</title>
+  <title>R.S.V.P. 四步驟門訓與小組筆記本</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -44,7 +44,7 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 0 12px 108px;
+      padding: 0 12px 110px;
     }
 
     .app-hero {
@@ -174,6 +174,7 @@
 
     input[type="text"],
     input[type="date"],
+    input[type="time"],
     select,
     textarea {
       width: 100%;
@@ -198,7 +199,7 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
     textarea {
-      min-height: 92px;
+      min-height: 88px;
       resize: vertical;
     }
 
@@ -290,7 +291,7 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
     }
 
@@ -621,7 +622,51 @@
       color: var(--private-text);
     }
 
-    /* 為門徒代求頁面樣式 */
+    .group-goal-banner {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .group-member-editor {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .group-member-editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .group-member-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .group-member-fields textarea {
+      min-height: 68px;
+    }
+    .group-history-card {
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .group-member-summary-box {
+      background: #ffffff;
+      border: 1px solid #e0f2fe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+
     .intercede-grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -692,14 +737,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #ffffff;
       font-weight: 700;
       font-size: 0.96rem;
       padding: 10px 18px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
-      border: 2px solid #c7d2fe;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+      border: 2px solid #a7f3d0;
     }
     .cute-tree-list {
       list-style: none;
@@ -715,7 +760,7 @@
       bottom: 18px;
       width: 3px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #93c5fd 0%, #f9a8d4 55%, #6ee7b7 100%);
+      background: linear-gradient(180deg, #6ee7b7 0%, #93c5fd 55%, #f9a8d4 100%);
     }
     .cute-branch-item {
       position: relative;
@@ -913,15 +958,15 @@
       background: #ffffff;
       border-top: 1px solid #d1d5db;
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
 
     .bottom-tab-bar-inner {
       max-width: 980px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 3px;
     }
 
     .main-page-btn {
@@ -930,12 +975,12 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 7px 2px;
+      padding: 7px 1px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: #4b5563;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
       line-height: 1.2;
@@ -945,7 +990,7 @@
     }
 
     .main-page-btn .tab-emoji {
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .main-page-btn:hover {
@@ -961,11 +1006,11 @@
 
     @media (max-width: 540px) {
       .main-page-btn {
-        font-size: 0.66rem;
-        padding: 7px 1px;
+        font-size: 0.62rem;
+        padding: 7px 0;
       }
       .main-page-btn .tab-emoji {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
       }
     }
 
@@ -986,6 +1031,7 @@
       .entry-top button,
       .entry-row.private-row,
       #page-record,
+      #page-group,
       #page-intercede,
       #page-growth,
       #page-settings {
@@ -1232,7 +1278,65 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 為門徒代求 ==================== -->
+    <!-- ==================== 3. 小組頁面 ==================== -->
+    <section id="page-group" class="page-view">
+      <section class="group-goal-banner">
+        <div class="step-header">
+          <h2 style="margin:0; font-size:1.12rem; color:#065f46;">🎯 小組目標與異象</h2>
+          <button type="button" class="success" id="saveGroupGoalBtn">儲存小組目標</button>
+        </div>
+        <textarea id="groupOverallGoal" placeholder="寫下小組的核心異象、本季目標、相愛與福音方向..."></textarea>
+      </section>
+
+      <section class="card">
+        <div class="step-header">
+          <h2 style="margin:0; font-size:1.12rem;">🏕️ 每週小組聚會與組員動態記錄</h2>
+          <div class="btn-group">
+            <button type="button" id="newGroupMeetingBtn">清空開新聚會</button>
+            <button type="button" id="undoBtnGroup" disabled>復原上一步</button>
+            <button type="button" class="primary" id="saveGroupMeetingBtn">儲存本次小組紀錄</button>
+          </div>
+        </div>
+
+        <div class="meta-grid" style="margin-bottom: 12px;">
+          <div>
+            <label for="groupMeetingDate">聚會日期</label>
+            <input type="date" id="groupMeetingDate" />
+          </div>
+          <div>
+            <label for="groupMeetingTime">聚會時間</label>
+            <input type="time" id="groupMeetingTime" />
+          </div>
+          <div>
+            <label for="groupMeetingTitle">本週主題／經文進度</label>
+            <input type="text" id="groupMeetingTitle" placeholder="例如：約翰福音第 4 章、彼此相愛..." />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="groupWeeklyNotes">每週內容筆記（敬拜、信息亮光、討論重點與提醒）</label>
+          <textarea id="groupWeeklyNotes" placeholder="記錄本週小組聚會內容、討論重點、大家共同領受的真理..."></textarea>
+        </div>
+
+        <div class="step-header" style="margin-top: 8px;">
+          <h3 style="margin:0; font-size:1.02rem;">👥 小組員生命狀況、活出真理、代禱與關懷對象</h3>
+          <button type="button" class="primary" id="addGroupMemberRowBtn">＋ 新增一位組員紀錄</button>
+        </div>
+        <p class="step-desc">為每位出席或需要守望的組員記錄目前生命狀況、實際活出真理、代禱事項與目前關懷對象。</p>
+
+        <div id="groupMemberDraftList"></div>
+      </section>
+
+      <section class="card">
+        <div class="step-header">
+          <h2 style="margin:0; font-size:1.12rem;">歷次小組聚會紀錄</h2>
+        </div>
+        <p class="step-desc">點選每張卡片的「展開內容／收合內容」按鈕，或直接點選卡片即可查看完整每週筆記與組員動態。</p>
+        <div id="groupHistoryList"></div>
+      </section>
+    </section>
+
+    <!-- ==================== 4. 為門徒代求 ==================== -->
     <section id="page-intercede" class="page-view">
       <div class="notebook-tabs" id="intercedeFilterTabs"></div>
 
@@ -1283,13 +1387,13 @@
       </section>
     </section>
 
-    <!-- ==================== 4. 見證與家譜 ==================== -->
+    <!-- ==================== 5. 見證與家譜 ==================== -->
     <section id="page-growth" class="page-view">
       <div class="notebook-tabs" id="growthFilterTabs"></div>
 
       <div class="cute-tree-card">
         <div class="step-header">
-          <h2 style="margin:0; font-size:1.14rem; color:#1e3a8a;">🌸 可愛延續樹狀門訓家譜（提摩太後書 2:2）</h2>
+          <h2 style="margin:0; font-size:1.14rem; color:#065f46;">🌱 延續樹狀門訓家譜（提摩太後書 2:2）</h2>
           <span id="genealogyStats" style="font-size: 0.84rem; color: var(--success); font-weight:700;"></span>
         </div>
         <p class="step-desc">
@@ -1305,7 +1409,7 @@
       </div>
     </section>
 
-    <!-- ==================== 5. 門徒與備份 ==================== -->
+    <!-- ==================== 6. 門徒與備份 ==================== -->
     <section id="page-settings" class="page-view">
       <div class="card">
         <div class="step-header">
@@ -1360,7 +1464,7 @@
         <div class="step-header">
           <h2 style="margin:0; font-size:1.12rem;">資料備份與還原</h2>
         </div>
-        <p class="step-desc">定期匯出 JSON 備份檔（包含所有門徒筆記本、代求紀錄與門訓者私密筆記），換手機或清除瀏覽器快取時可隨時匯入還原。</p>
+        <p class="step-desc">定期匯出 JSON 備份檔（包含所有門徒筆記本、小組紀錄、代求紀錄與私密筆記），換手機或清除瀏覽器快取時可隨時匯入還原。</p>
         <div class="btn-group">
           <button type="button" class="primary" id="exportAllJsonBtn">備份全部資料 (.json)</button>
           <button type="button" id="importJsonBtn">匯入並合併備份檔</button>
@@ -1381,8 +1485,8 @@
     </section>
   </div>
 
-  <!-- 底部固定 5 主分頁按鈕列 -->
-  <nav class="bottom-tab-bar" aria-label="底部 5 個主分頁按鈕">
+  <!-- 底部固定 6 主分頁按鈕列 -->
+  <nav class="bottom-tab-bar" aria-label="底部 6 個主分頁按鈕">
     <div class="bottom-tab-bar-inner">
       <button type="button" class="main-page-btn active" data-page="page-record" data-title="✍️ 門訓記錄" data-desc="R.S.V.P. 四步驟門訓會面填寫與即時整理">
         <span class="tab-emoji">✍️</span>
@@ -1392,11 +1496,15 @@
         <span class="tab-emoji">📘</span>
         <span>專屬筆記本</span>
       </button>
+      <button type="button" class="main-page-btn" data-page="page-group" data-title="🏕️ 小組頁面" data-desc="小組目標、每週內容筆記、組員生命狀況、活出真理、代禱與關懷對象">
+        <span class="tab-emoji">🏕️</span>
+        <span>小組頁面</span>
+      </button>
       <button type="button" class="main-page-btn" data-page="page-intercede" data-title="🙏 為門徒代求" data-desc="記錄代求日期、禱告主題及方向、領受與禱告後的轉變">
         <span class="tab-emoji">🙏</span>
         <span>為門徒代求</span>
       </button>
-      <button type="button" class="main-page-btn" data-page="page-growth" data-title="🙌 見證與家譜" data-desc="可愛延續樹狀門訓家譜與已蒙應允見證牆">
+      <button type="button" class="main-page-btn" data-page="page-growth" data-title="🙌 見證與家譜" data-desc="延續樹狀門訓家譜與已蒙應允見證牆">
         <span class="tab-emoji">🙌</span>
         <span>見證與家譜</span>
       </button>
@@ -1409,7 +1517,7 @@
 
   <script>
     const STORAGE_KEY = "rsvp_discipleship_notebooks_v2";
-    const DRAFT_KEY = "rsvp_discipleship_draft_v18";
+    const DRAFT_KEY = "rsvp_discipleship_draft_v20";
 
     const VERSE_PACKS = {
       devotion: {
@@ -1491,9 +1599,17 @@
     ];
     const checkboxIds = ["extraMeetVerses", "extraSendVerses"];
 
-    let appData = { mentees: [], sessions: [], intercessions: [] };
+    let appData = {
+      mentees: [],
+      sessions: [],
+      intercessions: [],
+      groupGoal: "",
+      groupMeetings: []
+    };
+
     let currentMemoryVerses = [];
     let currentPrayerItems = [];
+    let currentGroupMemberDrafts = [];
     let selectedMenteeId = "ALL";
     let expandedSessionIds = new Set();
     let undoStack = [];
@@ -1538,9 +1654,11 @@
           appData.mentees = Array.isArray(parsed.mentees) ? parsed.mentees : [];
           appData.sessions = Array.isArray(parsed.sessions) ? parsed.sessions : [];
           appData.intercessions = Array.isArray(parsed.intercessions) ? parsed.intercessions : [];
+          appData.groupGoal = typeof parsed.groupGoal === "string" ? parsed.groupGoal : "";
+          appData.groupMeetings = Array.isArray(parsed.groupMeetings) ? parsed.groupMeetings : [];
         }
       } catch {
-        appData = { mentees: [], sessions: [], intercessions: [] };
+        appData = { mentees: [], sessions: [], intercessions: [], groupGoal: "", groupMeetings: [] };
       }
       appData.mentees.forEach((m) => {
         if (!Array.isArray(m.investTree)) m.investTree = [];
@@ -1557,7 +1675,8 @@
         selectedMenteeId,
         expandedIds: Array.from(expandedSessionIds),
         form: getFormState(),
-        intercedeForm: getIntercedeFormState()
+        intercedeForm: getIntercedeFormState(),
+        groupForm: getGroupFormState()
       };
     }
 
@@ -1575,12 +1694,14 @@
       isApplying = true;
       appData = JSON.parse(JSON.stringify(snapshot.appData));
       if (!Array.isArray(appData.intercessions)) appData.intercessions = [];
+      if (!Array.isArray(appData.groupMeetings)) appData.groupMeetings = [];
       selectedMenteeId = snapshot.selectedMenteeId || "ALL";
       expandedSessionIds = new Set(snapshot.expandedIds || []);
       persistData();
       renderAll();
       applyFormState(snapshot.form);
       if (snapshot.intercedeForm) applyIntercedeFormState(snapshot.intercedeForm);
+      if (snapshot.groupForm) applyGroupFormState(snapshot.groupForm);
       isApplying = false;
       updateUndoButtons();
     }
@@ -1592,6 +1713,8 @@
       if (settingsUndo) settingsUndo.disabled = disabled;
       const intercedeUndo = document.getElementById("undoBtnIntercede");
       if (intercedeUndo) intercedeUndo.disabled = disabled;
+      const groupUndo = document.getElementById("undoBtnGroup");
+      if (groupUndo) groupUndo.disabled = disabled;
     }
 
     function setStatus(msg) {
@@ -1669,6 +1792,377 @@
       document.getElementById("newVerseText").value = "";
       document.getElementById("newPrayerText").value = "";
       markUnsaved(false);
+    }
+
+    function createEmptyGroupMember() {
+      return {
+        id: "gm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name: "",
+        lifeStatus: "",
+        livingTruth: "",
+        prayer: "",
+        careTargets: ""
+      };
+    }
+
+    function getGroupFormState() {
+      return {
+        editingId: document.body.dataset.editingGroupId || "",
+        date: document.getElementById("groupMeetingDate").value || "",
+        time: document.getElementById("groupMeetingTime").value || "",
+        title: document.getElementById("groupMeetingTitle").value || "",
+        weeklyNotes: document.getElementById("groupWeeklyNotes").value || "",
+        members: JSON.parse(JSON.stringify(currentGroupMemberDrafts))
+      };
+    }
+
+    function applyGroupFormState(state) {
+      if (!state) return;
+      isApplying = true;
+      document.body.dataset.editingGroupId = state.editingId || "";
+      document.getElementById("groupMeetingDate").value = state.date || new Date().toISOString().split("T")[0];
+      document.getElementById("groupMeetingTime").value = state.time || "19:30";
+      document.getElementById("groupMeetingTitle").value = state.title || "";
+      document.getElementById("groupWeeklyNotes").value = state.weeklyNotes || "";
+      currentGroupMemberDrafts =
+        Array.isArray(state.members) && state.members.length > 0
+          ? JSON.parse(JSON.stringify(state.members))
+          : [createEmptyGroupMember()];
+      renderGroupMemberDrafts();
+      isApplying = false;
+    }
+
+    function resetGroupForm() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      applyGroupFormState({
+        editingId: "",
+        date: now.toISOString().split("T")[0],
+        time: `${hh}:${mm}`,
+        title: "",
+        weeklyNotes: "",
+        members: [createEmptyGroupMember()]
+      });
+      markUnsaved(false);
+    }
+
+    function renderGroupMemberDrafts() {
+      const container = document.getElementById("groupMemberDraftList");
+      if (!container) return;
+      container.innerHTML = "";
+
+      currentGroupMemberDrafts.forEach((m, idx) => {
+        const box = document.createElement("div");
+        box.className = "group-member-editor";
+
+        const top = document.createElement("div");
+        top.className = "group-member-editor-top";
+        top.innerHTML = `<strong style="font-size:0.94rem;color:#1e3a8a;">組員 #${idx + 1}</strong>`;
+
+        if (currentGroupMemberDrafts.length > 1) {
+          const delRowBtn = document.createElement("button");
+          delRowBtn.type = "button";
+          delRowBtn.className = "danger";
+          delRowBtn.style.padding = "3px 9px";
+          delRowBtn.style.fontSize = "0.78rem";
+          delRowBtn.textContent = "移除此組員欄位";
+          delRowBtn.addEventListener("click", () => {
+            pushUndoSnapshot(getFullSnapshot());
+            currentGroupMemberDrafts.splice(idx, 1);
+            renderGroupMemberDrafts();
+            markUnsaved(true);
+          });
+          top.appendChild(delRowBtn);
+        }
+
+        const fields = document.createElement("div");
+        fields.className = "group-member-fields";
+        fields.innerHTML = `
+          <div>
+            <label>組員姓名</label>
+            <input type="text" class="gm-name" value="${escapeHtml(m.name)}" placeholder="輸入組員姓名..." />
+          </div>
+          <div>
+            <label>目前生命狀況</label>
+            <textarea class="gm-life" placeholder="近況分享、心情、工作與家庭狀態...">${escapeHtml(m.lifeStatus)}</textarea>
+          </div>
+          <div>
+            <label>實際活出真理</label>
+            <textarea class="gm-truth" placeholder="本週順服神話語的實際行動與見證...">${escapeHtml(m.livingTruth)}</textarea>
+          </div>
+          <div>
+            <label>代禱事項</label>
+            <textarea class="gm-prayer" placeholder="需要小組一起守望代禱的事項...">${escapeHtml(m.prayer)}</textarea>
+          </div>
+          <div>
+            <label>目前關懷對象</label>
+            <textarea class="gm-care" placeholder="目前正在關心、接觸或代禱的福音對象...">${escapeHtml(m.careTargets)}</textarea>
+          </div>
+        `;
+
+        const bindField = (selector, prop) => {
+          const el = fields.querySelector(selector);
+          el.addEventListener("focus", () => {
+            snapshotBeforeTyping = getFullSnapshot();
+          });
+          el.addEventListener("input", () => {
+            if (isApplying) return;
+            pushUndoSnapshot(snapshotBeforeTyping);
+            snapshotBeforeTyping = getFullSnapshot();
+            m[prop] = el.value;
+            markUnsaved(true);
+          });
+        };
+
+        bindField(".gm-name", "name");
+        bindField(".gm-life", "lifeStatus");
+        bindField(".gm-truth", "livingTruth");
+        bindField(".gm-prayer", "prayer");
+        bindField(".gm-care", "careTargets");
+
+        box.appendChild(top);
+        box.appendChild(fields);
+        container.appendChild(box);
+      });
+    }
+
+    function saveGroupGoal() {
+      pushUndoSnapshot(getFullSnapshot());
+      appData.groupGoal = cleanLeftAlignLines(document.getElementById("groupOverallGoal").value);
+      persistData();
+      setStatus("已儲存小組目標與異象");
+    }
+
+    function saveGroupMeeting() {
+      pushUndoSnapshot(getFullSnapshot());
+      const form = getGroupFormState();
+      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+
+      const cleanedMembers = form.members
+        .map((m) => ({
+          id: m.id,
+          name: (m.name || "").trim(),
+          lifeStatus: cleanLeftAlignLines(m.lifeStatus),
+          livingTruth: cleanLeftAlignLines(m.livingTruth),
+          prayer: cleanLeftAlignLines(m.prayer),
+          careTargets: cleanLeftAlignLines(m.careTargets)
+        }))
+        .filter((m) => m.name || m.lifeStatus || m.livingTruth || m.prayer || m.careTargets);
+
+      const record = {
+        id: form.editingId || "group_" + Date.now(),
+        date: form.date || new Date().toISOString().split("T")[0],
+        time: form.time || "",
+        title: (form.title || "").trim(),
+        weeklyNotes: cleanLeftAlignLines(form.weeklyNotes),
+        members: cleanedMembers,
+        updatedAt: nowStr
+      };
+
+      const idx = appData.groupMeetings.findIndex((g) => g.id === record.id);
+      if (idx >= 0) {
+        appData.groupMeetings[idx] = record;
+      } else {
+        appData.groupMeetings.unshift(record);
+      }
+
+      document.body.dataset.editingGroupId = record.id;
+      persistData();
+      renderGroupHistory();
+      markUnsaved(false);
+      setStatus(`已儲存小組聚會紀錄（${record.date} ${record.time}）`);
+    }
+
+    function editGroupMeeting(id) {
+      const target = appData.groupMeetings.find((g) => g.id === id);
+      if (!target) return;
+      pushUndoSnapshot(getFullSnapshot());
+      applyGroupFormState({
+        editingId: target.id,
+        date: target.date,
+        time: target.time,
+        title: target.title,
+        weeklyNotes: target.weeklyNotes,
+        members: target.members
+      });
+      switchPage("page-group");
+      setStatus(`正在編輯 ${target.date} ${target.time || ""} 的小組聚會紀錄`);
+    }
+
+    function deleteGroupMeeting(id) {
+      pushUndoSnapshot(getFullSnapshot());
+      appData.groupMeetings = appData.groupMeetings.filter((g) => g.id !== id);
+      if (document.body.dataset.editingGroupId === id) {
+        document.body.dataset.editingGroupId = "";
+      }
+      persistData();
+      renderGroupHistory();
+      setStatus("已刪除該筆小組紀錄（可按「復原上一步」救回）");
+    }
+
+    function formatGroupShareText(g) {
+      const lines = [];
+      lines.push(`🏕️【小組聚會紀錄】${g.date || ""} ${g.time || ""}`.trim());
+      if (g.title) lines.push(`本週主題：${g.title}`);
+      if (appData.groupGoal) lines.push(`小組目標：${appData.groupGoal}`);
+      lines.push(`──────────────`);
+      if (g.weeklyNotes) {
+        lines.push(`📖 每週內容筆記：\n${cleanLeftAlignLines(g.weeklyNotes)}\n`);
+      }
+      if (Array.isArray(g.members) && g.members.length > 0) {
+        lines.push(`👥 組員動態與代禱：`);
+        g.members.forEach((m, i) => {
+          lines.push(`【${i + 1}. ${m.name || "組員"}】`);
+          if (m.lifeStatus) lines.push(`• 目前生命狀況：${cleanLeftAlignLines(m.lifeStatus)}`);
+          if (m.livingTruth) lines.push(`• 實際活出真理：${cleanLeftAlignLines(m.livingTruth)}`);
+          if (m.prayer) lines.push(`• 代禱事項：${cleanLeftAlignLines(m.prayer)}`);
+          if (m.careTargets) lines.push(`• 目前關懷對象：${cleanLeftAlignLines(m.careTargets)}`);
+          lines.push(``);
+        });
+      }
+      return lines.join("\n").trim();
+    }
+
+    function renderGroupHistory() {
+      const goalEl = document.getElementById("groupOverallGoal");
+      if (goalEl && document.activeElement !== goalEl) {
+        goalEl.value = appData.groupGoal || "";
+      }
+
+      const container = document.getElementById("groupHistoryList");
+      if (!container) return;
+
+      const list = (appData.groupMeetings || [])
+        .slice()
+        .sort((a, b) => `${b.date || ""} ${b.time || ""}`.localeCompare(`${a.date || ""} ${a.time || ""}`));
+
+      if (list.length === 0) {
+        container.innerHTML =
+          '<div class="empty-state">目前還沒有小組聚會紀錄。填寫上方日期時間、每週內容筆記與組員動態後按「儲存本次小組紀錄」即可加入！</div>';
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach((g) => {
+        const card = document.createElement("article");
+        card.className = "group-history-card";
+
+        const top = document.createElement("div");
+        top.className = "entry-top";
+
+        const dateTimeLabel = `${g.date || "未填日期"} ${g.time || ""}`.trim();
+        const titlePart = g.title ? `｜${g.title}` : "";
+        const memberCount = Array.isArray(g.members) ? g.members.length : 0;
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "entry-title";
+        titleDiv.innerHTML =
+          `<strong>🏕️ ${escapeHtml(dateTimeLabel)}${escapeHtml(titlePart)}</strong>` +
+          `<span>組員紀錄：${memberCount} 位 ｜ 最後更新：${escapeHtml(g.updatedAt || "")}</span>`;
+
+        const btns = document.createElement("div");
+        btns.className = "btn-group";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "primary";
+        toggleBtn.textContent = "展開內容";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "success";
+        copyBtn.textContent = "一鍵複製";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = "修改";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "刪除";
+
+        const panel = document.createElement("div");
+        panel.className = "intercede-detail-panel";
+        panel.style.display = "none";
+
+        if (g.weeklyNotes) {
+          const noteRow = document.createElement("div");
+          noteRow.className = "entry-row";
+          noteRow.innerHTML = `<span class="entry-row-label">📖 每週內容筆記</span>${escapeHtml(cleanLeftAlignLines(g.weeklyNotes))}`;
+          panel.appendChild(noteRow);
+        }
+
+        if (Array.isArray(g.members) && g.members.length > 0) {
+          g.members.forEach((m, idx) => {
+            const mBox = document.createElement("div");
+            mBox.className = "group-member-summary-box";
+            const parts = [];
+            if (m.lifeStatus) parts.push(`• 目前生命狀況：${cleanLeftAlignLines(m.lifeStatus)}`);
+            if (m.livingTruth) parts.push(`• 實際活出真理：${cleanLeftAlignLines(m.livingTruth)}`);
+            if (m.prayer) parts.push(`• 代禱事項：${cleanLeftAlignLines(m.prayer)}`);
+            if (m.careTargets) parts.push(`• 目前關懷對象：${cleanLeftAlignLines(m.careTargets)}`);
+
+            mBox.innerHTML =
+              `<strong style="color:#0369a1;font-size:0.94rem;">👤 ${escapeHtml(m.name || `組員 #${idx + 1}`)}</strong>` +
+              `<div style="white-space:pre-line;font-size:0.9rem;margin-top:4px;">${escapeHtml(parts.join("\n") || "（尚無細項內容）")}</div>`;
+            panel.appendChild(mBox);
+          });
+        }
+
+        if (!g.weeklyNotes && (!g.members || g.members.length === 0)) {
+          const emptyRow = document.createElement("div");
+          emptyRow.className = "entry-row";
+          emptyRow.textContent = "這筆小組紀錄目前沒有填寫文字內容。";
+          panel.appendChild(emptyRow);
+        }
+
+        const handleToggle = (e) => {
+          if (e) e.stopPropagation();
+          const isOpen = panel.style.display === "grid";
+          if (isOpen) {
+            panel.style.display = "none";
+            card.style.background = "#f0f9ff";
+            card.style.borderColor = "#bae6fd";
+            toggleBtn.textContent = "展開內容";
+          } else {
+            panel.style.display = "grid";
+            card.style.background = "#ffffff";
+            card.style.borderColor = "#38bdf8";
+            toggleBtn.textContent = "收合內容";
+          }
+        };
+
+        toggleBtn.addEventListener("click", handleToggle);
+        card.addEventListener("click", handleToggle);
+        panel.addEventListener("click", (e) => e.stopPropagation());
+
+        copyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyTextToClipboard(formatGroupShareText(g), `已複製 ${dateTimeLabel} 的小組紀錄`);
+        });
+
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          editGroupMeeting(g.id);
+        });
+
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteGroupMeeting(g.id);
+        });
+
+        btns.appendChild(toggleBtn);
+        btns.appendChild(copyBtn);
+        btns.appendChild(editBtn);
+        btns.appendChild(delBtn);
+        top.appendChild(titleDiv);
+        top.appendChild(btns);
+        card.appendChild(top);
+        card.appendChild(panel);
+        container.appendChild(card);
+      });
     }
 
     function getIntercedeFormState() {
@@ -1792,7 +2286,6 @@
       setStatus("已刪除該筆代求紀錄（可按「復原上一步」救回）");
     }
 
-    // 直接切換該張代求卡片的展開／收合（display: grid / none）
     function toggleCardPanelDirect(card, panel, btn) {
       const isCurrentlyOpen = panel.style.display === "grid";
       if (isCurrentlyOpen) {
@@ -2073,14 +2566,14 @@
       stats.textContent = `直接門訓 ${appData.mentees.length} 人 ｜ 倍增芽 ${multipliers} 位`;
 
       if (list.length === 0) {
-        container.innerHTML = '<div class="empty-state">尚未建立門訓對象，至「👥 門徒與備份」新增後即可展開可愛樹狀家譜 ✨</div>';
+        container.innerHTML = '<div class="empty-state">尚未建立門訓對象，至「👥 門徒與備份」新增後即可展開延續樹狀家譜 🌱</div>';
         return;
       }
 
       const rootLabel =
         selectedMenteeId === "ALL"
-          ? "🌈 門訓者（你）的倍增花園"
-          : `🌈 門訓者（你）— 聚焦「${list[0].name}」`;
+          ? "🌱 門訓者（你）的倍增花園"
+          : `🌱 門訓者（你）— 聚焦「${list[0].name}」`;
 
       const branchesHtml = list
         .map((m) => {
@@ -2638,6 +3131,7 @@
       renderActiveBanner();
       renderLastSessionRecall();
       renderNotebookEntries();
+      renderGroupHistory();
       renderIntercedeList();
       renderTestimonyWall();
       renderGenealogy();
@@ -3337,10 +3831,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `RSVP_全部門訓筆記本備份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `RSVP_全部門訓與小組備份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("已匯出全部門訓筆記本 JSON 備份（含代求紀錄與私密筆記）");
+      setStatus("已匯出全部門訓與小組 JSON 備份");
     }
 
     function importJsonFile(file) {
@@ -3375,9 +3869,19 @@
           });
           appData.intercessions = Array.from(intercedeMap.values());
 
+          const groupMap = new Map();
+          [...(appData.groupMeetings || []), ...(parsed.appData.groupMeetings || [])].forEach((g) => {
+            if (g && g.id) groupMap.set(g.id, g);
+          });
+          appData.groupMeetings = Array.from(groupMap.values());
+
+          if (!appData.groupGoal && parsed.appData.groupGoal) {
+            appData.groupGoal = parsed.appData.groupGoal;
+          }
+
           persistData();
           renderAll();
-          setStatus("已成功匯入並合併門訓筆記本資料");
+          setStatus("已成功匯入並合併所有門訓與小組資料");
         } catch {
           setStatus("JSON 檔案解析失敗");
         }
@@ -3411,10 +3915,18 @@
     syncNewNextDateBox();
 
     loadData();
-    const todayStr = new Date().toISOString().split("T")[0];
+    const now = new Date();
+    const todayStr = now.toISOString().split("T")[0];
+    const nowTimeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
     document.getElementById("meetingDate").value = todayStr;
     document.getElementById("newMenteeFirstDate").value = todayStr;
     document.getElementById("intercedeDate").value = todayStr;
+    document.getElementById("groupMeetingDate").value = todayStr;
+    document.getElementById("groupMeetingTime").value = nowTimeStr;
+
+    currentGroupMemberDrafts = [createEmptyGroupMember()];
+    renderGroupMemberDrafts();
 
     let snapshotBeforeTyping = getFullSnapshot();
     [...textFieldIds, ...checkboxIds].forEach((id) => {
@@ -3439,8 +3951,18 @@
       });
     });
 
-    ["intercedeTopic", "intercedeReception", "intercedeTransformation"].forEach((id) => {
+    [
+      "intercedeTopic",
+      "intercedeReception",
+      "intercedeTransformation",
+      "groupOverallGoal",
+      "groupMeetingDate",
+      "groupMeetingTime",
+      "groupMeetingTitle",
+      "groupWeeklyNotes"
+    ].forEach((id) => {
       const el = document.getElementById(id);
+      if (!el) return;
       el.addEventListener("focus", () => {
         snapshotBeforeTyping = getFullSnapshot();
       });
@@ -3504,6 +4026,20 @@
     document.getElementById("addPrayerBtn").addEventListener("click", addPrayerItem);
     document.getElementById("addMenteeBtn").addEventListener("click", addMentee);
 
+    document.getElementById("saveGroupGoalBtn").addEventListener("click", saveGroupGoal);
+    document.getElementById("addGroupMemberRowBtn").addEventListener("click", () => {
+      pushUndoSnapshot(getFullSnapshot());
+      currentGroupMemberDrafts.push(createEmptyGroupMember());
+      renderGroupMemberDrafts();
+      markUnsaved(true);
+    });
+    document.getElementById("saveGroupMeetingBtn").addEventListener("click", saveGroupMeeting);
+    document.getElementById("newGroupMeetingBtn").addEventListener("click", () => {
+      pushUndoSnapshot(getFullSnapshot());
+      resetGroupForm();
+      setStatus("已清空小組聚會表單");
+    });
+
     document.getElementById("saveIntercedeBtn").addEventListener("click", saveIntercedeRecord);
     document.getElementById("newIntercedeBtn").addEventListener("click", () => {
       pushUndoSnapshot(getFullSnapshot());
@@ -3529,6 +4065,7 @@
     document.getElementById("undoBtn").addEventListener("click", handleUndo);
     document.getElementById("undoBtnSettings").addEventListener("click", handleUndo);
     document.getElementById("undoBtnIntercede").addEventListener("click", handleUndo);
+    document.getElementById("undoBtnGroup").addEventListener("click", handleUndo);
 
     document.getElementById("exportAllJsonBtn").addEventListener("click", exportAllJson);
     document.getElementById("importJsonBtn").addEventListener("click", () => {
